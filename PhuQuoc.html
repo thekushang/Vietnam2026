@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phu Quoc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/city.js"></script>
+<script>
+window.CITY = {
+  file: 'PhuQuoc.html', name: 'Phu Quoc', mapsSuffix: 'Phu Quoc',
+  days: 'Days 6–9', dates: '20–23 Dec 2026',
+  tagline: 'Island time: private pool villas, turquoise islets, the world\'s longest sea cable car and fireworks at Sunset Town.',
+  hero: 'images/pq_cable.jpg', temp: '24–31°C',
+  chips: ['3 nights · pool villas', '🩱 Pack swimwear & reef-safe sunscreen'],
+  hotel: { name: 'Melia Vinpearl Phu Quoc', address: 'Bai Dai, Ganh Dau, north-west Phu Quoc', lat: 10.3549, lng: 103.8471, note: '2 four-bedroom garden-view villas with private pools. Grand World is about 3 km away.' },
+  alerts: [
+    { level: 'red', html: '<b>Kiss of the Sea may not run on 22 Dec.</b> 22 Dec 2026 is a <b>Tuesday</b>, and several sources list the show as "daily except Tuesday" (the Kiss Bridge show may also be off). Ask Travel Waves to <b>confirm in writing</b> or move the show to Mon 21 or Wed 23 Dec.' },
+    { level: 'amber', html: '<b>Mud bath venue not named.</b> Galina is the island\'s original mud bath, but tours now often use Versailles or Soc Nau instead, so ask the operator which one. The south of the island (An Thoi, Sunset Town) is about <b>1h15 from the hotel</b>, so leave early on 22 Dec.' }
+  ],
+  plan: [
+    { schedule: [
+        ['10:30–12:30', 'Suggested flight window from Hanoi (~2h10, still to book)', 'fly'],
+        ['~13:00–14:45', 'Land at PQC. The guide meets you'],
+        ['+40 min', 'Check in at the Melia pool villas'],
+        ['16:00', 'Pool time'],
+        ['17:30', 'Optional: Ganh Dau Cape sunset (10 min)'],
+        ['19:00', 'Grand World: canals and shows. Dinner at Maharaja Lounge (I1, pure veg) or Grand World food streets (L1)', 'eat']
+      ],
+      when: 'Day 6 · Sun 20 Dec', free: true, img: 'images/pq_grandworld.jpg', title: 'Fly in from Hanoi · villa time · Grand World', text: 'The guide meets you at the airport and takes you to your pool villas. In the evening, try Grand World nearby: Venice-style canals, gondolas, shows and a big night market (with pure-veg Maharaja Lounge for dinner).' },
+    { schedule: [
+        ['07:30', 'Breakfast at the villa', 'eat'],
+        ['08:30', 'Vinpearl Safari (go early, animals are active) or VinWonders: own cost'],
+        ['12:30', 'Lunch at Deep Sea (VinWonders) or back at the resort', 'eat'],
+        ['~14:00', 'Pick-up for the mud bath. <b>Ask the operator for the exact time and venue</b>'],
+        ['+90 min', 'Mud bath 40′ · sauna 20′ · massage 30′ · local dish and fruit', 'key'],
+        ['17:30', 'Sunset at Sunset Sanato (C2) or Chuon Chuon Sky Bar (C1)'],
+        ['19:00', 'Dinner in Duong Dong: Ganesh (I3) or Khanh Ly Vegetarian (L3). Night market', 'eat']
+      ],
+      when: 'Day 7 · Mon 21 Dec', img: 'images/pq_beach.jpg', title: 'Leisure + 90-minute mud bath', text: 'A 40-minute mud bath, 20-minute sauna and 30-minute neck and shoulder massage, then a local dish and fruit. Use the free morning for Vinpearl Safari (go early) or VinWonders, both next to the hotel.' },
+    { schedule: [
+        ['06:45', 'Early breakfast', 'eat'],
+        ['07:30', 'Pick-up and drive south to An Thoi (~1h15)'],
+        ['09:00', 'Private speedboat: Mong Tay, Gam Ghi (snorkel), May Rut', 'key'],
+        ['12:30', 'Island lunch on May Rut. Usually a seafood BBQ, so <b>ask the boat operator now for veg and chicken instead</b>', 'eat'],
+        ['14:00', 'Hon Thom cable car (7.9 km, ~15 min)', 'key'],
+        ['14:30', 'Aquatopia Water Park and Exotica Village'],
+        ['16:45', 'Cable car back to Sunset Town'],
+        ['17:30', 'Kiss Bridge sunset photos', 'key'],
+        ['18:30', 'Dinner: Maa Indian (L5) or Lagoon Italiano (L6)', 'eat'],
+        ['21:00', 'Kiss of the Sea, <b>if it runs on a Tuesday</b>'],
+        ['~22:45', 'Back at the villas. That’s a ~15-hour day against the guide’s 8-hour standard, so <b>confirm there’s no overtime charge</b>']
+      ],
+      when: 'Day 8 · Tue 22 Dec', img: 'images/pq_island.jpg', title: 'Speedboat islands · Hon Thom cable car · Sunset Town', text: 'A private speedboat from An Thoi to Mong Tay, Gam Ghi (snorkelling) and May Rut. Then the 7.9 km cable car to Aquatopia Water Park, and Sunset Town and Kiss Bridge for sunset at about 17:30. <b>Check the 21:00 show date (see the warning above).</b>' },
+    { schedule: [
+        ['07:30', 'Breakfast and check out', 'eat'],
+        ['11:00–14:00', 'Suggested flight to Da Nang. Direct flights are thin (VietJet ~3/week), so <b>check 23 Dec exists</b>. Fallback is via Saigon', 'fly'],
+        ['+1h45', 'Land at DAD. The guide meets you']
+      ],
+      when: 'Day 9 · Wed 23 Dec', img: 'images/pq_sunset.jpg', title: 'Fly to Da Nang', text: 'Breakfast, check out, and the guide takes you to the airport.' }
+  ],
+  views: [
+    { label: 'North · hotel & Grand World', center: [10.340, 103.862], zoom: 13 },
+    { label: 'Duong Dong town', center: [10.205, 103.963], zoom: 14 },
+    { label: 'South · An Thoi & islands', center: [9.995, 104.012], zoom: 12 },
+    { label: 'Whole island', all: true }
+  ],
+costs: {
+    included: ['90-minute mud bath: mud 40′, sauna 20′, 30′ neck and shoulder massage, one local dish and fruit, with transfer', 'Private speedboat to 3 islands', 'Hon Thom cable car, Aquatopia Water Park and Exotica Village', 'Sunset Town visit and Kiss of the Sea show (21:00)', 'Airport transfers, guide and daily breakfast'],
+    extra: ['Lunches and dinners. The island lunch may be included by the boat operator: ask for veg and chicken instead of seafood', 'Grand World shows, VinWonders and Vinpearl Safari tickets', 'Mango buffet on Hon Thom (~1.15M with cable car combo)', 'Parasailing and jet ski', 'Tips for the boat crew', '<b>Overtime</b> if 22 Dec runs past the guide’s 8-hour day', '<b>Hanoi → Phu Quoc → Da Nang flights</b>', 'Melia’s compulsory Christmas Eve gala (~USD 96/adult) applies only to stays on 24 Dec, so not you']
+  },
+  groups: [
+{ type: 'adventure', sub: 'December is dry season with calm water on the south and west coasts. Agree prices in writing before any boat or jet-ski ride.', items: [
+      { name: 'Snorkelling at Gam Ghi', short: 'Snorkelling (G4)', when: '22 Dec · included', note: 'Coral reef stop on the speedboat tour. Kids in life jackets.' },
+      { name: 'Aquatopia water slides', short: 'Aquatopia slides (G7)', when: '22 Dec · included', price: 'Entry 850k / 700k child if bought separately', note: 'Slides have their own height rules (~1.2–1.4 m).' },
+      { name: 'Hon Thom cable car', short: 'Sea cable car (G6)', when: '22 Dec · included', note: 'About 7.9 km over the sea, one of the longest in the world.' },
+      { name: 'Parasailing / jet ski', short: 'Parasailing / jet ski', when: 'Free time · own cost', price: 'Parasail ~600–800k · jet ski ~500k–1M', note: 'Ask at Sao Beach or Sunset Town. Agree the price first.' },
+      { name: 'VinWonders rides & water park', short: 'VinWonders rides (T2)', when: '21 Dec · own cost', note: 'Roller coasters and a big water park next to the hotel.' },
+      { name: 'Vinpearl Safari', short: 'Safari (T3)', when: '21 Dec · own cost', note: 'Open-air safari bus. Best in the morning.' }
+    ]},
+    { type: 'lunch', sub: 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
+      { name: 'Pho Tam & Grand World food streets', short: 'Pho Tam / Grand World food', address: 'Grand World, Bai Dai', lat: 10.3335, lng: 103.8575, when: '20 Dec dinner', veg: 'limited', note: 'Chicken pho (phở gà) plus many stalls. Vegetarians are better off at Maharaja Lounge (I1) next door.' },
+      { name: 'Deep Sea restaurant (VinWonders)', short: 'Deep Sea (VinWonders)', address: 'VinWonders, Bai Dai', lat: 10.3385, lng: 103.8580, when: '21 Dec lunch', veg: 'limited', note: 'Aquarium-view dining, sold with ticket + lunch combos.' },
+      { name: 'Khanh Ly Vegetarian', address: 'By Duong Dong night market', lat: 10.2172, lng: 103.9603, when: '21 Dec lunch or dinner', veg: 'yes', note: 'All-veg Vietnamese with a long menu. Open 7:00–23:30.' },
+      { name: "Winston’s Burgers & Beer", short: "Winston’s Burgers", address: 'Tran Hung Dao, Duong To (Long Beach)', lat: 10.1980, lng: 103.9660, when: '21 Dec lunch near the mud bath', veg: 'limited', note: 'Chicken and veggie burgers and fries. Kids happy. Small venue, so call ahead for 13.' },
+      { name: 'Maa Indian / Swad Kitchen 2 (Sunset Town)', short: 'Maa Indian (Sunset Town)', address: 'Sunset Town, An Thoi', lat: 10.0306, lng: 104.0098, when: '22 Dec dinner before the show', veg: 'yes', note: 'Indian, right where you need dinner on show night. Address unverified, so check Google Maps.' },
+      { name: 'Lagoon Sunset Italiano', short: 'Lagoon Italiano', address: 'Sunset Town', lat: 10.0296, lng: 104.0080, when: '22 Dec dinner', veg: 'yes', note: 'Pasta and wood-fired pizza. Good for kids and vegetarians.' }
+    ]},
+    { type: 'tour', items: [
+      { name: 'Mud bath (venue TBC – Galina pin)', short: 'Mud bath (venue TBC)', address: 'Cua Lap, Duong To', lat: 10.1680, lng: 103.9690, note: '21 Dec, about 45 minutes from the hotel. Confirm the venue.' },
+      { name: 'An Thoi harbour (speedboat)', short: 'An Thoi harbour', address: 'Southern tip', lat: 10.0180, lng: 104.0110, note: 'About 1h15 from the hotel. Bring cash and dry bags.' },
+      { name: 'Hon Mong Tay island', short: 'Mong Tay island', address: 'An Thoi archipelago', lat: 9.9850, lng: 104.0130, note: 'The "mini Maldives": clear water and white sand.' },
+      { name: 'Hon Gam Ghi island', short: 'Gam Ghi island', address: 'An Thoi archipelago', lat: 9.9630, lng: 104.0000, note: 'Coral snorkelling. Kids wear life jackets.' },
+      { name: 'May Rut island', address: 'An Thoi archipelago', lat: 9.9350, lng: 104.0200, note: 'White-sand lagoon, swings and photo spots.' },
+      { name: 'Hon Thom cable car (An Thoi station)', short: 'Hon Thom cable car', address: 'Sunset Town area', lat: 10.0270, lng: 104.0130, note: 'About 7.9 km over the sea. Queues at midday.' },
+      { name: 'Aquatopia Water Park', address: 'Hon Thom island', lat: 9.9600, lng: 104.0170, note: 'Kids will love it. Bring towels and sunscreen.' },
+      { name: 'Sunset Town & Kiss Bridge', short: 'Sunset Town', address: 'Mui Dua, An Thoi', lat: 10.0300, lng: 104.0090, note: 'Arrive by 17:30 for sunset photos.' },
+      { name: 'Kiss of the Sea show (21:00)', short: 'Kiss of the Sea', address: 'Sunset Town', lat: 10.0290, lng: 104.0102, note: 'Reportedly no show on Tuesdays. Confirm the date.' }
+    ]},
+    { type: 'todo', items: [
+      { name: 'Grand World Phu Quoc', short: 'Grand World', address: 'Bai Dai', lat: 10.3330, lng: 103.8560, note: 'Near the hotel. Canals, gondolas and evening shows.' },
+      { name: 'VinWonders Phu Quoc', short: 'VinWonders', address: 'Bai Dai', lat: 10.3390, lng: 103.8570, note: 'Big theme and water park, a full day for kids.' },
+      { name: 'Vinpearl Safari', address: 'Bai Dai', lat: 10.3380, lng: 103.8900, note: 'Open-air zoo with a bus safari. Go in the morning.' },
+      { name: 'Ganh Dau Cape sunset', short: 'Ganh Dau sunset', address: 'North-west tip', lat: 10.3720, lng: 103.8380, note: 'Quiet sunset 10 minutes from the hotel. Cambodia is visible.' },
+      { name: 'Dinh Cau rock temple', short: 'Dinh Cau temple', address: 'Duong Dong', lat: 10.2160, lng: 103.9555, note: 'Sunset view. Combine with the night market.' },
+      { name: 'Sao Beach (Bai Sao)', short: 'Sao Beach', address: 'South-east coast', lat: 10.0560, lng: 104.0360, note: 'Soft white sand and calm water.' },
+      { name: 'Phu Quoc Prison museum', short: 'Phu Quoc Prison', address: 'An Thoi', lat: 10.0470, lng: 104.0200, note: 'History museum. Some exhibits are graphic.' }
+    ]},
+    { type: 'shop', items: [
+      { name: 'Grand World night market & shops', short: 'Grand World market', address: 'Bai Dai', lat: 10.3325, lng: 103.8550, note: 'Closest to the hotel. About 138 food stalls plus souvenirs.' },
+      { name: 'Duong Dong Night Market', address: 'Bach Dang, Duong Dong', lat: 10.2150, lng: 103.9585, note: 'Pepper, fish sauce and pearls. Bargain hard. It shrank in 2026, so check first.' },
+      { name: 'Ngoc Hien Pearl Farm', address: '92 Tran Hung Dao', lat: 10.1900, lng: 103.9680, note: 'Free pearl-making demo. Certified pearls.' },
+      { name: 'Sunset Town shops', address: 'Mui Dua, An Thoi', lat: 10.0303, lng: 104.0080, note: 'Souvenirs and cafés before the show.' }
+    ]},
+    { type: 'spa', items: [
+      { name: 'La Spa 3 (Grand World)', short: 'La Spa 3', address: 'Grand World, Bai Dai', lat: 10.3328, lng: 103.8568, rating: '4.9 Klook · 244 reviews', note: 'Near the hotel. Book group slots ahead.' },
+      { name: 'Phu Quoc Day Spa & Massage', short: 'Phu Quoc Day Spa', address: '100/3 Tran Hung Dao', lat: 10.2040, lng: 103.9630, rating: '4.7 Klook', note: 'Central and affordable.' },
+      { name: 'Tranquility Spa', address: '118/2 Tran Hung Dao', lat: 10.2030, lng: 103.9638, note: 'Open 9:00–23:00. Good after the night market.' },
+      { name: "Bin’s Eco Spa", address: 'Duong Dong (several branches)', lat: 10.2100, lng: 103.9620, note: 'Budget aroma massage from about USD 24.' }
+    ]},
+    { type: 'indian', items: [
+      { name: 'Maharaja Lounge – Grand World', short: 'Maharaja Lounge (veg)', address: 'DD1-67, Grand World', lat: 10.3331, lng: 103.8553, rating: 'Pure veg · Jain on request', note: 'Near the hotel. The best bet for veg and Jain diners.' },
+      { name: 'Wok & Curry (Marriott)', short: 'Wok & Curry', address: 'Bai Dai', lat: 10.3110, lng: 103.8590, note: 'Near the hotel. Indian, Korean and Vietnamese menu.' },
+      { name: 'Ganesh Indian Restaurant', short: 'Ganesh', address: '97 Tran Hung Dao, Duong Dong', lat: 10.2050, lng: 103.9620, note: 'Long-standing favourite, 10:00–23:00. 30 minutes from the hotel.' },
+      { name: 'Pakka Indian (Salinda Resort)', short: 'Pakka (Salinda)', address: 'Cua Lap, Duong To', lat: 10.1640, lng: 103.9700, rating: 'Award-winning (claims)', note: 'Upscale. Reserve for a big group.' }
+    ]},
+    { type: 'cafe', heading: 'Sunset cafés & beach bars', items: [
+      { name: 'Chuon Chuon Bistro & Sky Bar', short: 'Chuon Chuon Sky Bar', address: 'Hilltop, Duong Dong', lat: 10.2165, lng: 103.9690, note: 'Famous hilltop sunset. Go by 17:00 (short, steep climb).' },
+      { name: 'Sunset Sanato Beach Club', short: 'Sunset Sanato', address: 'Bai Truong', lat: 10.1600, lng: 103.9705, note: 'Beach art installations. A kid-friendly photo stop.' },
+      { name: "Rory’s Beach Bar", address: 'Long Beach', lat: 10.2020, lng: 103.9605, note: 'Relaxed bar with a casual menu and sunset views.' },
+      { name: 'OCSEN Beach Bar', address: 'Long Beach', lat: 10.1980, lng: 103.9615, note: 'Lively sunset beach club.' }
+    ]}
+  ],
+  weather: 'Dry season: sunny and warm, sunset about 17:30–17:45. The sea is calm on the south side.',
+  tips: [
+'💵 <b>Cash:</b> resort and airport exchange is ~$15–20 worse per $500. Use bank ATMs in Duong Dong (Vietcombank, BIDV ~50k fee) or bring VND from Hanoi. Cards work at Grand World, VinWonders and Sun World',
+    '📶 Signal is weak or absent on the outer islands and boats. Download offline maps before 22 Dec',
+    '🚐 The hotel (north) to An Thoi (south) is about 1h15. For free-time trips, book a 16-seater van, since Grab cars are too small for 13.',
+    '🌊 Bring seasickness tablets for the speedboat, reef-safe sunscreen and hats. Kids wear life jackets.',
+    '🥗 Maharaja Lounge at Grand World is the closest reliable veg and Jain option.',
+    '💵 Carry small VND notes for markets and tips. Phu Quoc is now listed under "An Giang" on some maps.'
+  ]
+};
+renderCity();
+</script>
+</body>
+</html>

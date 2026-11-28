@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/city.js"></script>
+<script>
+window.CITY = {
+  file: 'Sapa.html', name: 'Sapa', mapsSuffix: 'Sa Pa, Lao Cai',
+  days: 'Days 3–5', dates: '17–19 Dec 2026',
+  tagline: 'Up into the clouds: rice-terrace valleys, Hmong villages and the 3,143 m "Roof of Indochina".',
+  hero: 'images/sapa_fansipan.jpg', temp: '0–15°C',
+  chips: ['2 nights', '🧥 Pack winter jackets'],
+  hotel: { name: "Pao’s Leisure Hotel Sapa", address: 'Muong Hoa St, Sa Pa', lat: 22.3270, lng: 103.8466, note: '6 deluxe valley-view rooms. 15 minutes\' walk (uphill back) to the Stone Church.' },
+  alerts: [
+    { level: 'red', html: '<b>It\'s properly cold.</b> Fansipan summit is often <b>below 0°C</b> in December, with frost or snow possible. Everyone, kids too, needs a down jacket, thermals, a beanie, gloves and grippy waterproof shoes.' },
+    { level: 'amber', html: '<b>Weather decides everything on 18 Dec.</b> Check the Fansipan forecast on the evening of the 17th. If it\'s clear, ask the guide for the first cable car (about 8:00). The summit funicular is <b>not included</b> (pay on the spot) but it saves about 600 steps for seniors.' },
+    { level: 'amber', html: '<b>Rainbow Slide:</b> we couldn\'t find an exact address, so its pin is a best guess near the Ban Mong coaster. The guide will know.' }
+  ],
+  plan: [
+    { schedule: [
+        ['07:00', 'Breakfast and check out in Hanoi', 'eat'],
+        ['07:30', 'Private bus to Sapa (6–7 hrs). Pack snacks, since the expressway rest stops are basic'],
+        ['~13:30', 'Late lunch in Sapa town: Moment Romantic (L2) or Good Morning Vietnam (L3)', 'eat'],
+        ['14:30', 'Check in at Pao’s and put on warm layers'],
+        ['15:30', 'Cat Cat Village (~1.5–2 hrs, steep steps; motorbike taxi back up)', 'key'],
+        ['17:15', 'Rainbow Slide + Alpine Coaster. <b>The coaster closes ~18:00</b>, so ask the guide to swap the order if running late'],
+        ['19:00', 'Dinner at Bollywood Spice (I1) and an early night', 'eat']
+      ],
+      when: 'Day 3 · Thu 17 Dec', img: 'images/sapa_catcat.jpg', title: 'Drive up · Cat Cat Village · Rainbow Slide · Alpine Coaster', text: 'The private bus from Hanoi takes 6–7 hours, then a rest at the hotel. In the afternoon, take the stone paths down through Cat Cat to the waterfall (hire a motorbike taxi back up). Then the slide and Sapa\'s longest mountain coaster, about 1 km at up to 40 km/h.' },
+    { schedule: [
+        ['07:00', 'Breakfast. Check the summit forecast', 'eat'],
+        ['07:45', 'Sun Plaza → Muong Hoa mountain train', 'key'],
+        ['08:15', 'Fansipan cable car (~20 min) up to 2,800 m'],
+        ['09:00', 'Summit: funicular (170k up / 150k down, own cost) or 600 steps', 'key'],
+        ['11:30', 'Cable car and train back down'],
+        ['12:15', 'Lunch: Van Sam buffet at Hoang Lien station (L4), with a veg section', 'eat'],
+        ['13:30', 'Drive to O Quy Ho Pass (~40 min), stopping at Silver Waterfall'],
+        ['14:30', 'Cloud Dragon Glass Bridge, plus zipline and swing add-ons', 'key'],
+        ['16:30', 'Back in town'],
+        ['18:00', 'Red Dao herbal bath and massage (book for 13)'],
+        ['19:30', 'Dinner: hotpot at Moment Romantic or Little Sapa', 'eat']
+      ],
+      when: 'Day 4 · Fri 18 Dec', img: 'images/sapa_cable.jpg', title: 'Muong Hoa train · Fansipan cable car · Cloud Dragon Glass Bridge', text: 'Take the mountain train from Sun Plaza, then the world\'s longest cable car up to 2,800 m and the last stretch to the 3,143 m summit. In the afternoon, cross the glass bridge over O Quy Ho Pass, stopping at Silver Waterfall on the way.' },
+    { schedule: [
+        ['07:00', 'Breakfast', 'eat'],
+        ['07:45', 'Ham Rong Mountain or Sapa Market (last-minute brocade)'],
+        ['09:30', 'Check out'],
+        ['~10:30', 'Limousine bus back to Hanoi (6–7 hrs), arriving ~17:00 for the night market', 'key']
+      ],
+      when: 'Day 5 · Sat 19 Dec · morning', free: true, img: 'images/sapa_rice.jpg', title: 'Slow morning, then back to Hanoi', text: 'Before check-out, walk Ham Rong Mountain or the lake, or shop at Sapa Market. Then a 6–7 hour limousine bus back to Hanoi, in time for the weekend night market.' }
+  ],
+  views: [
+    { label: 'Sapa town', center: [22.3345, 103.8430], zoom: 15 },
+    { label: 'Fansipan & glass bridge', center: [22.338, 103.800], zoom: 12 },
+    { label: 'Show all', all: true }
+  ],
+costs: {
+    included: ['Private bus Hanoi → Sapa (17 Dec) and limousine bus back (19 Dec)', 'Cat Cat Village, Rainbow Slide and Mong Village Alpine Coaster', 'Muong Hoa mountain train and Fansipan cable car', 'Cloud Dragon Glass Bridge entry', 'English-speaking guide and daily breakfast'],
+    extra: ['<b>Fansipan summit funicular</b> ("train to the summit"): ~170k VND up / 150k down per person, pay on the spot', 'Glass bridge add-ons: zipline, "death" swing, sky bike (~150k VND each, cash)', 'Bungee jumping and paragliding (listed in the package, but no 2026 operator found, so ask the guide)', 'Motorbike taxi back up from Cat Cat (~30–50k)', 'All lunches and dinners, including the Van Sam buffet', 'Herbal baths and massage', 'Optional: <b>Fuso Limousine 19-seater upgrade</b> for 17–19 Dec, USD 26/adult']
+  },
+  groups: [
+{ type: 'adventure', sub: 'The package lists these "at your own cost". Prices are from 2025–26 listings, so check on the day. Everything closes in high wind or fog.', items: [
+      { name: 'Mong Village Alpine Coaster', short: 'Alpine Coaster (G3)', when: '17 Dec · included', price: '~250k VND at gate', note: 'About 1 km at up to 40 km/h. Kids ride with an adult. Closes in heavy rain.' },
+      { name: 'Rainbow Slide', short: 'Rainbow Slide (G2)', when: '17 Dec · included', note: 'Bright tube slide down the hillside. Lots of stairs back up.' },
+      { name: 'Fansipan summit funicular', short: 'Summit funicular', when: '18 Dec · own cost', price: '170k up / 150k down', note: 'Saves about 600 steps at 3,000 m. Worth it for seniors and kids.' },
+      { name: 'Cloud Dragon zipline, swing & sky bike', short: 'Glass bridge zipline/swing', when: '18 Dec · own cost', price: '~150k VND each', note: 'Cash only. Usually 120 cm+ and under 100 kg (unverified).' },
+      { name: 'Bungee jumping & paragliding', short: 'Bungee / paragliding', when: '18 Dec · ask guide', note: 'Named in the tour package, but no current operator or price found. May not run in December.' },
+      { name: 'Lao Chai – Ta Van valley trek', short: 'Valley trek', when: '19 Dec morning option', note: 'Easy rice-terrace walk with village homestays. Half day by car.' }
+    ]},
+    { type: 'lunch', sub: 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu. Sapa hotpot broth is usually fish-based, so ask for a separate mushroom/veg hotpot.', items: [
+      { name: 'Expressway rest stop (Km117, Yen Bai)', short: 'Expressway rest stop', when: '17 Dec en route', veg: 'limited', note: 'Basic canteen only. Better to bring snacks and eat in Sapa.' },
+      { name: 'Moment Romantic Restaurant', short: 'Moment Romantic', address: '1A Thac Bac', lat: 22.3349, lng: 103.8408, when: '17 Dec late lunch · dinners', veg: 'yes', price: 'Hotpot ~530k', note: 'Separate veg hotpot, veg curries and naan, plus chicken dishes. HappyCow-listed. Good for groups.' },
+      { name: 'Good Morning Vietnam', address: '63B Fansipan St', lat: 22.3368, lng: 103.8423, when: '17 Dec late lunch', veg: 'yes', rating: '4.2 Spinach', note: 'Pho, banh xeo and veggie coconut curry. Vegan dishes marked.' },
+      { name: 'Van Sam buffet (Fansipan, Hoang Lien station)', short: 'Van Sam buffet (Fansipan)', address: 'Hoang Lien cable car station, 2F', lat: 22.3328, lng: 103.8232, when: '18 Dec lunch', veg: 'yes', price: 'Combo ~1.2M adult / 900k child incl. cable car', note: '50+ dishes, 10:30–15:00, with a veg section. Only a café at the summit.' },
+      { name: 'Little Sapa Restaurant', short: 'Little Sapa', address: '5 Dong Loi St', lat: 22.3357, lng: 103.8432, when: 'Lunch or dinner', veg: 'yes', rating: '4.9 Tripadvisor (secondhand)', note: 'Cheap family place, so call 038 806 3526 for 13. Ask for a mushroom hotpot.' }
+    ]},
+    { type: 'tour', items: [
+      { name: 'Cat Cat Village', address: '~2 km below town', lat: 22.3290, lng: 103.8347, note: 'Steep stone steps to the waterfall. Wear grippy shoes.' },
+      { name: 'Rainbow Slide (location approx.)', short: 'Rainbow Slide', address: 'Near Ban Mong, Muong Hoa road', lat: 22.3223, lng: 103.8660, note: 'Pin is a best guess. Expect many stairs.' },
+      { name: 'Mong Village Alpine Coaster', short: 'Alpine Coaster', address: 'Cau May, ~4 km on Muong Hoa road', lat: 22.3221, lng: 103.8672, note: 'Kids ride with an adult. Closes in bad weather.' },
+      { name: 'Sun Plaza & Muong Hoa Mountain Train', short: 'Sun Plaza · mountain train', address: 'Town square', lat: 22.3346, lng: 103.8405, note: 'Train down to the cable car station. Arrive early to beat queues.' },
+      { name: 'Fansipan Legend Cable Car (Hoang Lien Station)', short: 'Fansipan cable car', address: 'Muong Hoa valley', lat: 22.3332, lng: 103.8227, note: 'About 20 minutes over the valley. Pin is approximate.' },
+      { name: 'Fansipan Peak (3,143 m)', short: 'Fansipan summit', address: 'Hoang Lien Son range', lat: 22.3031, lng: 103.7754, note: 'Often 0°C or below. Go slowly at this altitude.' },
+      { name: 'Cloud Dragon (Rong May) Glass Bridge', short: 'Glass bridge', address: 'O Quy Ho Pass, ~18 km', lat: 22.3711, lng: 103.7625, note: 'Very windy. Visibility depends on cloud.' }
+    ]},
+    { type: 'todo', items: [
+      { name: 'Sapa Stone Church', address: 'Town square', lat: 22.3351, lng: 103.8423, note: 'Lit up at night with Christmas decorations in mid-December. Free.' },
+      { name: 'Sapa Lake', address: 'Town centre', lat: 22.3381, lng: 103.8463, note: 'Flat 20-minute loop. Good on the evening of the 17th or 18th.' },
+      { name: 'Ham Rong Mountain', address: 'Gate near Stone Church', lat: 22.3336, lng: 103.8468, note: 'Gardens and viewpoints, 1.5–2 hours with stairs. Good for the 19th.' },
+      { name: 'Silver Waterfall (Thac Bac)', short: 'Silver Waterfall', address: 'QL4D, ~12 km', lat: 22.3632, lng: 103.7768, note: 'On the way to the glass bridge. Short, steep climb.' },
+      { name: 'Love Waterfall', address: 'Off QL4D, ~14 km', lat: 22.3473, lng: 103.7724, note: '1.5 km forest walk. Only if time allows.' },
+      { name: 'Lao Chai – Ta Van valley', short: 'Lao Chai – Ta Van', address: 'Muong Hoa valley, ~8 km', lat: 22.3100, lng: 103.8762, note: 'Rice terraces and villages. A half-day option by car.' }
+    ]},
+    { type: 'shop', items: [
+      { name: 'Sapa Night Market', address: 'Do Quyen St (ask hotel)', lat: 22.3386, lng: 103.8515, note: 'It has moved in past years, so confirm the location. Bargain politely.' },
+      { name: 'Sapa Market (brocade upstairs)', short: 'Sapa Market', address: 'Luong Dinh Cua St', lat: 22.3383, lng: 103.8520, note: 'Hmong and Dao textiles, bags, scarves and mountain foods.' },
+      { name: 'Indigo Cat (fair-trade crafts)', short: 'Indigo Cat', address: '34 Fansipan St', lat: 22.3340, lng: 103.8400, note: 'Fixed prices, good quality. Confirm it\'s open.' },
+      { name: 'Cat Cat Village craft stalls', short: 'Cat Cat crafts', address: 'Inside Cat Cat', lat: 22.3292, lng: 103.8350, note: 'Indigo batik and embroidery. Buy while you\'re there.' }
+    ]},
+    { type: 'spa', heading: 'Red Dao herbal baths & massage', items: [
+      { name: 'Relax Massage & Spa', address: '50A Thach Son St', lat: 22.3368, lng: 103.8478, rating: '4.9 Google · 7,400+ reviews', note: 'Red Dao herbal bath, then massage. English-speaking staff.' },
+      { name: 'Eden Central Massage & Spa', short: 'Eden Central Spa', address: '07 Fansipan St', lat: 22.3352, lng: 103.8412, rating: '4.9 Google · 8,000+ reviews', note: 'Herbal baths and tea near the square. Book this branch.' },
+      { name: 'Halosa Massage & Spa', short: 'Halosa Spa', address: '63C Fansipan St', lat: 22.3335, lng: 103.8398, rating: '4.9 Google · 1,600+ reviews', note: 'Bath and massage package about 690k VND.' },
+      { name: 'Heaven Massage & Herbal Bath', short: 'Heaven Massage', address: '153 Thach Son St', lat: 22.3375, lng: 103.8500, rating: '4.7 Google', note: 'Budget option with private steam saunas. Recent reviews are mixed.' }
+    ]},
+    { type: 'indian', sub: 'Options are few up here. Book Bollywood Spice ahead and pack some theplas and snacks as backup.', items: [
+      { name: 'Bollywood Spice', address: '22A Muong Hoa St', lat: 22.3328, lng: 103.8442, rating: '4.4 Google · 930+ reviews', note: 'Best-rated. Paneer dishes. Walkable from the hotel. Open 9:00–22:30.' },
+      { name: 'Ganesh Sapa Indian Restaurant', short: 'Ganesh Sapa', address: '03 Thac Bac St', lat: 22.3357, lng: 103.8390, rating: '3.9 Google', note: 'Veg thali and dosa. Mixed reviews.' },
+      { name: "Namaste Omar’s", address: '3 Thac Bac St', lat: 22.3359, lng: 103.8392, rating: '4.6 Google', note: 'May be temporarily closed, so check before going. Halal.' },
+      { name: 'SU – Sapa Vegetarian (not Indian)', short: 'SU Vegetarian (veg)', address: '39 Hoang Dieu St', rating: '4.5 HappyCow', note: 'Fully vegetarian Vietnamese food. A good veg fallback.' }
+    ]},
+    { type: 'cafe', heading: 'Cafés with a view', items: [
+      { name: 'Le Gecko Café', address: '02 Ngu Chi Son St', lat: 22.3363, lng: 103.8429, rating: '4.7 Google · 3,400+ reviews', note: 'Patio with Fansipan and lake views. Kid-friendly food.' },
+      { name: 'Gem Valley Art Gallery Coffee', short: 'Gem Valley Coffee', address: '08 Cat Cat Rd', lat: 22.3309, lng: 103.8349, rating: '4.9 Google', note: 'Valley terrace at the top of Cat Cat. Perfect on 17 Dec.' },
+      { name: 'Café Bao Cap', address: '16c Cau May', lat: 22.3371, lng: 103.8440, rating: '4.8 Google · 3,500+ reviews', note: 'Retro café facing the lake. Egg coffee or hot cocoa.' },
+      { name: 'Fansipan Terrace Café', address: '67 Fansipan St', lat: 22.3328, lng: 103.8390, rating: '4.6 Google', note: 'Muong Hoa valley views. Cloud seas on clear mornings.' },
+      { name: 'Absinthe Rooftop (Hotel de la Coupole)', short: 'Absinthe Rooftop', address: '1 Hoang Lien St', lat: 22.3348, lng: 103.8404, note: '360° view next to Sun Plaza. Upscale.' }
+    ]}
+  ],
+  weather: 'About 5–15°C by day and 0–3°C at night, with fog and drizzle. Below freezing on Fansipan. Rooms can be damp, so ask for a heater.',
+  tips: [
+'💵 <b>Cash:</b> Sapa ATMs can run dry and exchange counters give poor rates. Bring enough VND from Hanoi (glass-bridge add-ons, spas and motorbike taxis are cash only).',
+    '📶 <b>Signal:</b> Viettel has the best coverage, including on Fansipan. Download offline Google Maps for the valleys',
+    '🧥 Layers: down jacket, thermals, beanie, gloves, scarf, warm socks, waterproof grippy shoes, and a poncho.',
+    '🚶 The streets are steep and the walk back to the hotel is uphill. Use taxis or buggies for seniors and at night.',
+    '💆 Book herbal-bath slots for 13 people a day ahead by WhatsApp or Zalo. Perfect after Fansipan.',
+    '💵 Bring cash (VND) for markets, spas and motorbike taxis. Bargain gently.'
+  ]
+};
+renderCity();
+</script>
+</body>
+</html>

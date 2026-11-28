@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da Nang &amp; Hoi An</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/city.js"></script>
+<script>
+window.CITY = {
+  file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', mapsSuffix: 'Vietnam',
+  days: 'Days 9–11', dates: '23–26 Dec 2026',
+  tagline: 'Christmas on the coast: a fire-breathing dragon bridge, marble caves and the lantern-lit river of Hoi An.',
+  hero: 'images/hoian.jpg', temp: '19–25°C',
+  chips: ['3 nights', '🎄 Christmas Eve here', '☔ Pack umbrellas'],
+  hotel: { name: 'Wyndham Danang Golden Bay', address: '01 Le Van Duyet, Son Tra', lat: 16.0981, lng: 108.2244, note: '3 corner two-bedroom suites. 10–15 minutes to the cathedral, Han Market and Dragon Bridge.' },
+  alerts: [
+    { level: 'amber', html: '<b>Dragon Bridge breathes fire on Fri 25 Dec at 9pm.</b> The operator says the show runs Fri–Sun (some older sites say Sat–Sun only). If you\'re back from the Hoi An lantern boat by about 8:45pm, watch it from the Han River bank. There\'s no show on Wed 23 or Thu 24.' },
+    { level: 'amber', html: '<b>Christmas Eve (Thu 24 Dec):</b> the streets around the Pink Cathedral get packed. Go before 7pm, agree a meeting point and keep the kids close. Mass times are unconfirmed.' }
+  ],
+  plan: [
+    { schedule: [
+        ['11:00–14:00', 'Suggested flight from Phu Quoc (~1h45). Check a direct flight runs on 23 Dec', 'fly'],
+        ['+30 min', 'DAD → Wyndham Golden Bay (~15–20 min)'],
+        ['~14:30', 'Late lunch: Pizza 4P’s (L1) near the airport or Bep Cuon (L2)', 'eat'],
+        ['16:30', 'Lady Buddha on Son Tra at sunset (cover shoulders and knees)', 'key'],
+        ['19:00', 'Son Tra night market. Dinner at Family Indian (I3)', 'eat']
+      ],
+      when: 'Day 9 · Wed 23 Dec', free: true, img: 'images/danang_dragon.jpg', title: 'Fly in from Phu Quoc · Lady Buddha at sunset', text: 'The guide meets you at the airport and takes you to the hotel. In the afternoon, visit the 67 m Lady Buddha on Son Tra, 20 minutes away with great bay views. Then Son Tra night market by Dragon Bridge.' },
+    { schedule: [
+        ['07:30', 'Breakfast', 'eat'],
+        ['08:30', 'Marble Mountains (opens 7:00). Take the lift, then caves and pagodas', 'key'],
+        ['11:45', 'Lunch: Xanh House at the Hyatt (L4), 5 min away, with lots of veg', 'eat'],
+        ['13:30', 'Spa afternoon: Herbal Spa An Thuong (M4) or Sum Spa (M2)'],
+        ['16:30', 'Han Market (coffee, cashews, dried fruit)'],
+        ['17:30', '<b>Pink Cathedral before the crowds</b> (go by 18:00)', 'key'],
+        ['18:30', "Christmas Eve dinner, <b>booked ahead</b>: Pizza 4P’s Indochina (L5), Grand Mercure buffet (L6) or Rang (I1)", 'eat'],
+        ['20:30', 'Han River lights stroll. Agree a family meeting point']
+      ],
+      when: 'Day 10 · Thu 24 Dec · Christmas Eve', free: true, img: 'images/dn_marble.jpg', title: 'Marble Mountains · spa · Pink Cathedral', text: 'In the morning, explore the caves and pagodas of Marble Mountains (take the lift to mid-level). Spa in the afternoon, then Han Market and the lit-up <b>Pink Cathedral</b> at dusk for Christmas Eve.' },
+    { schedule: [
+        ['08:00', 'Breakfast, then a slow morning: My Khe beach walk or café', 'eat'],
+        ['11:30', "Lunch in Da Nang: Madame Lan (L3) or Pizza 4P’s Indochina (L5)", 'eat'],
+        ['13:30', 'Tour starts: drive to Cam Thanh (~45 min)'],
+        ['14:15', 'Bay Mau coconut forest basket boats', 'key'],
+        ['15:45', 'Hoi An Old Town walk: Japanese Bridge and assembly halls. Order any tailoring now'],
+        ['18:00', "Dinner: Morning Glory (L7) or Vy’s Market (L8). Book for 13", 'eat'],
+        ['19:00', 'Lantern boat (15 min). Release your flower garland', 'key'],
+        ['19:30', 'Hoi An night market'],
+        ['20:05', 'Leave Hoi An (~45 min)'],
+        ['21:00', '🐉 Dragon Bridge breathes fire (Fri show), viewed from the Han River bank', 'key']
+      ],
+      when: 'Day 11 · Fri 25 Dec · Christmas', img: 'images/danang_basket.jpg', title: 'Basket boats · Hoi An Old Town · lantern boat', text: 'Spin in bamboo basket boats through the Bay Mau coconut forest, then the Japanese Covered Bridge and assembly halls. After dark, take a 15-minute boat among floating lanterns and release your own wish. Order Hoi An tailoring in the morning.' },
+    { schedule: [
+        ['07:30', 'Breakfast and check out. Leave big suitcases with the tour vehicle', 'eat'],
+        ['08:30', 'Drive to the Ba Na cable car (~45–60 min)']
+      ],
+      when: 'Day 12 · Sat 26 Dec', img: 'images/hoian_bridge.jpg', title: 'Check out → Ba Na Hills', text: 'Leave big suitcases with the tour vehicle and take a small overnight bag up the mountain. <a href="BaNaHills.html">See the Ba Na Hills guide →</a>' }
+  ],
+  views: [
+    { label: 'Da Nang', center: [16.068, 108.238], zoom: 13 },
+    { label: 'Hoi An Old Town', center: [15.8778, 108.3290], zoom: 16 },
+    { label: 'Both', all: true }
+  ],
+costs: {
+    included: ['Cam Thanh basket boat and coconut forest', 'Hoi An Old Town walk, entrance tickets as per the programme', '15-minute lantern boat with flower garland', 'Electric vans when coaches are restricted in Hoi An', 'Airport transfer, guide and daily breakfast'],
+    extra: ['Lunches and dinners, including Christmas Eve', 'Marble Mountains (~40k VND + lift) and Sun Wheel', 'Spa and Hoi An tailoring (simple items only: ask the shop to deliver to the Wyndham by 07:30 on 26 Dec)', 'Parasailing and jet ski (often red-flagged in December)', "Wyndham’s Christmas Eve buffet is optional (~1.5M VND). <b>Ask Travel Waves which hotel the \"compulsory Xmas dinner\" clause applies to</b>", '<b>Phu Quoc → Da Nang flight</b>']
+  },
+  groups: [
+{ type: 'adventure', items: [
+      { name: 'Basket-boat spinning', short: 'Basket boats (G1)', when: '25 Dec · included', note: 'Locals spin the round bamboo boats. Kids love it, so hold on to phones.' },
+      { name: 'Marble Mountains caves climb', short: 'Marble Mountains caves', when: '24 Dec · own cost', price: '~40k VND + lift', note: 'Cave scrambles and steep steps to viewpoints.' },
+      { name: 'Parasailing at My Khe', short: 'Parasailing (My Khe)', when: 'Weather permitting', price: '~650k VND', note: 'December seas are often rough and red-flagged, so Phu Quoc is the better bet.' },
+      { name: 'Dragon Bridge fire & water show', short: 'Dragon fire show (Fri 21:00)', when: '25 Dec · free', note: "The dragon spits fire, then water. Stand back if you don’t want to get wet!" },
+      { name: 'Sun Wheel & Asia Park rides', short: 'Sun Wheel', when: 'Evening · own cost', note: 'Giant wheel with city views from ~16:30.' }
+    ]},
+    { type: 'lunch', sub: 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
+      { name: "Pizza 4P’s Hoang Van Thu", short: "Pizza 4P’s (near airport)", address: '8 Hoang Van Thu, Hai Chau', lat: 16.0595, lng: 108.2210, when: '23 Dec lunch on arrival', veg: 'yes', note: '10 minutes from DAD. Lots of veg, chicken options, kid-proof. Reserve for 13.' },
+      { name: 'Bep Cuon', address: '31-33 Tran Bach Dang', lat: 16.0640, lng: 108.2430, when: '23 Dec lunch', veg: 'yes', rating: 'Michelin Selected 2025', note: 'Big group tables. Roll-your-own spring rolls are fun for kids.' },
+      { name: 'Madame Lan', address: '4 Bach Dang, Hai Chau', lat: 16.0835, lng: 108.2225, when: '25 Dec lunch', veg: 'limited', rating: 'Michelin Selected 2024', note: 'Very large, built for groups, 5 min from the hotel. Chicken rice and veg dishes. Tel +84 90 569 75 55.' },
+      { name: 'Xanh House (Hyatt Regency)', short: 'Xanh House (Hyatt)', address: '5 Truong Sa, Ngu Hanh Son', lat: 16.0135, lng: 108.2630, when: '24 Dec lunch', veg: 'yes', note: 'Reliable resort restaurant 5 min from Marble Mountains. Lunch 12–15. Reserve.' },
+      { name: "Pizza 4P’s Indochina", short: "Pizza 4P’s Indochina", address: '74 Bach Dang (L2)', lat: 16.0705, lng: 108.2245, when: 'Christmas Eve dinner / lunch', veg: 'yes', note: 'Kid favourite near Han Market. Book now, as Christmas Eve gets busy.' },
+      { name: 'La Rive Gauche (Grand Mercure) – Christmas Eve buffet', short: 'Grand Mercure Xmas buffet', address: 'Green Island, Hai Chau', lat: 16.0436, lng: 108.2289, when: '24 Dec 18:00–22:00', veg: 'yes', price: '2025: 1,199,000++ · kids 7–11 half', note: 'Runs every year. 2026 price TBA, with an early-bird discount.' },
+      { name: 'Morning Glory Original', short: 'Morning Glory (Hoi An)', address: '106 Nguyen Thai Hoc, Hoi An', lat: 15.8770, lng: 108.3280, when: '25 Dec dinner', veg: 'yes', note: 'Seats ~148 with private rooms. Book, since evening queues are long.' },
+      { name: "Vy’s Market Restaurant", short: "Vy’s Market (Hoi An)", address: '3 Nguyen Hoang, An Hoi', lat: 15.8762, lng: 108.3263, when: '25 Dec dinner', veg: 'limited', note: 'Food-hall stations built for groups, next to the lantern boats.' },
+      { name: 'Minh Hien Vegetarian (Hoi An)', short: 'Minh Hien (veg, Hoi An)', address: '26 Thai Phien, Hoi An', lat: 15.8812, lng: 108.3302, when: '25 Dec (check hours)', veg: 'yes', note: 'All-veg. Some say it closes at 17:00, so call for 13.' }
+    ]},
+    { type: 'tour', items: [
+      { name: 'Bay Mau Coconut Forest basket boats', short: 'Basket boats (Cam Thanh)', address: 'Cam Thanh, Hoi An', lat: 15.8855, lng: 108.3675, note: 'Basket-boat spinning show. Hats and life jackets on.' },
+      { name: 'Japanese Covered Bridge', short: 'Japanese Bridge', address: 'Hoi An Old Town', lat: 15.8772, lng: 108.3260, note: 'The Old Town icon, freshly restored in 2024.' },
+      { name: 'Fujian Assembly Hall', short: 'Fujian Hall', address: '46 Tran Phu, Hoi An', lat: 15.8781, lng: 108.3310, note: 'Ornate Chinese assembly hall.' },
+      { name: 'Hoai River lantern boat', short: 'Lantern boat', address: 'Near An Hoi Bridge', lat: 15.8764, lng: 108.3264, note: 'Very busy at Christmas, so hold kids\' hands.' }
+    ]},
+    { type: 'todo', items: [
+      { name: 'Dragon Bridge fire & water show', short: 'Dragon Bridge (Fri 9pm)', address: 'Han River', lat: 16.0612, lng: 108.2279, note: 'Fri, Sat and Sun at 9pm, about 15 minutes. Fri 25 Dec works.' },
+      { name: 'Pink Cathedral (Con Ga Church)', short: 'Pink Cathedral', address: '156 Tran Phu', lat: 16.0667, lng: 108.2231, note: 'Lit up on Christmas Eve. Go early in the evening.' },
+      { name: 'Lady Buddha / Linh Ung Pagoda', short: 'Lady Buddha (Son Tra)', address: 'Son Tra Peninsula', lat: 16.1002, lng: 108.2784, note: 'Free. Cover shoulders and knees. 20 minutes from the hotel.' },
+      { name: 'Marble Mountains', address: 'Ngu Hanh Son', lat: 16.0040, lng: 108.2628, note: 'Caves and pagodas. Lift to mid-level, many steps.' },
+      { name: 'My Khe Beach', address: 'Vo Nguyen Giap', lat: 16.0756, lng: 108.2469, note: 'Rough December seas, so walk and paddle only.' },
+      { name: 'Sun Wheel (Asia Park)', short: 'Sun Wheel', address: '1 Phan Dang Luu', lat: 16.0405, lng: 108.2275, note: 'Night city views from about 16:30.' },
+      { name: 'Helio Night Market', address: '2 Thang 9 St', lat: 16.0371, lng: 108.2248, note: 'Food stalls and live music, 17:30–22:30.' },
+      { name: 'Son Tra Night Market', address: 'Ly Nam De × Mai Hac De', lat: 16.0607, lng: 108.2315, note: 'By Dragon Bridge, 17:00–23:00.' },
+      { name: 'Hoi An Night Market', address: 'An Hoi islet', lat: 15.8758, lng: 108.3255, note: 'Lantern stalls. Fits around the boat ride.' }
+    ]},
+    { type: 'shop', items: [
+      { name: 'Han Market', address: '119 Tran Phu, Da Nang', lat: 16.0684, lng: 108.2243, note: 'Coffee, cashews and dried fruit downstairs, fabric upstairs.' },
+      { name: 'Bebe Tailor', address: '5-7 Hoang Dieu, Hoi An', lat: 15.8770, lng: 108.3330, note: 'Popular and high-end. Order early on tour day for fittings.' },
+      { name: 'A Dong Silk', address: '62 Tran Hung Dao, Hoi An', lat: 15.8800, lng: 108.3270, note: 'Long-established (1997). Ships overseas if fittings run late.' },
+      { name: 'Yaly Couture', address: '358 Nguyen Duy Hieu, Hoi An', lat: 15.8781, lng: 108.3338, note: 'Premium. Allow 2 fittings.' }
+    ]},
+    { type: 'spa', items: [
+      { name: 'Herbal Spa (Duong Dinh Nghe)', short: 'Herbal Spa', address: '201 Duong Dinh Nghe', lat: 16.0691, lng: 108.2365, rating: '4.8 Klook · 2,300 reviews', note: 'Closest well-reviewed spa, 10 minutes from the hotel.' },
+      { name: 'Sum Spa', address: '15 Lam Hoanh', lat: 16.0625, lng: 108.2454, rating: '4.9 Trip.com · 490 reviews', note: 'Near My Khe. Hair wash and massage combos.' },
+      { name: 'Charm Spa Grand', address: '36 Thai Phien', lat: 16.0645, lng: 108.2228, rating: '4.6 Klook', note: 'City centre. Pre-book on holidays.' },
+      { name: 'Herbal Spa – An Thuong', short: 'Herbal Spa (An Thuong)', address: '99-101 Phan Tu', lat: 16.0465, lng: 108.2459, rating: '4.8 Klook', note: 'Next to the Indian-restaurant strip.' }
+    ]},
+    { type: 'indian', items: [
+      { name: 'Rang – Internationally Indian', short: 'Rang', address: '384 Vo Nguyen Giap', lat: 16.0431, lng: 108.2479, rating: 'Michelin Bib Gourmand 2024 & 2025', note: 'Upscale, beachfront. Book for a group of 13.' },
+      { name: 'Indian Aroma', address: '24 An Thuong 6', lat: 16.0471, lng: 108.2455, rating: 'Michelin Guide listed', note: 'On the An Thuong expat strip.' },
+      { name: 'Family Indian Restaurant', short: 'Family Indian', address: '231 Ho Nghinh, Son Tra', lat: 16.0669, lng: 108.2434, note: 'Long-running and halal. Two AC floors. Closest to the hotel.' },
+      { name: 'Gujarat Indian Restaurant (pure veg)', short: 'Gujarat (pure veg)', address: '39-41 Do Ba', lat: 16.0500, lng: 108.2440, note: 'Gujarati and Punjabi thalis. Jain options mentioned. Mixed reviews.' },
+      { name: 'Ganesh Indian Restaurant', short: 'Ganesh Da Nang', address: '187 Le Quang Dao', lat: 16.0475, lng: 108.2462, note: 'Many veg options.' },
+      { name: "Baba’s Kitchen (Hoi An)", short: "Baba’s Kitchen (Hoi An)", address: 'Phan Chu Trinh, Hoi An', lat: 15.8784, lng: 108.3259, note: 'Dinner after the lantern boat. Check the address.' }
+    ]},
+    { type: 'cafe', items: [
+      { name: 'Cộng Cà Phê (Bach Dang)', short: 'Cộng Cà Phê', address: 'Bach Dang riverside', lat: 16.0690, lng: 108.2250, note: 'Coconut coffee with river views.' },
+      { name: 'XLIII Specialty Coffee', short: 'XLIII Coffee', address: '422 Ngo Thi Si', lat: 16.0481, lng: 108.2460, note: 'A top roaster with a visible roastery.' },
+      { name: 'Faifo Coffee (rooftop)', short: 'Faifo rooftop (Hoi An)', address: '130 Tran Phu, Hoi An', lat: 15.8772, lng: 108.3281, note: 'Rooftop over the Old Town tiles. Expect queues.' },
+      { name: 'Reaching Out Teahouse', short: 'Reaching Out Teahouse', address: '131 Tran Phu, Hoi An', lat: 15.8769, lng: 108.3272, note: 'Silent teahouse run by hearing-impaired staff.' },
+      { name: 'Hoi An Roastery', address: '135 Tran Phu, Hoi An', lat: 15.8771, lng: 108.3290, note: 'Reliable coffee inside the Old Town.' }
+    ]}
+  ],
+  weather: 'Mild, 19–25°C, with frequent showers in late December. The sea is often too rough to swim, so carry compact umbrellas.',
+  tips: [
+"💵 <b>Cash:</b> gold shops near Han Market (e.g. Tam Thinh, 142 Tran Phu) exchange USD, but some paused after 2026 rule changes. Vietcombank and BIDV are the fallback. Cards work at hotels, Pizza 4P’s and malls",
+    '🎄 <b>Christmas Eve:</b> book dinner for 13 now and ask for a veg set menu. Roads near the cathedral may close',
+    '🚕 For 13 people, book two 7-seat Grabs or a private van.',
+    '🎫 Hoi An Old Town ticket is about 120,000 VND per foreign adult (likely included in the tour). The Old Town is pedestrian-only in the evening.',
+    '👗 Order tailoring on the morning of 25 Dec. Simple items can be ready next day, and shops can courier to the hotel.',
+    '🛕 Lady Buddha and Marble Mountains: cover shoulders and knees, and expect lots of steps.'
+  ]
+};
+renderCity();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanoi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/city.js"></script>
+<script>
+window.CITY = {
+  file: 'Hanoi.html', name: 'Hanoi', mapsSuffix: 'Hanoi',
+  days: 'Days 1–2 & 5–6', dates: '15–17 & 19–20 Dec 2026',
+  tagline: 'Lakes, lanterns and a thousand years of history: craft villages, egg coffee and the buzzing Old Quarter.',
+  hero: 'images/hanoi_lake.jpg', temp: '15–20°C',
+  chips: ['✈️ Land 21:45 / 22:25 on 15 Dec', 'Weekend night market on Sat 19 Dec'],
+  hotel: { name: 'Somerset Grand Hanoi', address: '49 Hai Ba Trung, Hoan Kiem', lat: 21.0256, lng: 105.8466, note: '3 two-bedroom deluxe apartments.' },
+  alerts: [
+    { level: 'red', html: '<b>Late arrival on 15 Dec.</b> Both flights land after 21:30 and the second group lands 40 minutes after the first. Ask Travel Waves whether one transfer will wait for both groups, and confirm the <b>late-night transfer surcharge</b> (22:00–07:00: USD 25 guide + USD 20 vehicle, per way). The Korean Air connection in Seoul is only 1h10m. If it\'s missed, call the guide.' },
+    { level: 'red', html: '<b>Train Street access has changed.</b> Tours were banned in March 2025 and fewer trains are planned from 2026. Ask the guide on 16 Dec what is currently allowed, and ask a café for train times.' },
+    { level: 'amber', html: '<b>Saturday 19 Dec is a lucky night.</b> You\'re back from Sapa on a weekend, so the lake\'s walking street and the Old Quarter night market are both on (Fri–Sun evenings).' }
+  ],
+  plan: [
+    { schedule: [
+        ['21:45', '<b>Kushang family</b> lands (KE447, T2)', 'fly fam'],
+        ['22:25', '<b>Jass family + Ansh</b> land (OZ733, T2)', 'fly fam'],
+        ['22:30', 'Family 1 through immigration. Buy SIMs/cash at arrivals while waiting'],
+        ['23:10', 'Everyone out → guide + coach to the hotel (35–45 min at night)'],
+        ['~00:00', 'Check in at Somerset Grand and sleep', 'key']
+      ],
+      when: 'Day 1 · Tue 15 Dec · late night', img: 'images/hanoi_lake.jpg', title: 'Land at Noi Bai (T2) and head straight to bed', text: 'Korean Air KE447 lands at <b>9:45pm</b> and Asiana OZ733 at <b>10:25pm</b>. Allow about 45 minutes for immigration and bags. The guide meets you with a name board. The drive to the hotel takes about 45 minutes, so expect to check in around midnight.' },
+    { schedule: [
+        ['08:00', 'Breakfast at the hotel', 'eat'],
+        ['09:30', 'Leave for Quang Phu Cau (~1 hr)'],
+        ['10:30', 'Incense village: photos among the red bundles', 'key'],
+        ['11:45', 'Chuong hat village (~20 min): paint your nón lá'],
+        ['13:00', 'Lunch in Ha Dong on the way back (L1/L2)', 'eat'],
+        ['15:00', 'Train Street: coffee and the train (own cost)', 'key'],
+        ['16:30', 'Back at the hotel to rest (tour ~7 hrs, within the guide’s 8)'],
+        ['17:30', 'Walk around Hoan Kiem Lake and Ngoc Son Temple'],
+        ['18:30', 'Water-puppet show (book ahead)'],
+        ['19:45', 'Dinner: Namaste Hanoi (I1) or Uu Dam Chay (L6)', 'eat']
+      ],
+      when: 'Day 2 · Wed 16 Dec', img: 'images/hanoi_incense.jpg', title: 'Incense village · Conical hats · Train Street', text: 'Ask the guide for a gentle <b>9:30–10am start</b> after the long flight. Quang Phu Cau\'s courtyards of red incense, then Chuong village, where you paint your own <i>nón lá</i> to take home. Finish with coffee on Train Street. Squeeze in Hoan Kiem Lake and a water-puppet show in the evening.' },
+    { schedule: [
+        ['~10:30', 'Leave Sapa by limousine bus (6–7 hrs)'],
+        ['~17:00', 'Check in again at Somerset Grand'],
+        ['19:00', 'Walk to the car-free Walking Street (T2)', 'key'],
+        ['19:30', 'Night market: Hang Dao → Dong Xuan (S1)'],
+        ['20:30', 'Dinner at Kadhai (I2) or MAAZI (I3), then egg coffee at Café Giang', 'eat']
+      ],
+      when: 'Day 5 · Sat 19 Dec', free: true, img: 'images/hanoi_old.jpg', title: 'Back from Sapa: weekend night market', text: 'Walk in from the hotel, since the lake streets are car-free from about 7pm. Street games for the kids, cheap souvenirs from Hang Dao to Dong Xuan, and egg coffee at Café Giang.' },
+    { schedule: [
+        ['07:00', 'Breakfast and pack', 'eat'],
+        ['07:30', 'Optional: Ho Chi Minh Mausoleum (only if the flight is after 12:00)'],
+        ['08:30', 'Check out and leave for Noi Bai (45–60 min)'],
+        ['10:30–12:30', 'Best departure window for the Phu Quoc flight (book it!)', 'fly']
+      ],
+      when: 'Day 6 · Sun 20 Dec', free: true, img: 'images/hanoi_old1.jpg', title: 'Easy morning, then fly to Phu Quoc', text: 'Option: Ho Chi Minh Mausoleum early (it opens on Sundays; dress modestly) or the Temple of Literature. The guide takes you to the airport after breakfast.' }
+  ],
+  views: [
+    { label: 'Old Quarter & hotel', center: [21.0310, 105.8505], zoom: 15 },
+    { label: 'Craft villages (south)', center: [20.835, 105.790], zoom: 11 },
+    { label: 'Show all', all: true }
+  ],
+costs: {
+    included: ['English-speaking guide and AC coach for all touring and airport transfers', 'Quang Phu Cau incense village and Chuong hat village, including painting a hat you keep', 'Train Street visit', 'Daily breakfast at Somerset Grand', '2 bottles of water per person per day on the coach', 'Guide and driver gratuities for the scheduled tour'],
+    extra: ['Coffee or tea on Train Street', 'All lunches and dinners', 'Water-puppet tickets and any evening outings', '<b>Late-night airport transfer surcharge</b> on 15 Dec (after 22:00): USD 25 guide + USD 20 vehicle, per way', 'Early check-in', 'Tips for hotel staff', '<b>Hanoi → Phu Quoc flight</b> (domestic flights are not included)']
+  },
+  groups: [
+{ type: 'lunch', sub: 'The villages are rural with no proper restaurants, so the best lunch on 16 Dec is in Ha Dong on the drive back. ' + 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
+      { name: "Pizza 4P’s Aeon Mall Ha Dong", short: "Pizza 4P’s Ha Dong", address: 'Aeon Mall Ha Dong, 1F', lat: 20.9893, lng: 105.7516, when: '16 Dec lunch', veg: 'yes', note: 'Kid-friendly, clean toilets. Book via pizza4ps.com or call 1900 6043.' },
+      { name: 'Aeon Mall Ha Dong food floor', short: 'Aeon Ha Dong food floor', address: 'Aeon Mall Ha Dong', lat: 20.9898, lng: 105.7522, when: '16 Dec lunch', veg: 'yes', note: 'Lots of counters in one place (veg, chicken, Japanese, Korean), so everyone picks their own. Clean, with toilets.' },
+      { name: 'Quan An Ngon', address: '18 Phan Boi Chau', lat: 21.0263, lng: 105.8436, when: '16 Dec (near Train Street)', veg: 'limited', rating: 'Michelin Guide listed', note: 'Big villa courtyard, easy for 13. 10 min walk to Train Street.' },
+      { name: "Duong’s Restaurant", short: "Duong’s", address: '27 Ngo Huyen', lat: 21.0295, lng: 105.8488, when: 'Lunch or dinner', veg: 'limited', rating: 'Michelin-listed', note: 'Hanoi signature dishes near the cathedral. Book ahead.' },
+      { name: "Pizza 4P’s Trang Tien", short: "Pizza 4P’s Trang Tien", address: '43 Trang Tien', lat: 21.0248, lng: 105.8545, when: 'Any meal', veg: 'yes', note: 'A safe pick for kids and vegetarians near the Opera House.' },
+      { name: 'Uu Dam Chay (vegetarian)', short: 'Uu Dam Chay (veg)', address: '55 Nguyen Du', lat: 21.0192, lng: 105.8455, when: '16 Dec dinner', veg: 'yes', price: '~400–500k VND pp', rating: 'Michelin Bib Gourmand 2025', note: 'Elegant and fully vegetarian. Book.' },
+      { name: 'Madame Hien', address: '48 Hang Be', lat: 21.0328, lng: 105.8541, when: 'Dinner', veg: 'limited', price: 'Set menu ~375k VND', note: 'Refined Vietnamese. Ask for veg and chicken set menus for 13.' }
+    ]},
+    { type: 'tour', items: [
+      { name: 'Quang Phu Cau Incense Village', short: 'Incense village', address: 'Ung Hoa, ~35 km south', lat: 20.7990, lng: 105.7750, note: 'Courtyards full of red incense bundles. Best photos are in daylight.' },
+      { name: 'Chuong Conical Hat Village', short: 'Hat village', address: 'Thanh Oai, ~30 km south-west', lat: 20.8590, lng: 105.7700, note: 'Watch nón lá being made, paint your own and buy hats cheaply.' },
+      { name: 'Hanoi Train Street', short: 'Train Street', address: 'Phung Hung / Tran Phu', lat: 21.0297, lng: 105.8437, note: 'Access changes often. Ask a café for train times.' }
+    ]},
+    { type: 'todo', items: [
+      { name: 'Hoan Kiem Lake & Ngoc Son Temple', short: 'Hoan Kiem Lake', address: 'Dinh Tien Hoang', lat: 21.0307, lng: 105.8524, note: 'Red The Huc bridge to the island temple. Small entry fee.' },
+      { name: 'Weekend Walking Street', short: 'Walking Street (Fri–Sun)', address: 'Around Hoan Kiem Lake', lat: 21.0288, lng: 105.8527, note: 'Car-free Fri–Sun about 7pm to midnight. Street games and performers.' },
+      { name: 'Thang Long Water Puppet Theatre', short: 'Water puppets', address: '57B Dinh Tien Hoang', lat: 21.0318, lng: 105.8532, note: '50-minute show the kids will love. Book 13 seats a day ahead.' },
+      { name: 'Hoa Lo Prison Relic', short: 'Hoa Lo Prison', address: '1 Hoa Lo', lat: 21.0253, lng: 105.8463, note: 'Next to the hotel, about 1 hour. Some exhibits may upset young kids.' },
+      { name: "St Joseph’s Cathedral", short: "St Joseph’s Cathedral", address: '40 Nha Tho', lat: 21.0287, lng: 105.8489, note: 'Christmas lights and a nativity scene in mid-December.' },
+      { name: 'Temple of Literature', address: '58 Quoc Tu Giam', lat: 21.0285, lng: 105.8355, note: "Vietnam’s first university (1070). Calm gardens, 10 minutes by Grab." },
+      { name: 'Ho Chi Minh Mausoleum', short: 'HCM Mausoleum', address: '2 Hung Vuong, Ba Dinh', lat: 21.0368, lng: 105.8346, note: 'Mornings only, closed Mon & Fri. Possible on Sun 20 Dec. Modest dress.' },
+      { name: 'Opera House & Trang Tien ice cream', short: 'Opera House', address: '1 Trang Tien', lat: 21.0242, lng: 105.8576, note: 'French colonial landmark. Kem Tràng Tiền ice cream is nearby.' },
+      { name: 'Long Bien Bridge', address: 'North of the Old Quarter', lat: 21.0430, lng: 105.8590, note: 'Historic 1902 bridge with sunset views.' }
+    ]},
+    { type: 'shop', items: [
+      { name: 'Old Quarter Weekend Night Market', short: 'Night market (Fri–Sun)', address: 'Hang Dao → Dong Xuan', lat: 21.0350, lng: 105.8505, note: 'Fri–Sun about 6–11pm. Go on Sat 19 Dec. Cash only, so bargain.' },
+      { name: 'Dong Xuan Market', address: 'Dong Xuan, Hoan Kiem', lat: 21.0382, lng: 105.8497, note: 'Biggest covered market. Coffee, dried fruit and souvenirs in bulk.' },
+      { name: 'Hang Gai (Silk Street)', short: 'Silk Street', address: 'Hang Gai', lat: 21.0322, lng: 105.8491, note: 'Silk scarves, áo dài and tailoring (allow 1–2 days).' },
+      { name: 'Hang Ma Street', address: 'Hang Ma', lat: 21.0365, lng: 105.8490, note: 'Paper-decorations street, full of Christmas décor in December. Kids love it.' },
+      { name: 'Hang Bac (Silver Street)', short: 'Silver Street', address: 'Hang Bac', lat: 21.0342, lng: 105.8530, note: 'Silver jewellery and lacquerware. Compare prices.' },
+      { name: 'Trang Tien Plaza', address: '24 Hai Ba Trung', lat: 21.0247, lng: 105.8540, note: 'Air-conditioned luxury mall near the hotel. Fixed prices.' }
+    ]},
+    { type: 'spa', items: [
+      { name: 'La Siesta Spa', address: '94 Ma May', lat: 21.0352, lng: 105.8528, rating: 'Top-rated on Tripadvisor', note: 'Clean, professional, good-value packages. Book ahead for a group.' },
+      { name: 'Orient Spa', address: '26 Au Trieu', lat: 21.0292, lng: 105.8490, rating: 'Well reviewed on Klook', note: 'Near the cathedral. Several branches, so confirm which one.' },
+      { name: 'Omamori Spa', address: '48 Ngo Huyen', lat: 21.0293, lng: 105.8487, note: 'Social enterprise with visually impaired therapists. Great value.' },
+      { name: 'Le Spa du Metropole', address: '15 Ngo Quyen (Sofitel)', lat: 21.0258, lng: 105.8560, note: 'Luxury treat, 10am–9pm. Expensive but superb.' }
+    ]},
+    { type: 'indian', items: [
+      { name: 'Namaste Hanoi', address: '46 Tho Nhuom', lat: 21.0237, lng: 105.8466, rating: "Time Out: Hanoi’s most-loved Indian", note: '5 minutes\' walk from the hotel. Large veg menu.' },
+      { name: 'Kadhai Indian Restaurant', short: 'Kadhai', address: '28 Dao Duy Tu', lat: 21.0373, lng: 105.8530, note: 'Old Quarter spot for curries, biryani and dosa.' },
+      { name: 'MAAZI Old Quarter', short: 'MAAZI', address: '57 Duong Thanh', lat: 21.0343, lng: 105.8470, note: 'Jain and vegetarian food available.' },
+      { name: 'Tandoor', address: '24 Hang Be', lat: 21.0333, lng: 105.8538, rating: 'Tripexpert 8/10', note: 'Long-running. Try the masala dosa. Call first to check it\'s open.' },
+      { name: 'Ram Krishna Vegetarian', short: 'Ram Krishna (veg)', address: 'Luong Ngoc Quyen (verify)', lat: 21.0355, lng: 105.8525, rating: '4.6 Google', note: 'Pure vegetarian. Address unverified, so check Google Maps.' }
+    ]},
+    { type: 'cafe', items: [
+      { name: 'Café Giang', address: '39 Nguyen Huu Huan', lat: 21.0335, lng: 105.8545, note: 'Invented egg coffee in 1946. Kids can have egg cocoa.' },
+      { name: 'Café Dinh', address: '13 Dinh Tien Hoang (upstairs)', lat: 21.0322, lng: 105.8530, note: 'Old-school egg coffee with lake views. Tiny, so go in small groups.' },
+      { name: 'The Note Coffee', address: '64 Luong Van Can', lat: 21.0320, lng: 105.8515, note: 'Walls covered in sticky notes. Kids add their own.' },
+      { name: 'Cộng Cà Phê (Nha Tho)', short: 'Cộng Cà Phê', address: '27 Nha Tho', lat: 21.0290, lng: 105.8495, note: 'Retro décor facing the cathedral. Order the coconut coffee.' },
+      { name: 'Café Lâm', address: '60 Nguyen Huu Huan', lat: 21.0343, lng: 105.8545, note: "Historic artists' café. Strong traditional coffee." }
+    ]}
+  ],
+  weather: 'Cool and often drizzly in December, colder at night. Pack light jackets for everyone.',
+  tips: [
+'💵 <b>Cash:</b> the best rates in Vietnam are at the Ha Trung St gold shops (e.g. Quoc Trinh, 27 Ha Trung). Use VPBank ATMs (usually no local fee). <b>Get enough VND here for Sapa</b>, where ATMs run dry.',
+    '📶 <b>Internet:</b> install the eSIM before leaving the US. If you need a SIM, Viettel/Vinaphone kiosks are in T2 arrivals (passport + face photo, ~10 min each)',
+    '🚕 Use <b>Grab</b>. For 13 people, book 7-seaters or several cars. On Sat 19 Dec, walk to the lake instead.',
+    '💵 Carry <b>cash (VND)</b> for night markets and small cafés. Bargain at markets, not in malls.',
+    '🥗 Say <b>"ăn chay"</b> (vegetarian) and <b>"không thịt, không cá"</b> (no meat, no fish). Fish sauce is everywhere, so the Indian places are the safest bet.',
+    '🎭 Book water-puppet seats a day ahead. Shows sell out in high season.'
+  ]
+};
+renderCity();
+</script>
+</body>
+</html>
