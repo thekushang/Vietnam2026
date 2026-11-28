@@ -167,7 +167,7 @@ footer details summary { cursor: pointer; }
 
 /* ---------- schedules ---------- */
 .sched { list-style: none; margin: 14px 0 0; padding: 0; border-left: 2px solid var(--line); }
-.sched li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 4px 0 4px 14px; font-size: 14px; }
+.sched li { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 4px 0 4px 14px; font-size: 14px; }
 .sched li::before { content: ""; position: absolute; left: -6px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--muted); }
 .sched time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .sched li.fly::before { background: #1d4ed8; border-color: #1d4ed8; }

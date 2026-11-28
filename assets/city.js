@@ -6,8 +6,14 @@
     { file: 'PhuQuoc.html', name: 'Phu Quoc', img: 'images/pq_cable.jpg' },
     { file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', img: 'images/hoian.jpg' },
     { file: 'BaNaHills.html', name: 'Ba Na Hills', img: 'images/bana_bridge.jpg' },
-    { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg' }
+    { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg' },
+    { file: 'Phrasebook.html', name: 'Phrases & Money', img: 'images/hanoi_hat.jpg' }
   ];
+
+  // save the site for offline use (works on the published https site; ignored on local files)
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
   window.VN_CITIES = CITIES;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const gmaps = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
