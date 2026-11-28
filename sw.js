@@ -1,10 +1,10 @@
 // Offline support: after one visit on Wi-Fi, every page, photo and script is
 // served from the phone's cache. Map tiles and fonts are cached as you view them.
-const VERSION = 'vn2026-v3';
+const VERSION = 'vn2026-v4';
 const CORE = [
   './', 'index.html', 'Vietnam_Trip_Things_To_Do.html', 'Hanoi.html', 'Sapa.html', 'PhuQuoc.html',
   'DaNang_HoiAn.html', 'BaNaHills.html', 'Saigon.html', 'Phrasebook.html',
-  'assets/style.css', 'assets/city.js', 'assets/leaflet.css',
+  'assets/style.css?v=4', 'assets/city.js?v=4', 'assets/leaflet.css?v=4',
   'images/bana_bridge.jpg', 'images/bana_cable.jpg', 'images/bana_french.jpg', 'images/bana_pagoda.jpg',
   'images/danang_basket.jpg', 'images/danang_dragon.jpg', 'images/dn_beach.jpg', 'images/dn_marble.jpg',
   'images/hanoi_hat.jpg', 'images/hanoi_incense.jpg', 'images/hanoi_lake.jpg', 'images/hanoi_old.jpg',
@@ -18,7 +18,7 @@ const CORE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -29,9 +29,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   const sameOrigin = url.origin === self.location.origin;
-  if (sameOrigin && (e.request.mode === 'navigate' || url.pathname.endsWith('.html'))) {
+  if (sameOrigin && (e.request.mode === 'navigate' || /\.(html|js|css)$/.test(url.pathname) || url.pathname.endsWith('/'))) {
     // pages: try the network first so updates show up, fall back to the saved copy offline
-    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(e.request, c)); return r; })
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(e.request, c)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
     return;
   }
