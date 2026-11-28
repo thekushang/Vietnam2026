@@ -1,6 +1,6 @@
 // Offline support: after one visit on Wi-Fi, every page, photo and script is
 // served from the phone's cache. Map tiles and fonts are cached as you view them.
-const VERSION = 'vn2026-v2';
+const VERSION = 'vn2026-v3';
 const CORE = [
   './', 'index.html', 'Vietnam_Trip_Things_To_Do.html', 'Hanoi.html', 'Sapa.html', 'PhuQuoc.html',
   'DaNang_HoiAn.html', 'BaNaHills.html', 'Saigon.html', 'Phrasebook.html',

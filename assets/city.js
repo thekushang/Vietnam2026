@@ -1,13 +1,13 @@
 /* Renders a city guide page from window.CITY */
 (function () {
   const CITIES = [
-    { file: 'Hanoi.html', name: 'Hanoi', img: 'images/hanoi_lake.jpg' },
-    { file: 'Sapa.html', name: 'Sapa', img: 'images/sapa_fansipan.jpg' },
-    { file: 'PhuQuoc.html', name: 'Phu Quoc', img: 'images/pq_cable.jpg' },
-    { file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', img: 'images/hoian.jpg' },
-    { file: 'BaNaHills.html', name: 'Ba Na Hills', img: 'images/bana_bridge.jpg' },
-    { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg' },
-    { file: 'Phrasebook.html', name: 'Phrases & Money', img: 'images/hanoi_hat.jpg' }
+    { file: 'Hanoi.html', name: 'Hanoi', img: 'images/hanoi_lake.jpg', when: '15–17 & 19–20 Dec' },
+    { file: 'Sapa.html', name: 'Sapa', img: 'images/sapa_fansipan.jpg', when: '17–19 Dec' },
+    { file: 'PhuQuoc.html', name: 'Phu Quoc', img: 'images/pq_cable.jpg', when: '20–23 Dec' },
+    { file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', img: 'images/hoian.jpg', when: '23–26 Dec' },
+    { file: 'BaNaHills.html', name: 'Ba Na Hills', img: 'images/bana_bridge.jpg', when: '26–27 Dec' },
+    { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg', when: '27–30 Dec' },
+    { file: 'Phrasebook.html', name: 'Phrases & Money', img: 'images/hanoi_hat.jpg', when: 'Offline phrasebook & converter' }
   ];
 
   // save the site for offline use (works on the published https site; ignored on local files)
@@ -24,9 +24,31 @@
     bar.className = 'topbar';
     bar.innerHTML = '<div class="wrap"><a class="brand" href="Vietnam_Trip_Things_To_Do.html"><span class="star">★</span>Vietnam 2026</a><nav class="citynav">' +
       CITIES.map(c => '<a href="' + c.file + '"' + (c.file === current ? ' class="on"' : '') + '>' + c.name + '</a>').join('') + '</nav></div>';
+    // phone menu: a ☰ button that opens a list of every page
+    const here = CITIES.find(c => c.file === current);
+    const items = [{ file: 'Vietnam_Trip_Things_To_Do.html', name: 'Trip overview', img: 'images/bana_bridge.jpg', when: 'Plan, flights, hotels, cash & eSIM' }].concat(CITIES);
+    const isHome = !here;
+    const btn = document.createElement('button');
+    btn.className = 'menubtn'; btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menupanel');
+    btn.innerHTML = '<span class="ham" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span>';
+    const panel = document.createElement('nav');
+    panel.className = 'menupanel'; panel.id = 'menupanel'; panel.hidden = true;
+    panel.innerHTML = '<div class="mp-title">Go to page</div>' + items.map((c, i) => {
+      const on = c.file === current || (isHome && i === 0);
+      return '<a href="' + c.file + '"' + (on ? ' class="on" aria-current="page"' : '') + '><img src="' + c.img + '" alt=""><span><b>' + c.name + '</b><small>' + c.when + '</small></span>' + (on ? '<em>You are here</em>' : '<em>›</em>') + '</a>';
+    }).join('');
+    bar.querySelector('.wrap').appendChild(btn);
+    bar.appendChild(panel);
+    const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('open'); };
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = panel.hidden;
+      panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('open', open);
+    });
+    document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.body.prepend(bar);
-    const on = bar.querySelector('.on');
-    if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
   };
 
   // Adds the Esri light-grey basemap. If tiles can't load (e.g. a host that blocks
