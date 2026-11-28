@@ -310,13 +310,13 @@ renderTopbar('');
 // ---------- countdown ----------
 (function () {
   const el = document.getElementById('count');
-  const start = new Date('2026-12-15T21:45:00+7:00 AM'); // land in Hanoi
-  const end = new Date('2026-12-30T07:30:00+7:00 AM');
+  const start = new Date('2026-12-15T21:45:00+07:00'); // land in Hanoi
+  const end = new Date('2026-12-30T07:30:00+07:00');
   function tick() {
     const now = new Date();
     if (now >= end) { el.innerHTML = '<div><b>🏠</b><small>Welcome home</small></div>'; return; }
     if (now >= start) {
-      const day = Math.floor((now - new Date('2026-12-15T00:00:00+7:00 AM')) / 864e5) + 1;
+      const day = Math.floor((now - new Date('2026-12-15T00:00:00+07:00')) / 864e5) + 1;
       el.innerHTML = '<div><b>Day ' + day + '</b><small>of 16 · we\'re here!</small></div>'; return;
     }
     let s = Math.floor((start - now) / 1000);
