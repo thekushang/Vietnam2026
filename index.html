@@ -6,114 +6,76 @@
 <title>Vietnam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=5">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/leaflet.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <style>
-  .hero { min-height: clamp(520px, 88vh, 860px); }
-  .hero h1 { font-size: clamp(52px, 11vw, 128px); }
-  .hero .wrap { padding-bottom: 92px; }
-  .fb { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; background: var(--jade); color: #fff; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
-  .count { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
-  .count div { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 14px; padding: 10px 14px; min-width: 78px; text-align: center; }
-  .count b { display: block; font: 700 30px/1.1 var(--serif); }
-  .count small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: -48px; position: relative; z-index: 2; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; text-align: center; }
-  .stat b { display: block; font: 700 30px/1.1 var(--serif); color: var(--red); }
-  .stat span { font-size: 13px; color: var(--muted); }
-  @media (max-width: 720px) { .stats { grid-template-columns: repeat(3, 1fr); } .stat:nth-child(n+4) { display: none; } }
+  .hero { min-height: clamp(400px, 62vh, 620px); }
+  .hero h1 { font-size: clamp(48px, 10vw, 104px); }
+  .hero .wrap { padding-bottom: 28px; }
+  .count { display: flex; gap: 8px; margin-top: 18px; }
+  .count div { background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.3); border-radius: 12px; padding: 8px 12px; min-width: 70px; text-align: center; }
+  .count b { display: block; font: 700 26px/1.1 var(--serif); }
+  .count small { font-size: 12px; }
 
-  /* destinations */
-  .dest { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
-  .dcard { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-  .dcard .photo { aspect-ratio: 16/10; }
-  .dcard .photo .num { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font: 700 15px/34px var(--serif); text-align: center; }
-  .dcard .photo h3 { position: absolute; left: 16px; bottom: 12px; margin: 0; color: #fff; font: 700 30px/1.1 var(--serif); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
-  .dcard .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 55%); }
-  .dcard .photo h3, .dcard .photo .num, .dcard .photo .tag { z-index: 1; }
-  .dcard .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .dcard .row1 { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-weight: 600; }
-  .dcard ul { margin: 0; padding-left: 18px; font-size: 14px; }
-  .dcard .go { margin-top: auto; font-weight: 700; color: var(--red); font-size: 14px; }
-  .dcard:hover .go { text-decoration: underline; }
+  /* page layout: one column on phones, trip + side column on wide screens */
+  .ov { display: grid; gap: 16px; padding-top: 20px; }
+  .ov > * { min-width: 0; }
+  @media (min-width: 960px) {
+    .ov { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto auto 1fr; column-gap: 40px; padding-top: 36px; }
+    .trip { grid-column: 1; grid-row: 1 / -1; }
+    .today, .quick, .confirm, .mapd { grid-column: 2; }
+  }
+  .today { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 16px 18px; text-decoration: none; display: block; }
+  .today[hidden] { display: none; }
+  .today small { display: block; opacity: .8; font-size: 13px; }
+  .today b { display: block; font: 700 22px/1.25 var(--serif); margin: 2px 0 6px; }
+  .today span { font-size: 14px; font-weight: 600; }
 
-  /* route map */
-  #routemap { height: 560px; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .routewrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
-  .legs { display: grid; gap: 8px; align-content: start; }
-  .leg { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
-  .leg .ic { font-size: 18px; }
-  .leg b { display: block; font-size: 14px; }
-  .leg span { color: var(--muted); }
-  @media (max-width: 820px) { .routewrap { grid-template-columns: minmax(0, 1fr); } #routemap { height: 460px; } }
+  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .quick a { display: grid; justify-items: center; gap: 4px; padding: 12px 6px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .quick i { font-style: normal; font-size: 20px; line-height: 1; }
+  .quick a:hover { border-color: var(--ink); }
+
+  .fold { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .fold > summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+  .fold[open] > summary::after { transform: rotate(180deg); }
+  .fold .n { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--red); color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
+  .confirm .in { padding: 0 16px 8px; }
+  .confirm .in details { border-top: 1px solid var(--line); }
+  .confirm .in summary { padding: 11px 0; font-size: 14px; cursor: pointer; list-style: none; display: flex; gap: 10px; }
+  .confirm .in summary::after { content: "+"; margin-left: auto; color: var(--muted); }
+  .confirm .in details[open] summary::after { content: "–"; }
+  .confirm .in p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .confirm .in p b { color: var(--ink); }
+  summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  #routemap { height: 420px; border-radius: 0 0 13px 13px; z-index: 0; }
+
+  /* the trip */
+  .trip h2 { margin: 12px 0 14px; }
+  .trip ol { list-style: none; margin: 0; padding: 0; }
+  .go { display: flex; align-items: center; gap: 12px; padding: 9px 0 9px 14px; margin-left: 27px; border-left: 2px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .go b { color: var(--ink); }
+  a.go { text-decoration: none; }
+  .stop a { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 12px 12px; }
+  .stop a:hover { border-color: var(--ink); }
+  .stop.now a { border: 2px solid var(--red); }
+  .stop .top { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .stop img { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; }
+  .stop h3 { margin: 0; font: 700 21px/1.2 var(--serif); }
+  .stop .sub { font-size: 13px; color: var(--muted); }
+  .stop .ar { font-size: 22px; color: var(--red); }
+  .stop dl { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 5px 10px; margin: 11px 0 0 8px; font-size: 14px; line-height: 1.4; }
+  .stop dt { font-weight: 600; white-space: nowrap; color: var(--muted); }
+  .stop dd { margin: 0; }
+  .stop .is { color: var(--red); font-weight: 700; }
+  @media (min-width: 960px) { .stop img { width: 84px; height: 72px; } .stop .top { grid-template-columns: 84px minmax(0, 1fr) auto; } .stop dl { margin-left: 96px; } .go { margin-left: 40px; } }
+
   .cpin { background: var(--red); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 4px 10px 4px 6px; font: 700 12px var(--sans); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.35); display: inline-flex; gap: 6px; align-items: center; }
   .leaflet-container a.cpin, .leaflet-container a.cpin:hover { color: #fff; text-decoration: none; font-size: 13px; letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
   .cpin i { font-style: normal; background: #fff; color: var(--red); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
 
-  /* day timeline */
-  .tl { position: relative; display: grid; gap: 10px; }
-  .tl a { text-decoration: none; color: inherit; }
-  .tday { display: grid; grid-template-columns: 74px 84px 1fr auto; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 10px; transition: transform .2s ease, box-shadow .2s ease; }
-  .tday:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-  .tday .d { text-align: center; }
-  .tday .d b { display: block; font: 700 26px/1 var(--serif); }
-  .tday .d small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .tday img { width: 84px; height: 60px; object-fit: cover; border-radius: 10px; }
-  .tday h4 { margin: 0 0 2px; font-size: 15px; }
-  .tday p { margin: 0; font-size: 13px; color: var(--muted); }
-  .ctag { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; white-space: nowrap; }
-  @media (max-width: 640px) { .tday { grid-template-columns: 54px 1fr; } .tday img { display: none; } .tday .ctag { grid-column: 2; justify-self: start; } .tday .d b { font-size: 22px; } }
-
-  /* boarding passes */
-  .passes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
-  .pass { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-  .pass .ph { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 14px; }
-  .pass .ph small { font-weight: 500; opacity: .9; }
-  .pass .seg { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px dashed var(--line); }
-  .pass .seg:last-of-type { border-bottom: 0; }
-  .pass .ap b { display: block; font: 700 26px/1 var(--serif); }
-  .pass .ap span { font-size: 12px; color: var(--muted); }
-  .pass .ap.r { text-align: right; }
-  .pass .mid { text-align: center; font-size: 11px; color: var(--muted); }
-  .pass .mid .pl { font-size: 18px; color: var(--ink); }
-  .pass .lay { font-size: 12px; text-align: center; color: var(--muted); padding: 4px; background: var(--paper); }
-  .pass .who { padding: 10px 16px; font-size: 13px; background: var(--paper); border-top: 1px solid var(--line); }
-
-  /* hotels */
-  .stays { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: 14px; }
-  .stays th, .stays td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .stays th { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--paper); }
-  .stays tr:last-child td { border-bottom: 0; }
-  .stays a { font-weight: 600; text-decoration: none; }
-  @media (max-width: 640px) { .stays .hide-sm { display: none; } }
-
-  /* quick nav */
-  .qnav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-  .qnav a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
-  .qnav a:hover { border-color: var(--ink); }
-  .fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-bottom: 14px; }
-  .fams .card { padding: 12px 16px; }
-  .fams b { display: block; }
-  .fams span { font-size: 13px; color: var(--muted); }
-  /* family timing table */
-  .famwrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
-  .fam { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
-  .fam th, .fam td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .fam thead th { background: var(--paper); font-size: 12px; }
-  .fam thead th .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-  .fam td.date { font-weight: 700; white-space: nowrap; }
-  .fam td.date small { display: block; font-weight: 500; color: var(--muted); }
-  .fam .t { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .fam .all { background: color-mix(in srgb, var(--jade) 7%, transparent); }
-  .fam .tbd { color: #9a3412; font-weight: 600; }
-  .fam tr:last-child td { border-bottom: 0; }
-  /* adventures */
-  .adv { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
-  .advc { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
-  .advc .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-  .advc b { font-size: 15px; }
-  .advc .inc { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
-  .advc p { margin: 0; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -121,273 +83,146 @@
 <div class="hero">
   <img class="bg" src="images/bana_bridge.jpg" alt="Golden Bridge, Ba Na Hills">
   <div class="wrap">
-    <div class="eyebrow">Travel Waves · Highlights of Vietnam · 15–30 December 2026</div>
     <h1>Vietnam 2026</h1>
-    <p class="lead">Sixteen days from the misty peaks of Sapa to the lanterns of Hoi An: 13 of us, 6 destinations, one unforgettable December.</p>
+    <p class="lead">15–30 December. Three families, 13 of us, six places.</p>
     <div class="count" id="count"></div>
   </div>
-  <span class="credit">Golden Bridge, Ba Na Hills · Wikimedia Commons</span>
 </div>
 
 <main class="wrap">
-  <div class="stats">
-    <div class="stat"><b>16</b><span>days</span></div>
-    <div class="stat"><b>6</b><span>destinations</span></div>
-    <div class="stat"><b>13</b><span>travellers</span></div>
-    <div class="stat"><b>3,143 m</b><span>highest point</span></div>
-    <div class="stat"><b>7.9 km</b><span>sea cable car</span></div>
-  </div>
-  <nav class="qnav">
-    <a href="#heads-up">⚠️ To sort out</a><a href="#families">👨‍👩‍👧 Who’s where when</a><a href="#route">🗺️ Route</a><a href="#destinations">📍 City guides</a><a href="#days">📅 16-day plan</a><a href="#flights">✈️ Flights</a><a href="#adventures">🎢 Adventures</a><a href="#stays">🏨 Hotels</a><a href="Tools.html">🧰 Tools: converter, weather, SIM</a><a href="Phrasebook.html">🗣️ Phrases</a>
-  </nav>
+  <div class="ov">
+    <a class="today" id="today" hidden></a>
 
-  <section id="heads-up">
-    <div class="sec-head"><div><div class="kicker">Before we go</div><h2>Things to <span class="em">sort out now</span></h2><p class="sec-sub">Found while cross-checking the tour package, flights and dates.</p></div></div>
-    <div class="alerts" style="margin-top:0">
-      <div class="alert red"><span class="ic">🎫</span><div><b>Singh Family: 3 internal tickets to confirm.</b> The VietJet tickets we have cover 10 of the 13 of us. Only one Singh Family member is on them, so check that the other 3 are booked on VJ441, VJ716 and VJ641.</div></div>
-      <div class="alert red"><span class="ic">🚡</span><div><b>27 Dec is tight.</b> Our Da Nang → Saigon flight leaves at <b>2:10 PM</b>, so we need to be on the cable car down from Ba Na by about <b>10:00 AM</b>. Tell Travel Waves so the guide and bus are waiting at the bottom by 10:30 AM.</div></div>
-      <div class="alert"><span class="ic">🧳</span><div><b>20 kg bag limit inside Vietnam.</b> VietJet allows 20 kg (44 lb) checked per person, against 23 kg on the flights from LA. Pack to 20 kg from the start.</div></div>
-      <div class="alert red"><span class="ic">🎆</span><div><b>Kiss of the Sea show is booked for Tue 22 Dec</b>, and several sources say it <b>doesn’t run on Tuesdays</b>. Get written confirmation, or move it to <b>Mon 21 Dec</b>. The 23rd doesn’t work because we fly out that morning.</div></div>
-      <div class="alert red"><span class="ic">🛏️</span><div><b>One Saigon studio is booked only 27–29 Dec</b>, but we fly out on the 30th. Extend it by one night.</div></div>
-      <div class="alert"><span class="ic">🌙</span><div><b>Late arrival and dawn departures.</b> We land in Hanoi at 9:45 PM and 10:25 PM on 15 Dec, and leave Saigon at 7:30 AM and 9:55 AM on 30 Dec. Transfers between 10:00 PM and 7:00 AM cost extra (USD 25 guide + USD 20 vehicle, per way), so confirm how many transfers are needed.</div></div>
-      <div class="alert red"><span class="ic">⏱️</span><div><b>22 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back). The package says guides work a maximum of 8 hours a day, with overtime charged, so confirm the price now. It’s also an early start the next day: we leave the hotel at 7:30 AM on the 23rd.</div></div>
-      <div class="alert"><span class="ic">🎄</span><div><b>"Compulsory Christmas dinner" clause:</b> Melia’s gala is 24 Dec (you’ve left by then). Wyndham Da Nang shows only an optional buffet. Ask Travel Waves which hotel the clause applies to.</div></div>
-      <div class="alert"><span class="ic">🚆</span><div><b>Hanoi Train Street</b> access was restricted in 2025–26. Ask the guide what’s allowed on 16 Dec.</div></div>
-    </div>
-  </section>
+    <nav class="quick" aria-label="Shortcuts">
+      <a href="Flights.html"><i>✈️</i>Flights</a>
+      <a href="Tools.html"><i>🧰</i>Tools</a>
+      <a href="Phrasebook.html"><i>🗣️</i>Phrases</a>
+    </nav>
 
-  <section id="families">
-    <div class="sec-head"><div><div class="kicker">Three families, one trip</div><h2>Who’s <span class="em">where, when</span></h2><p class="sec-sub">To and from LA we’re on two sets of flights. Ansh flies both ways with the Singh Family, then joins the Desai Family for the internal flights and hotels. Green rows are when all 13 of us move together.</p></div></div>
-    <div class="fams">
-      <div class="card"><b>Desai Family</b><span>4, plus Ansh while in Vietnam</span></div>
-      <div class="card"><b>Singh Family</b><span>4, plus Ansh on the LA flights</span></div>
-      <div class="card"><b>Patel Family</b><span>4</span></div>
-    </div>
-    <div class="famwrap"><table class="fam">
-      <thead><tr><th>Date</th><th><span class="dot" style="background:#1d4ed8"></span>Desai Family (4)</th><th><span class="dot" style="background:#0f766e"></span>Singh Family + Patel Family + Ansh (9)</th></tr></thead>
-      <tbody>
-        <tr><td class="date">Mon 14 Dec<small>Leave LA</small></td><td>Korean Air <b>KE18</b> · LAX T-B <span class="t">11:00 AM</span><br>Be at LAX by <span class="t">8:00 AM</span></td><td>Asiana <b>OZ201</b> · LAX T-B <span class="t">9:00 AM</span><br>Be at LAX by <span class="t">6:00 AM</span></td></tr>
-        <tr><td class="date">Tue 15 Dec<small>Seoul → Hanoi</small></td><td>ICN layover <b>1h10m</b> (tight)<br><b>KE447</b> lands HAN T2 <span class="t">9:45 PM</span></td><td>ICN layover 3h55m<br><b>OZ733</b> lands HAN T2 <span class="t">10:25 PM</span></td></tr>
-        <tr class="all"><td class="date">Tue 15 Dec<small>Night</small></td><td colspan="2">Meet in T2 arrivals · coach leaves ~<span class="t">11:10 PM</span> · Somerset Grand check-in ~<span class="t">midnight</span> · late-night transfer surcharge applies</td></tr>
-        <tr class="all"><td class="date">Wed 16 Dec</td><td colspan="2">Breakfast <span class="t">8:00 AM</span> · tour starts ~<span class="t">9:30 AM</span> (ask the guide for a gentle start)</td></tr>
-        <tr class="all"><td class="date">Thu 17 Dec</td><td colspan="2">Check out <span class="t">7:00 AM</span> · bus to Sapa <span class="t">7:30 AM</span> (6–7 hrs)</td></tr>
-        <tr class="all"><td class="date">Sat 19 Dec</td><td colspan="2">Leave Sapa ~<span class="t">10:30 AM</span> → Hanoi ~<span class="t">5:00 PM</span> → night market <span class="t">7:00 PM</span></td></tr>
-        <tr class="all"><td class="date">Sun 20 Dec<small>HAN → PQC</small></td><td colspan="2">Leave hotel <span class="t">9:15 AM</span> · VietJet <b>VJ441</b> HAN T1 <span class="t">12:25 PM</span> → PQC <span class="t">2:30 PM</span> · villas ~<span class="t">4:00 PM</span></td></tr>
-        <tr class="all"><td class="date">Tue 22 Dec</td><td colspan="2">Pick-up <span class="t">7:30 AM</span> → islands → cable car → Sunset Town → show <span class="t">9:00 PM</span> → back ~<span class="t">10:45 PM</span></td></tr>
-        <tr class="all"><td class="date">Wed 23 Dec<small>PQC → DAD</small></td><td colspan="2">Leave hotel <span class="t">7:30 AM</span> · VietJet <b>VJ716</b> PQC <span class="t">10:20 AM</span> → DAD <span class="t">12:05 PM</span> · lunch in Da Nang</td></tr>
-        <tr class="all"><td class="date">Fri 25 Dec</td><td colspan="2">Tour <span class="t">1:30 PM</span> → Hoi An → lantern boat <span class="t">7:00 PM</span> → Dragon Bridge fire <span class="t">9:00 PM</span></td></tr>
-        <tr class="all"><td class="date">Sat 26 Dec</td><td colspan="2">Check out <span class="t">7:30 AM</span> → Ba Na cable car ~<span class="t">9:15 AM</span> · small overnight bag only</td></tr>
-        <tr class="all"><td class="date">Sun 27 Dec<small>DAD → SGN</small></td><td colspan="2">Check out <span class="t">9:45 AM</span> → cable car down <span class="t">10:00 AM</span> → VietJet <b>VJ641</b> DAD T1 <span class="t">2:10 PM</span> → SGN T1 <span class="t">3:35 PM</span></td></tr>
-        <tr class="all"><td class="date">Mon 28 Dec</td><td colspan="2">Pick-up <span class="t">8:45 AM</span> → café → Starry Sky → Landmark 81 <span class="t">2:00 PM</span></td></tr>
-        <tr><td class="date">Wed 30 Dec<small>Fly home</small></td><td>Wake <span class="t">3:30 AM</span> · leave hotel <span class="t">4:15 AM</span><br>ANA <b>NH834</b> SGN <span class="t">7:30 AM</span> → NRT · <b>NH6</b> → LAX <span class="t">9:50 AM</span></td><td>Wake <span class="t">5:45 AM</span> · leave hotel <span class="t">6:30 AM</span><br>PAL <b>PR592</b> SGN <span class="t">9:55 AM</span> → MNL · <b>PR122</b> → LAX <span class="t">12:10 PM</span></td></tr>
-      </tbody>
-    </table></div>
-  </section>
+    <details class="fold confirm">
+      <summary><span class="n">8</span>Still to confirm</summary>
+      <div class="in">
+        <details><summary>Singh Family: 3 internal flight tickets</summary><p><b>Singh Family: 3 internal tickets to confirm.</b> The VietJet tickets we have cover 10 of the 13 of us. Only one Singh Family member is on them, so check that the other 3 are booked on VJ441, VJ716 and VJ641.</p></details>
+        <details><summary>Guide at Ba Na base by 10:30 AM on 27 Dec</summary><p><b>27 Dec is tight.</b> Our Da Nang → Saigon flight leaves at <b>2:10 PM</b>, so we need to be on the cable car down from Ba Na by about <b>10:00 AM</b>. Tell Travel Waves so the guide and bus are waiting at the bottom by 10:30 AM.</p></details>
+        <details><summary>Kiss of the Sea: does it run on Tue 22 Dec?</summary><p><b>Kiss of the Sea show is booked for Tue 22 Dec</b>, and several sources say it <b>doesn’t run on Tuesdays</b>. Get written confirmation, or move it to <b>Mon 21 Dec</b>. The 23rd doesn’t work because we fly out that morning.</p></details>
+        <details><summary>Saigon studio: add the night of 29 Dec</summary><p><b>One Saigon studio is booked only 27–29 Dec</b>, but we fly out on the 30th. Extend it by one night.</p></details>
+        <details><summary>Cost of late-night and dawn transfers</summary><p><b>Late arrival and dawn departures.</b> We land in Hanoi at 9:45 PM and 10:25 PM on 15 Dec, and leave Saigon at 7:30 AM and 9:55 AM on 30 Dec. Transfers between 10:00 PM and 7:00 AM cost extra (USD 25 guide + USD 20 vehicle, per way), so confirm how many transfers are needed.</p></details>
+        <details><summary>Guide overtime on 22 Dec</summary><p><b>22 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back). The package says guides work a maximum of 8 hours a day, with overtime charged, so confirm the price now. It’s also an early start the next day: we leave the hotel at 7:30 AM on the 23rd.</p></details>
+        <details><summary>Which hotel charges for a Christmas dinner?</summary><p><b>"Compulsory Christmas dinner" clause:</b> Melia’s gala is 24 Dec (you’ve left by then). Wyndham Da Nang shows only an optional buffet. Ask Travel Waves which hotel the clause applies to.</p></details>
+        <details><summary>Train Street: what is allowed on 16 Dec?</summary><p><b>Hanoi Train Street</b> access was restricted in 2025–26. Ask the guide what’s allowed on 16 Dec.</p></details>
+      </div>
+    </details>
 
-  <section id="route">
-    <div class="sec-head"><div><div class="kicker">The journey</div><h2>North to south, <span class="em">2,000 km</span></h2><p class="sec-sub">Tap a city on the map to open its guide.</p></div></div>
-    <div class="routewrap">
+    <section class="trip" id="trip" style="padding:0">
+      <h2>The trip</h2>
+      <ol id="stops"></ol>
+    </section>
+
+    <details class="fold mapd" id="mapd">
+      <summary>Route map</summary>
       <div id="routemap"></div>
-      <div class="legs" id="legs"></div>
-    </div>
-  </section>
+    </details>
+  </div>
 
-  <section id="destinations">
-    <div class="sec-head"><div><div class="kicker">City guides</div><h2>Six places, <span class="em">six guides</span></h2><p class="sec-sub">Each guide has a coded map, the tour days, things to do, shopping, massage, Indian food and cafés.</p></div></div>
-    <div class="dest" id="dest"></div>
-  </section>
-
-  <section id="days">
-    <div class="sec-head"><div><div class="kicker">Day by day</div><h2>The <span class="em">16-day</span> plan</h2></div></div>
-    <div class="tl" id="tl"></div>
-  </section>
-
-  <section id="flights">
-    <div class="sec-head"><div><div class="kicker">Flights</div><h2>All our <span class="em">flights</span></h2><p class="sec-sub">In date order, local times. Confirmation and ticket numbers are in the original PDFs.</p></div></div>
-    <div class="passes" id="passes"></div>
-  </section>
-
-  <section id="adventures">
-    <div class="sec-head"><div><div class="kicker">Thrills</div><h2>Adventure <span class="em">checklist</span></h2><p class="sec-sub">From the Travel Waves package, plus add-ons. Prices from 2025–26 listings. Mountain activities close in wind or fog.</p></div></div>
-    <div class="adv" id="adv"></div>
-  </section>
-
-  <section id="stays">
-    <div class="sec-head"><div><div class="kicker">Where we sleep</div><h2>Hotels</h2><p class="sec-sub">Ansh stays with the Desai Family throughout.</p></div></div>
-    <table class="stays">
-      <thead><tr><th>Nights</th><th>Hotel</th><th class="hide-sm">Rooms</th></tr></thead>
-      <tbody id="stayrows"></tbody>
-    </table>
-  </section>
-
-  <footer>Built from the Travel Waves package (tour code 23-151226-TVW-GD) and our flight bookings. Research as of Nov 2026: check hours and reviews on Google Maps before going. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
+  <footer>Based on the Travel Waves package and our flight tickets. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=5"></script>
+<script src="assets/city.js?v=6"></script>
 <script>
 renderTopbar('');
 
+// Day numbers are dates in December, Vietnam time. Add ?date=22 to the address to preview a day.
+const preview = +new URLSearchParams(location.search).get('date');
+const vn = new Date(Date.now() + 7 * 36e5);
+const todayDec = preview || (vn.getUTCFullYear() === 2026 && vn.getUTCMonth() === 11 ? vn.getUTCDate() : 0);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const wd = d => WD[(d + 1) % 7]; // 20 Dec 2026 is a Sunday
+
+// ---------- the trip, in order ----------
+const TRIP = [
+  { go: '✈️', t: '<b>Fly from LA</b> Mon 14 Dec, via Seoul', href: 'Flights.html' },
+  { name: 'Hanoi', file: 'Hanoi.html', img: 'images/hanoi_incense.jpg', when: '15–17 Dec', hotel: 'Somerset Grand', days: [[15, 'Land 9:45 PM and 10:25 PM'], [16, 'Incense village, hat making, Train Street']] },
+  { go: '🚌', t: '<b>Bus to Sapa</b> Thu 17, 7:30 AM, 6–7 hours' },
+  { name: 'Sapa', file: 'Sapa.html', img: 'images/sapa_fansipan.jpg', when: '17–19 Dec', hotel: 'Pao’s Leisure', days: [[17, 'Cat Cat village, Rainbow Slide, alpine coaster'], [18, 'Fansipan summit and the glass bridge']] },
+  { go: '🚌', t: '<b>Bus to Hanoi</b> Sat 19, 10:30 AM, 6–7 hours' },
+  { name: 'Hanoi again', file: 'Hanoi.html', img: 'images/hanoi_old.jpg', when: '19–20 Dec', hotel: 'Somerset Grand', days: [[19, 'Weekend night market']] },
+  { go: '✈️', t: '<b>VJ441</b> Sun 20, 12:25 PM → 2:30 PM', href: 'Flights.html' },
+  { name: 'Phu Quoc', file: 'PhuQuoc.html', img: 'images/pq_cable.jpg', when: '20–23 Dec', hotel: 'Melia Vinpearl villas', days: [[20, 'Pool villas, Grand World at night'], [21, 'Free morning, then mud bath and massage'], [22, 'Island speedboat, sea cable car, Sunset Town']] },
+  { go: '✈️', t: '<b>VJ716</b> Wed 23, 10:20 AM → 12:05 PM', href: 'Flights.html' },
+  { name: 'Da Nang & Hoi An', file: 'DaNang_HoiAn.html', img: 'images/hoian.jpg', when: '23–26 Dec', hotel: 'Wyndham Golden Bay', days: [[23, 'Lady Buddha, Son Tra night market'], [24, 'Free day: Marble Mountains, Christmas Eve'], [25, 'Basket boats, Hoi An lanterns, Dragon Bridge fire']] },
+  { go: '🚡', t: '<b>Up to Ba Na</b> Sat 26, 8:30 AM by road, then cable car' },
+  { name: 'Ba Na Hills', file: 'BaNaHills.html', img: 'images/bana_french.jpg', when: '26–27 Dec', hotel: 'Mercure French Village', days: [[26, 'Golden Bridge, French Village, Fantasy Park'], [27, 'Early Golden Bridge, cable car down by 10:00 AM']] },
+  { go: '✈️', t: '<b>VJ641</b> Sun 27, 2:10 PM → 3:35 PM', href: 'Flights.html' },
+  { name: 'Saigon', file: 'Saigon.html', img: 'images/sg_skyline.jpg', when: '27–30 Dec', hotel: 'Sherwood Suites', days: [[27, 'Evening free, Nguyen Hue lights'], [28, 'Café, Starry Sky Art, Landmark 81'], [29, 'Free day: shopping, massage, farewell dinner']] },
+  { go: '✈️', t: '<b>Fly home</b> Wed 30 Dec, 7:30 AM and 9:55 AM', href: 'Flights.html' }
+];
+const stops = TRIP.filter(s => s.name);
+// on a travel day the place we end up in is the current one
+const current = [...stops].reverse().find(s => s.days.some(d => d[0] === todayDec));
+
+document.getElementById('stops').innerHTML = TRIP.map(s => {
+  if (s.go) return '<li>' + (s.href ? '<a class="go" href="' + s.href + '">' : '<div class="go">') + '<span aria-hidden="true">' + s.go + '</span><span>' + s.t + '</span>' + (s.href ? '</a>' : '</div>') + '</li>';
+  return '<li class="stop' + (s === current ? ' now' : '') + '"><a href="' + s.file + '"><div class="top"><img loading="lazy" src="' + s.img + '" alt=""><div><h3>' + s.name + '</h3><div class="sub">' + s.when + ' · ' + s.hotel + '</div></div><span class="ar" aria-hidden="true">›</span></div><dl>' +
+    s.days.map(d => '<dt' + (d[0] === todayDec ? ' class="is"' : '') + '>' + wd(d[0]) + ' ' + d[0] + '</dt><dd>' + d[1] + '</dd>').join('') + '</dl></a></li>';
+}).join('');
+
+// ---------- during the trip: today's plan at the top ----------
+if (todayDec >= 15 && todayDec <= 30) {
+  const t = document.getElementById('today');
+  t.hidden = false;
+  t.href = current ? current.file : 'Flights.html';
+  t.innerHTML = '<small>Today, ' + wd(todayDec) + ' ' + todayDec + ' Dec · Day ' + (todayDec - 14) + '</small><b>' +
+    (current ? current.days.find(d => d[0] === todayDec)[1] : 'Fly home') + '</b><span>' + (current ? 'See today’s timings' : 'See flight timings') + ' →</span>';
+}
+
 // ---------- countdown ----------
 (function () {
-  const el = document.getElementById('count');
-  const start = new Date('2026-12-15T21:45:00+07:00'); // land in Hanoi
-  const end = new Date('2026-12-30T07:30:00+07:00');
+  const el = document.getElementById('count'), start = new Date('2026-12-15T21:45:00+07:00');
   function tick() {
-    const now = new Date();
-    if (now >= end) { el.innerHTML = '<div><b>🏠</b><small>Welcome home</small></div>'; return; }
-    if (now >= start) {
-      const day = Math.floor((now - new Date('2026-12-15T00:00:00+07:00')) / 864e5) + 1;
-      el.innerHTML = '<div><b>Day ' + day + '</b><small>of 16 · we\'re here!</small></div>'; return;
-    }
-    let s = Math.floor((start - now) / 1000);
-    const d = Math.floor(s / 86400); s %= 86400;
-    const h = Math.floor(s / 3600); s %= 3600;
-    const m = Math.floor(s / 60);
-    el.innerHTML = [[d, 'days'], [h, 'hours'], [m, 'mins']].map(x => '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('') + '<div><b>✈️</b><small>to Hanoi</small></div>';
+    const left = start - Date.now();
+    if (left <= 0 || (preview && preview >= 15)) { el.hidden = true; el.style.display = 'none'; return; }
+    const m = Math.floor(left / 6e4);
+    el.innerHTML = [[Math.floor(m / 1440), 'days'], [Math.floor(m / 60) % 24, 'hours'], [m % 60, 'minutes']].map(x => '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('');
   }
   tick(); setInterval(tick, 30000);
 })();
 
-// ---------- data ----------
+// ---------- route map: built the first time it is opened ----------
 const COLORS = { Hanoi: '#b91c1c', Sapa: '#334155', 'Phu Quoc': '#0e7490', 'Da Nang & Hoi An': '#0f766e', 'Ba Na Hills': '#7c3aed', Saigon: '#c2410c' };
-const DEST = [
-  { name: 'Hanoi', file: 'Hanoi.html', img: 'images/hanoi_incense.jpg', when: '15–17 & 19–20 Dec', nights: '3 nights', lat: 21.0278, lng: 105.8342, hl: ['Incense village & conical hats', 'Train Street & egg coffee', 'Weekend night market (Sat 19)'] },
-  { name: 'Sapa', file: 'Sapa.html', img: 'images/sapa_fansipan.jpg', when: '17–19 Dec', nights: '2 nights', lat: 22.3364, lng: 103.8438, hl: ['Fansipan, 3,143 m summit', 'Cloud Dragon glass bridge', 'Red Dao herbal bath'] },
-  { name: 'Phu Quoc', file: 'PhuQuoc.html', img: 'images/pq_cable.jpg', when: '20–23 Dec', nights: '3 nights', lat: 10.2899, lng: 103.9840, hl: ['Speedboat island hopping', 'Hon Thom sea cable car', 'Sunset Town & pool villas'] },
-  { name: 'Da Nang & Hoi An', file: 'DaNang_HoiAn.html', img: 'images/hoian.jpg', when: '23–26 Dec', nights: '3 nights', lat: 16.0544, lng: 108.2022, hl: ['Christmas Eve at the Pink Cathedral', 'Basket boats & lantern river', 'Dragon Bridge fire (Fri 9 PM)'] },
-  { name: 'Ba Na Hills', file: 'BaNaHills.html', img: 'images/bana_french.jpg', when: '26–27 Dec', nights: '1 night', lat: 15.9977, lng: 107.9880, hl: ['Golden Bridge in the clouds', 'Night in the French Village', 'Fantasy Park & alpine coaster'] },
-  { name: 'Saigon', file: 'Saigon.html', img: 'images/sg_skyline.jpg', when: '27–30 Dec', nights: '3 nights', lat: 10.7769, lng: 106.7009, hl: ['Landmark 81 SkyTouch, 383 m', 'Big shopping day (Tue 29)', 'Indian food & spa finale'] }
-];
-const DAYS = [
-  ['Tue 15', 'Hanoi', 'Fly in, land 9:45 PM / 10:25 PM', 'KE447 & OZ733 via Seoul. Midnight check-in.', 'images/hanoi_lake.jpg', '✈️'],
-  ['Wed 16', 'Hanoi', 'Incense village · hat making · Train Street', 'Ask for a 9:30 AM start after the long flight.', 'images/hanoi_incense.jpg'],
-  ['Thu 17', 'Sapa', 'Drive to Sapa · Cat Cat · Rainbow Slide · Coaster', 'Private bus, 6–7 hours.', 'images/sapa_catcat.jpg'],
-  ['Fri 18', 'Sapa', 'Muong Hoa train · Fansipan · glass bridge', 'Coldest day: wear everything.', 'images/sapa_cable.jpg'],
-  ['Sat 19', 'Hanoi', 'Back to Hanoi · weekend night market', 'Limousine bus, then the walking street.', 'images/hanoi_old.jpg', '🌙'],
-  ['Sun 20', 'Phu Quoc', 'Fly to Phu Quoc · pool villas', 'VJ441 12:25 PM → 2:30 PM. Grand World in the evening.', 'images/pq_grandworld.jpg', '✈️'],
-  ['Mon 21', 'Phu Quoc', 'Leisure · mud bath, sauna & massage', 'Safari or VinWonders in the morning.', 'images/pq_beach.jpg', '🌴'],
-  ['Tue 22', 'Phu Quoc', 'Islands by speedboat · cable car · Sunset Town', '⚠️ Check the Kiss of the Sea show date.', 'images/pq_island.jpg'],
-  ['Wed 23', 'Da Nang & Hoi An', 'Fly to Da Nang · Lady Buddha', 'VJ716 10:20 AM → 12:05 PM. Son Tra night market.', 'images/danang_dragon.jpg', '✈️'],
-  ['Thu 24', 'Da Nang & Hoi An', 'Free day · Christmas Eve', 'Marble Mountains, spa and the Pink Cathedral.', 'images/dn_marble.jpg', '🎄'],
-  ['Fri 25', 'Da Nang & Hoi An', 'Basket boats · Hoi An · lantern boat', 'Christmas Day. Dragon Bridge fire at 9 PM.', 'images/danang_basket.jpg'],
-  ['Sat 26', 'Ba Na Hills', 'Cable car · Golden Bridge · French Village', 'Overnight at the Mercure on the summit.', 'images/bana_bridge.jpg'],
-  ['Sun 27', 'Saigon', 'Early Golden Bridge · fly to Saigon', 'Cable car down by 10:00 AM. VJ641 2:10 PM → 3:35 PM.', 'images/bana_cable.jpg', '✈️'],
-  ['Mon 28', 'Saigon', 'Café · Starry Sky Art · Landmark 81', 'SkyTouch terrace at 383 m.', 'images/sg_l81.jpg'],
-  ['Tue 29', 'Saigon', 'Free · shopping route S1 → S5', 'Russian Market, Ben Thanh, Takashimaya…', 'images/sg_benthanh.jpg', '🛍️'],
-  ['Wed 30', 'Saigon', 'Fly home 7:30 AM / 9:55 AM', 'Dawn transfers and breakfast boxes.', 'images/sg_postoffice.jpg', '✈️']
-];
-const FREE = ['Sat 19', 'Mon 21', 'Thu 24', 'Tue 29'];
-
-// destinations
-document.getElementById('dest').innerHTML = DEST.map((d, i) =>
-  '<a class="card dcard reveal" href="' + d.file + '"><div class="photo"><img loading="lazy" src="' + d.img + '" alt=""><span class="tag">' + d.when + '</span><span class="num">' + (i + 1) + '</span><h3>' + d.name + '</h3></div>' +
-  '<div class="info"><div class="row1"><span>' + d.nights + '</span></div><ul>' + d.hl.map(h => '<li>' + h + '</li>').join('') + '</ul><span class="go">Open the ' + d.name + ' guide →</span></div></a>').join('');
-
-// timeline
-document.getElementById('tl').innerHTML = DAYS.map((d, i) => {
-  const dest = DEST.find(x => x.name === d[1]);
-  const [wd, dd] = d[0].split(' ');
-  return '<a href="' + dest.file + '"><div class="tday reveal"><div class="d"><small>Day ' + (i + 1) + '</small><b>' + dd + '</b><small>' + wd + ' · Dec</small></div><img loading="lazy" src="' + d[4] + '" alt="">' +
-    '<div><h4>' + (d[5] ? d[5] + ' ' : '') + d[2] + (FREE.includes(d[0]) ? ' <span class="fb">FREE</span>' : '') + '</h4><p>' + d[3] + '</p></div>' +
-    '<span class="ctag" style="background:' + COLORS[d[1]] + '">' + d[1] + '</span></div></a>';
-}).join('');
-
-// flights
-const PASSES = [
-  { title: 'Outbound · Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', who: 'Desai Family (4)', segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
-  { title: 'Outbound · Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', who: 'Singh Family + Patel Family + Ansh (9)', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
-  { title: 'Internal · Sun 20 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['HAN', '12:25 PM · T1', 'PQC', '2:30 PM · Phu Quoc', 'VJ441 · 2h05']] },
-  { title: 'Internal · Wed 23 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['PQC', '10:20 AM', 'DAD', '12:05 PM · Da Nang', 'VJ716 · 1h45']] },
-  { title: 'Internal · Sun 27 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['DAD', '2:10 PM · T1', 'SGN', '3:35 PM · Saigon T1', 'VJ641 · 1h25']] },
-  { title: 'Home · Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', who: 'Desai Family (4) · seats 27G–K', segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
-  { title: 'Home · Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', who: 'Singh Family + Patel Family + Ansh (9) · 7 kg carry-on', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
-];
-document.getElementById('passes').innerHTML = PASSES.map(p =>
-  '<div class="pass reveal"><div class="ph" style="background:' + p.color + '"><span>' + p.airline + '</span><small>' + p.title + '</small></div>' +
-  p.segs.map((s, i) => (i === 1 ? '<div class="lay">⏱ ' + p.lay + '</div>' : '') +
-    '<div class="seg"><div class="ap"><b>' + s[0] + '</b><span>' + s[1] + '</span></div><div class="mid"><div class="pl">✈</div>' + s[4] + '</div><div class="ap r"><b>' + s[2] + '</b><span>' + s[3] + '</span></div></div>').join('') +
-  '<div class="who">👥 ' + p.who + '</div></div>').join('');
-
-// stays
-const STAYS = [
-  ['15–17 Dec · 2 nights<br>19–20 Dec · 1 night', 'Hanoi', 'Somerset Grand Hanoi', '3 × two-bedroom deluxe apartments'],
-  ['17–19 Dec · 2 nights', 'Sapa', "Pao’s Leisure Hotel Sapa", '6 × deluxe valley-view rooms'],
-  ['20–23 Dec · 3 nights', 'Phu Quoc', 'Melia Vinpearl Phu Quoc', '2 × four-bedroom pool villas'],
-  ['23–26 Dec · 3 nights', 'Da Nang & Hoi An', 'Wyndham Danang Golden Bay', '3 × corner two-bedroom suites'],
-  ['26–27 Dec · 1 night', 'Ba Na Hills', 'Mercure Danang French Village Bana Hills', '5 × family superior rooms'],
-  ['27–30 Dec · 3 nights', 'Saigon', 'Sherwood Suites', '2 studios (one only until 29 Dec ⚠️) + 2 grand suites']
-];
-document.getElementById('stayrows').innerHTML = STAYS.map(s => {
-  const d = DEST.find(x => x.name === s[1]);
-  return '<tr><td>' + s[0] + '</td><td><a href="' + d.file + '">' + s[2] + '</a><br><span style="color:var(--muted);font-size:12px">' + s[1] + '</span></td><td class="hide-sm">' + s[3] + '</td></tr>';
-}).join('');
-
-// route map
-const LEGS = [
-  ['✈️', 'LA → Hanoi', 'Mon 14 – Tue 15 Dec via Seoul'],
-  ['🚌', 'Hanoi ⇄ Sapa', '17 & 19 Dec · 6–7 hours by road'],
-  ['✈️', 'Hanoi → Phu Quoc', 'Sun 20 Dec · VJ441, 12:25 PM'],
-  ['✈️', 'Phu Quoc → Da Nang', 'Wed 23 Dec · VJ716, 10:20 AM'],
-  ['🚡', 'Da Nang ⇄ Ba Na Hills', '26–27 Dec · cable car'],
-  ['✈️', 'Da Nang → Saigon', 'Sun 27 Dec · VJ641, 2:10 PM'],
-  ['✈️', 'Saigon → LA', 'Wed 30 Dec via Tokyo / Manila']
-];
-document.getElementById('legs').innerHTML = LEGS.map(l => '<div class="leg"><span class="ic">' + l[0] + '</span><div><b>' + l[1] + '</b><span>' + l[2] + '</span></div></div>').join('');
-try {
-  const map = L.map('routemap', { scrollWheelZoom: false, zoomSnap: 0.25 });
-  addBasemap(map, document.getElementById('routemap'));
-  const P = n => { const d = DEST.find(x => x.name === n); return [d.lat, d.lng]; };
-  const line = (a, b, dash, color) => L.polyline([P(a), P(b)], { color: color, weight: 3, opacity: .8, dashArray: dash }).addTo(map);
-  line('Hanoi', 'Sapa', null, '#334155');
-  line('Hanoi', 'Phu Quoc', '8 8', '#c8102e');
-  line('Phu Quoc', 'Da Nang & Hoi An', '8 8', '#c8102e');
-  line('Da Nang & Hoi An', 'Ba Na Hills', null, '#7c3aed');
-  line('Da Nang & Hoi An', 'Saigon', '8 8', '#c8102e');
-  // where each label sits relative to its dot, so labels don't collide or run off a phone screen
-  const LABEL = {
-    'Sapa': 'translate(calc(-100% + 24px), -26px)',
-    'Da Nang & Hoi An': 'translate(calc(-100% + 24px), -30px)',
-    'Ba Na Hills': 'translate(calc(-100% + 24px), 26px)',
-    'Phu Quoc': 'translate(0, 14px)',
-    'Saigon': 'translate(0, -24px)'
-  };
-  DEST.forEach((d, i) => {
-    L.marker([d.lat, d.lng], { icon: L.divIcon({ className: '', iconSize: null, iconAnchor: [12, 14], html: '<a class="cpin" href="' + d.file + '" style="background:' + COLORS[d.name] + ';text-decoration:none' + (LABEL[d.name] ? ';transform:' + LABEL[d.name] : '') + '"><i style="color:' + COLORS[d.name] + '">' + (i + 1) + '</i>' + d.name + '</a>' }) }).addTo(map);
-  });
-  const fit = () => map.fitBounds(DEST.map(d => [d.lat, d.lng]), { paddingTopLeft: [70, 40], paddingBottomRight: [40, 80] });
-  fit(); window.addEventListener('load', () => { map.invalidateSize(); fit(); });
-  map.on('click', () => map.scrollWheelZoom.enable());
-} catch (e) { document.getElementById('routemap').textContent = 'Map could not load.'; }
-
-// adventures
-const ADV = [
-  ['Sapa', 'Mong Village Alpine Coaster', 'Included', '~1 km at up to 40 km/h. Kids ride with an adult.'],
-  ['Sapa', 'Rainbow Slide', 'Included', 'Tube slide down the hillside.'],
-  ['Sapa', 'Fansipan cable car to 3,143 m', 'Included', 'World-record cable car. Summit often below 32°F.'],
-  ['Sapa', 'Summit funicular', '170k / 150k VND', 'Pay on the spot. Saves ~600 steps.'],
-  ['Sapa', 'Cloud Dragon Glass Bridge', 'Included', 'Glass walkway 2,000 m+ above sea level.'],
-  ['Sapa', 'Zipline, swing & sky bike', '~150k VND each', 'Cash, at the glass bridge. Usually 120 cm+.'],
-  ['Sapa', 'Bungee & paragliding', 'Ask guide', 'Listed in the package. No 2026 operator found.'],
-  ['Phu Quoc', 'Speedboat & snorkelling', 'Included', 'Three islands. Coral at Gam Ghi.'],
-  ['Phu Quoc', 'Hon Thom sea cable car + Aquatopia', 'Included', '7.9 km over the sea, then water slides.'],
-  ['Phu Quoc', 'Parasailing / jet ski', '~600k–1M VND', 'Calm west coast in December. Agree the price first.'],
-  ['Phu Quoc', 'VinWonders & Safari', 'Own cost', 'Next to the hotel, on the free day.'],
-  ['Da Nang & Hoi An', 'Basket-boat spinning', 'Included', 'Bay Mau coconut forest.'],
-  ['Da Nang & Hoi An', 'Marble Mountains caves', '~40k VND + lift', 'Cave scrambles and viewpoints.'],
-  ['Da Nang & Hoi An', 'Dragon Bridge fire show', 'Free · Fri 9:00 PM', 'Christmas night. It spits fire and water!'],
-  ['Ba Na Hills', 'Ba Na Alpine Coaster', '~USD 3 / ride', 'Under 120 cm not allowed. Closes in rain.'],
-  ['Ba Na Hills', 'Fantasy Park rides', 'Included', 'Coin games extra. Indoor, so a rainy-day saver.'],
-  ['Saigon', 'SkyTouch terrace, 383 m', 'Included', 'Open-air deck on Landmark 81.'],
-  ['Saigon', '"Top of Vietnam" VR jump', '~USD 16–19', 'Virtual parachute jump from Landmark 81.']
-];
-document.getElementById('adv').innerHTML = ADV.map(a => {
-  const d = DEST.find(x => x.name === a[0]);
-  const inc = a[2] === 'Included';
-  return '<a class="card advc reveal" href="' + d.file + '"><div class="row1"><b>' + a[1] + '</b><span class="inc" style="background:' + (inc ? '#15803d' : '#c8102e') + '">' + a[2] + '</span></div><p>' + a[3] + '</p><span class="ctag" style="background:' + COLORS[a[0]] + ';align-self:flex-start">' + a[0] + '</span></a>';
-}).join('');
-
-setupReveal();
+const DEST = [['Hanoi', 21.0278, 105.8342], ['Sapa', 22.3364, 103.8438], ['Phu Quoc', 10.2899, 103.9840], ['Da Nang & Hoi An', 16.0544, 108.2022], ['Ba Na Hills', 15.9977, 107.9880], ['Saigon', 10.7769, 106.7009]]
+  .map(d => ({ name: d[0], lat: d[1], lng: d[2], file: stops.find(s => s.name === d[0]).file }));
+let built = false;
+function buildMap() {
+  if (built) return; built = true;
+  try {
+    const map = L.map('routemap', { scrollWheelZoom: false, zoomSnap: 0.25 });
+    addBasemap(map, document.getElementById('routemap'));
+    const P = n => { const d = DEST.find(x => x.name === n); return [d.lat, d.lng]; };
+    const line = (a, b, dash, color) => L.polyline([P(a), P(b)], { color, weight: 3, opacity: .8, dashArray: dash }).addTo(map);
+    line('Hanoi', 'Sapa', null, '#334155');
+    line('Hanoi', 'Phu Quoc', '8 8', '#c8102e');
+    line('Phu Quoc', 'Da Nang & Hoi An', '8 8', '#c8102e');
+    line('Da Nang & Hoi An', 'Ba Na Hills', null, '#7c3aed');
+    line('Da Nang & Hoi An', 'Saigon', '8 8', '#c8102e');
+    // where each label sits relative to its dot, so labels don't collide or run off a phone screen
+    const LABEL = {
+      'Sapa': 'translate(calc(-100% + 24px), -26px)',
+      'Da Nang & Hoi An': 'translate(calc(-100% + 24px), -30px)',
+      'Ba Na Hills': 'translate(calc(-100% + 24px), 26px)',
+      'Phu Quoc': 'translate(0, 14px)',
+      'Saigon': 'translate(0, -24px)'
+    };
+    DEST.forEach((d, i) => {
+      L.marker([d.lat, d.lng], { icon: L.divIcon({ className: '', iconSize: null, iconAnchor: [12, 14], html: '<a class="cpin" href="' + d.file + '" style="background:' + COLORS[d.name] + (LABEL[d.name] ? ';transform:' + LABEL[d.name] : '') + '"><i style="color:' + COLORS[d.name] + '">' + (i + 1) + '</i>' + d.name + '</a>' }) }).addTo(map);
+    });
+    map.fitBounds(DEST.map(d => [d.lat, d.lng]), { paddingTopLeft: [70, 40], paddingBottomRight: [40, 70] });
+    map.on('click', () => map.scrollWheelZoom.enable());
+  } catch (e) { document.getElementById('routemap').textContent = 'Map could not load.'; }
+}
+const mapd = document.getElementById('mapd');
+mapd.addEventListener('toggle', () => { if (mapd.open) buildMap(); });
+if (matchMedia('(min-width: 960px)').matches) mapd.open = true;
 </script>
 </body>
 </html>

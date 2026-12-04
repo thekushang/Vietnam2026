@@ -7,6 +7,7 @@
     { file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', img: 'images/hoian.jpg', when: '23–26 Dec' },
     { file: 'BaNaHills.html', name: 'Ba Na Hills', img: 'images/bana_bridge.jpg', when: '26–27 Dec' },
     { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg', when: '27–30 Dec' },
+    { file: 'Flights.html', name: 'Flights', img: 'images/pq_beach.jpg', when: 'All flights, by date and family' },
     { file: 'Phrasebook.html', name: 'Phrases', img: 'images/hanoi_hat.jpg', when: 'Show-and-tell cards in Vietnamese' },
     { file: 'Tools.html', name: 'Tools', img: 'images/sg_benthanh.jpg', when: 'Converter, weather, cash & SIM' }
   ];
@@ -27,7 +28,7 @@
       CITIES.map(c => '<a href="' + c.file + '"' + (c.file === current ? ' class="on"' : '') + '>' + c.name + '</a>').join('') + '</nav></div>';
     // phone menu: a ☰ button that opens a list of every page
     const here = CITIES.find(c => c.file === current);
-    const items = [{ file: 'Vietnam_Trip_Things_To_Do.html', name: 'Trip overview', img: 'images/bana_bridge.jpg', when: 'Plan, flights & hotels' }].concat(CITIES);
+    const items = [{ file: 'Vietnam_Trip_Things_To_Do.html', name: 'Trip overview', img: 'images/bana_bridge.jpg', when: 'The whole route on one page' }].concat(CITIES);
     const isHome = !here;
     const btn = document.createElement('button');
     btn.className = 'menubtn'; btn.type = 'button';

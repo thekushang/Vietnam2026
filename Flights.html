@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<style>
+  main.wrap { padding-top: 28px; }
+  h1 { font: 700 clamp(34px, 7vw, 52px)/1.1 var(--serif); margin: 0 0 8px; }
+  main section { padding: 32px 0 0; }
+  main h2 { margin-bottom: 4px; }
+  main .sec-sub { margin: 0 0 14px; }
+  /* boarding passes */
+  .passes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+  .pass { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .pass .ph { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 14px; }
+  .pass .ph small { font-weight: 500; opacity: .9; }
+  .pass .seg { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px dashed var(--line); }
+  .pass .seg:last-of-type { border-bottom: 0; }
+  .pass .ap b { display: block; font: 700 26px/1 var(--serif); }
+  .pass .ap span { font-size: 12px; color: var(--muted); }
+  .pass .ap.r { text-align: right; }
+  .pass .mid { text-align: center; font-size: 11px; color: var(--muted); }
+  .pass .mid .pl { font-size: 18px; color: var(--ink); }
+  .pass .lay { font-size: 12px; text-align: center; color: var(--muted); padding: 4px; background: var(--paper); }
+  .pass .who { padding: 10px 16px; font-size: 13px; background: var(--paper); border-top: 1px solid var(--line); }
+
+  .pass .do { padding: 11px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Flights</h1>
+  <p class="sec-sub">All times are local. Ansh flies to and from LA with the Singh Family, and is with the Desai Family inside Vietnam.</p>
+
+  <section><h2>LA to Hanoi</h2><p class="sec-sub">Everyone meets in Terminal 2 arrivals. The coach leaves about 11:10 PM and we check in around midnight.</p><div class="passes" id="p0"></div></section>
+  <section><h2>Inside Vietnam</h2><p class="sec-sub">All 13 of us together on VietJet. Checked bags are limited to 20 kg (44 lb) each, less than on the LA flights.</p><div class="passes" id="p1"></div></section>
+  <section><h2>Saigon to LA</h2><p class="sec-sub">Two separate airport transfers. Both flights leave from Tan Son Nhat Terminal 2.</p><div class="passes" id="p2"></div></section>
+
+  <div class="pager">
+    <a href="Saigon.html"><img loading="lazy" src="images/sg_skyline.jpg" alt=""><span><small>← Previous</small><b>Saigon</b></span></a>
+    <a class="next" href="Phrasebook.html"><img loading="lazy" src="images/hanoi_hat.jpg" alt=""><span><small>Next →</small><b>Phrases</b></span></a>
+  </div>
+  <footer>Confirmation and ticket numbers are in the original PDFs.</footer>
+</main>
+<script src="assets/city.js?v=6"></script>
+<script>
+renderTopbar('Flights.html');
+const PASSES = [
+  { title: 'Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', note: 'Be at LAX Terminal B by 8:00 AM', who: 'Desai Family (4)', segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
+  { title: 'Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', note: 'Be at LAX Terminal B by 6:00 AM', who: 'Singh Family + Patel Family + Ansh (9)', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
+  { title: 'Sun 20 Dec', note: 'Leave the hotel 9:15 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['HAN', '12:25 PM · T1', 'PQC', '2:30 PM · Phu Quoc', 'VJ441 · 2h05']] },
+  { title: 'Wed 23 Dec', note: 'Leave the hotel 7:30 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['PQC', '10:20 AM', 'DAD', '12:05 PM · Da Nang', 'VJ716 · 1h45']] },
+  { title: 'Sun 27 Dec', note: 'Cable car down from Ba Na by 10:00 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['DAD', '2:10 PM · T1', 'SGN', '3:35 PM · Saigon T1', 'VJ641 · 1h25']] },
+  { title: 'Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', note: 'Wake 3:30 AM, leave the hotel 4:15 AM', who: 'Desai Family (4) · seats 27G–K', segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
+  { title: 'Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', note: 'Wake 5:45 AM, leave the hotel 6:30 AM', who: 'Singh Family + Patel Family + Ansh (9) · 7 kg carry-on', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
+];
+const card = p => '<div class="pass"><div class="ph" style="background:' + p.color + '"><span>' + p.title + '</span><small>' + p.airline + '</small></div><div class="do">' + p.note + '</div>' +
+  p.segs.map((s, i) => (i === 1 ? '<div class="lay">' + p.lay + '</div>' : '') +
+    '<div class="seg"><div class="ap"><b>' + s[0] + '</b><span>' + s[1] + '</span></div><div class="mid"><div class="pl">✈</div>' + s[4] + '</div><div class="ap r"><b>' + s[2] + '</b><span>' + s[3] + '</span></div></div>').join('') +
+  '<div class="who">' + p.who + '</div></div>';
+[[0, 2], [2, 5], [5, 7]].forEach((r, i) => { document.getElementById('p' + i).innerHTML = PASSES.slice(...r).map(card).join(''); });
+</script>
+</body>
+</html>

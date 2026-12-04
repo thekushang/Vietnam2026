@@ -211,9 +211,11 @@ footer details summary { cursor: pointer; }
 .menupanel a em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); }
 .menupanel a.on { border-color: var(--red); }
 .menupanel a.on em { color: var(--red); }
-@media (max-width: 760px) {
+@media (max-width: 1080px) {
   .citynav { display: none; }
   .menubtn { display: inline-flex; }
+}
+@media (max-width: 760px) {
   /* section links: one slim bar, opens as a list over the page */
   .secbtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 42px; padding: 0 16px; border: 0; background: none; color: var(--ink); font: 500 14px var(--sans); text-align: left; cursor: pointer; }
   .secbtn span { color: var(--muted); }
