@@ -6,22 +6,23 @@
 <title>Ba Na Hills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/leaflet.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 window.CITY = {
   file: 'BaNaHills.html', name: 'Ba Na Hills', mapsSuffix: 'Ba Na Hills, Da Nang',
   days: 'Days 12–13', dates: '26–27 Dec 2026',
   tagline: 'A French village in the clouds, giant stone hands holding a golden bridge, and a night on the mountain after the crowds leave.',
   hero: 'images/bana_bridge.jpg', temp: '54–68°F',
-  chips: ['1 night on the summit', '🌫️ Often foggy'],
+  chips: ['1 night on the summit', '✈️ Fly 2:10 PM on 27 Dec', '🌫️ Often foggy'],
   hotel: { name: 'Mercure Danang French Village Bana Hills', address: 'French Village, Ba Na summit', lat: 15.9974, lng: 107.9882, note: '5 family superior rooms. Check-in 2:00 PM, check-out 10:30 AM.' },
   alerts: [
+    { level: 'red', html: '<b>Be on the cable car down by 10:00 AM on 27 Dec.</b> Our flight to Saigon leaves Da Nang at <b>2:10 PM</b>. Don\'t wait for the hotel\'s 10:30 AM check-out time, and ask Travel Waves to have the guide and bus at the bottom by 10:30 AM.' },
     { level: 'amber', html: '<b>Fog hides the Golden Bridge in December,</b> but it can clear within minutes, so don\'t give up. Staying overnight means you can try again <b>early on 27 Dec</b>, before day-trippers arrive at about 9:30 AM.' },
     { level: 'amber', html: '<b>Lunch on 26 Dec:</b> Bharata, the only Indian restaurant on the hill (a halal buffet), closes at about <b>3:00 PM</b>. Dinner options on top are limited, and Ngoc Chi is the pure-veg fallback.' }
   ],
@@ -39,16 +40,16 @@ window.CITY = {
       ],
       when: 'Day 12 · Sat 26 Dec', img: 'images/bana_cable.jpg', title: 'Record-breaking cable car · Golden Bridge · French Village', text: 'Ride the 20-minute cable car up from Suoi Mo. Walk the Golden Bridge, then Le Jardin d\'Amour gardens, Linh Ung Pagoda with its 27 m Buddha, and Nui Chua peak. Fantasy Park makes a warm indoor stop. In the evening, the French Village square is yours once the day crowds leave.' },
     { schedule: [
-        ['~7:30 AM', 'Golden Bridge again as soon as the lifts run, before the crowds', 'key'],
-        ['8:30 AM', 'Breakfast at Mercure', 'eat'],
-        ['10:30 AM', '<b>Check out (strict)</b>'],
-        ['10:45 AM', 'Cable car down on your own (20–30 min + Sunday queues)'],
-        ['11:30 AM', 'Guide meets you at the base station'],
-        ['12:30 PM', "Lunch near the airport: Pizza 4P’s Hoang Van Thu (L1) or Bep Hen (L2)", 'eat'],
-        ['3:00 PM–5:00 PM', 'Suggested flight to Saigon. <b>Avoid anything before 2:30 PM</b>', 'fly'],
-        ['+1h20', 'Land at SGN. Check the ticket says <b>Tan Son Nhat</b>, not the new Long Thanh airport']
+        ['7:00 AM', 'Breakfast at Mercure. Bags packed already', 'eat'],
+        ['~7:45 AM', 'Golden Bridge again as soon as the lifts run, before the crowds', 'key'],
+        ['9:45 AM', '<b>Check out</b>'],
+        ['10:00 AM', 'Cable car down on your own (20–30 min, plus any queue)', 'key'],
+        ['10:30 AM', 'Guide meets you at the base station. Drive to Da Nang airport (45–60 min)'],
+        ['~11:45 AM', 'Airport Terminal 1: check in, then a quick lunch there or a pizza pick-up on the way (L1)', 'eat'],
+        ['2:10 PM', 'VietJet <b>VJ641</b> → Saigon', 'fly'],
+        ['3:35 PM', 'Land at Tan Son Nhat Terminal 1']
       ],
-      when: 'Day 13 · Sun 27 Dec', img: 'images/bana_french.jpg', title: 'Sunrise retry · cable car down · fly to Saigon', text: 'After an early breakfast, go back to the Golden Bridge, ideally in clear morning air. Check out by 10:30 AM and take the cable car down by yourselves. The guide meets you at the bottom and takes you to the airport for your flight to Saigon.' }
+      when: 'Day 13 · Sun 27 Dec', img: 'images/bana_french.jpg', title: 'Early Golden Bridge · cable car down · fly to Saigon', text: 'After an early breakfast, go back to the Golden Bridge, ideally in clear morning air. Check out by 9:45 AM and take the cable car down by yourselves. The guide meets you at the bottom and takes you to the airport for your flight to Saigon.' }
   ],
   views: [
     { label: 'Summit & French Village', center: [15.9972, 107.9905], zoom: 16 },
@@ -56,12 +57,12 @@ window.CITY = {
   ],
 costs: {
     included: ['Ba Na cable car up and down', 'Golden Bridge, gardens, Linh Ung Pagoda, French Village and Fantasy Park', 'Linh Chua Linh Tu temple and Nui Chua peak', 'Night at the Mercure with breakfast', 'Guide on 26 Dec. On 27 Dec you ride down on your own and the guide meets you at the base'],
-    extra: ['Alpine Coaster (~USD 3 / 70k VND per ride)', 'Wax Museum (~USD 5)', 'Debay Wine Cellar (~USD 5, including one drink or juice)', 'Coin games in Fantasy Park', 'All lunches and dinners on the hill (buffets ~380–450k VND per adult)', '<b>Da Nang → Saigon flight</b>']
+    extra: ['Alpine Coaster (~USD 3 / 70k VND per ride)', 'Wax Museum (~USD 5)', 'Debay Wine Cellar (~USD 5, including one drink or juice)', 'Coin games in Fantasy Park', 'All lunches and dinners on the hill (buffets ~380–450k VND per adult)']
   },
   groups: [
-{ type: 'lunch', heading: 'Lunch on the way to the airport', sub: 'For 27 Dec after the cable car down. Both are about 10 minutes from DAD and have veg dishes.', items: [
-      { name: "Pizza 4P’s Hoang Van Thu", address: '8 Hoang Van Thu, Hai Chau', lat: 16.0595, lng: 108.2210, when: '27 Dec lunch', veg: 'yes', note: 'An easy, predictable pre-flight lunch. Reserve for 13.' },
-      { name: 'Bep Hen', address: '47 Le Hong Phong, Hai Chau', lat: 16.0625, lng: 108.2195, when: '27 Dec lunch', veg: 'limited', rating: 'Michelin-listed', note: 'Home-style Vietnamese in a small house. Call ahead for 13.' }
+{ type: 'lunch', heading: 'Quick lunch before the flight', sub: 'With a 2:10 PM flight there\'s no time for a relaxed sit-down meal on 27 Dec. Order ahead for pick-up, or eat at the airport.', items: [
+      { name: "Pizza 4P’s Hoang Van Thu", address: '8 Hoang Van Thu, Hai Chau', lat: 16.0595, lng: 108.2210, when: '27 Dec lunch', veg: 'yes', note: 'About 10 minutes from the airport. Phone ahead and collect 13 people\'s pizzas on the way.' },
+      { name: 'Bep Hen', address: '47 Le Hong Phong, Hai Chau', lat: 16.0625, lng: 108.2195, when: '27 Dec lunch', veg: 'limited', rating: 'Michelin-listed', note: 'Home-style Vietnamese. Only if we\'re running well ahead of time.' }
     ]},
     { type: 'tour', items: [
       { name: 'Cable car base (Suoi Mo station)', short: 'Cable car base', address: 'Hoa Ninh, Hoa Vang', lat: 16.0257, lng: 108.0303, note: '40 km from the city. Queues spike from 9 to 11 AM.' },

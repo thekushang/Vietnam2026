@@ -6,20 +6,20 @@
 <title>Hanoi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/leaflet.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 window.CITY = {
   file: 'Hanoi.html', name: 'Hanoi', mapsSuffix: 'Hanoi',
   days: 'Days 1–2 & 5–6', dates: '15–17 & 19–20 Dec 2026',
   tagline: 'Lakes, lanterns and a thousand years of history: craft villages, egg coffee and the buzzing Old Quarter.',
   hero: 'images/hanoi_lake.jpg', temp: '59–68°F',
-  chips: ['✈️ Land 9:45 PM / 10:25 PM on 15 Dec', 'Weekend night market on Sat 19 Dec'],
+  chips: ['✈️ Land 9:45 PM / 10:25 PM on 15 Dec', 'Weekend night market on Sat 19 Dec', '✈️ Leave 12:25 PM on 20 Dec'],
   hotel: { name: 'Somerset Grand Hanoi', address: '49 Hai Ba Trung, Hoan Kiem', lat: 21.0256, lng: 105.8466, note: '3 two-bedroom deluxe apartments.' },
   alerts: [
     { level: 'red', html: '<b>Late arrival on 15 Dec.</b> Both flights land after 9:30 PM and the second group lands 40 minutes after the first. Ask Travel Waves whether one transfer will wait for both groups, and confirm the <b>late-night transfer surcharge</b> (10:00 PM–7:00 AM: USD 25 guide + USD 20 vehicle, per way). The Korean Air connection in Seoul is only 1h10m. If it\'s missed, call the guide.' },
@@ -28,9 +28,9 @@ window.CITY = {
   ],
   plan: [
     { schedule: [
-        ['9:45 PM', '<b>Kushang family</b> lands (KE447, T2)', 'fly fam'],
-        ['10:25 PM', '<b>Jass family + Patel family + Ansh</b> land (OZ733, T2)', 'fly fam'],
-        ['10:30 PM', 'Family 1 through immigration. Buy SIMs/cash at arrivals while waiting'],
+        ['9:45 PM', '<b>Desai Family</b> lands (KE447, T2)', 'fly fam'],
+        ['10:25 PM', '<b>Singh Family + Patel Family + Ansh</b> land (OZ733, T2)', 'fly fam'],
+        ['10:30 PM', 'Desai Family through immigration. Buy SIMs/cash at arrivals while waiting'],
         ['11:10 PM', 'Everyone out → guide + coach to the hotel (35–45 min at night)'],
         ['~Midnight', 'Check in at Somerset Grand and sleep', 'key']
       ],
@@ -58,11 +58,12 @@ window.CITY = {
       when: 'Day 5 · Sat 19 Dec', free: true, img: 'images/hanoi_old.jpg', title: 'Back from Sapa: weekend night market', text: 'Walk in from the hotel, since the lake streets are car-free from about 7 PM. Street games for the kids, cheap souvenirs from Hang Dao to Dong Xuan, and egg coffee at Café Giang.' },
     { schedule: [
         ['7:00 AM', 'Breakfast and pack', 'eat'],
-        ['7:30 AM', 'Optional: Ho Chi Minh Mausoleum (only if the flight is after 12:00 PM)'],
-        ['8:30 AM', 'Check out and leave for Noi Bai (45–60 min)'],
-        ['10:30 AM–12:30 PM', 'Best departure window for the Phu Quoc flight (book it!)', 'fly']
+        ['8:00 AM', 'Optional: last stroll around Hoan Kiem Lake'],
+        ['9:15 AM', 'Check out and leave for Noi Bai (45–60 min)'],
+        ['10:15 AM', 'Check in at <b>Terminal 1</b> (domestic, not the T2 we landed at). 20 kg bag limit', 'key'],
+        ['12:25 PM', 'VietJet <b>VJ441</b> → Phu Quoc, lands 2:30 PM', 'fly']
       ],
-      when: 'Day 6 · Sun 20 Dec', free: true, img: 'images/hanoi_old1.jpg', title: 'Easy morning, then fly to Phu Quoc', text: 'Option: Ho Chi Minh Mausoleum early (it opens on Sundays; dress modestly) or the Temple of Literature. The guide takes you to the airport after breakfast.' }
+      when: 'Day 6 · Sun 20 Dec', free: true, img: 'images/hanoi_old1.jpg', title: 'Easy morning, then fly to Phu Quoc', text: 'Breakfast, a last walk by the lake, then the guide takes you to the airport for VJ441 at 12:25 PM. There isn’t enough time for the Mausoleum this morning.' }
   ],
   views: [
     { label: 'Old Quarter & hotel', center: [21.0310, 105.8505], zoom: 15 },
@@ -71,7 +72,7 @@ window.CITY = {
   ],
 costs: {
     included: ['English-speaking guide and AC coach for all touring and airport transfers', 'Quang Phu Cau incense village and Chuong hat village, including painting a hat you keep', 'Train Street visit', 'Daily breakfast at Somerset Grand', '2 bottles of water per person per day on the coach', 'Guide and driver gratuities for the scheduled tour'],
-    extra: ['Coffee or tea on Train Street', 'All lunches and dinners', 'Water-puppet tickets and any evening outings', '<b>Late-night airport transfer surcharge</b> on 15 Dec (after 10:00 PM): USD 25 guide + USD 20 vehicle, per way', 'Early check-in', 'Tips for hotel staff', '<b>Hanoi → Phu Quoc flight</b> (domestic flights are not included)']
+    extra: ['Coffee or tea on Train Street', 'All lunches and dinners', 'Water-puppet tickets and any evening outings', '<b>Late-night airport transfer surcharge</b> on 15 Dec (after 10:00 PM): USD 25 guide + USD 20 vehicle, per way', 'Early check-in', 'Tips for hotel staff']
   },
   groups: [
 { type: 'lunch', sub: 'The villages are rural with no proper restaurants, so the best lunch on 16 Dec is in Ha Dong on the drive back. ' + 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
@@ -95,7 +96,7 @@ costs: {
       { name: 'Hoa Lo Prison Relic', short: 'Hoa Lo Prison', address: '1 Hoa Lo', lat: 21.0253, lng: 105.8463, note: 'Next to the hotel, about 1 hour. Some exhibits may upset young kids.' },
       { name: "St Joseph’s Cathedral", short: "St Joseph’s Cathedral", address: '40 Nha Tho', lat: 21.0287, lng: 105.8489, note: 'Christmas lights and a nativity scene in mid-December.' },
       { name: 'Temple of Literature', address: '58 Quoc Tu Giam', lat: 21.0285, lng: 105.8355, note: "Vietnam’s first university (1070). Calm gardens, 10 minutes by Grab." },
-      { name: 'Ho Chi Minh Mausoleum', short: 'HCM Mausoleum', address: '2 Hung Vuong, Ba Dinh', lat: 21.0368, lng: 105.8346, note: 'Mornings only, closed Mon & Fri. Possible on Sun 20 Dec. Modest dress.' },
+      { name: 'Ho Chi Minh Mausoleum', short: 'HCM Mausoleum', address: '2 Hung Vuong, Ba Dinh', lat: 21.0368, lng: 105.8346, note: 'Mornings only, closed Mon & Fri. Hard to fit in: our only free morning is a flight day.' },
       { name: 'Opera House & Trang Tien ice cream', short: 'Opera House', address: '1 Trang Tien', lat: 21.0242, lng: 105.8576, note: 'French colonial landmark. Kem Tràng Tiền ice cream is nearby.' },
       { name: 'Long Bien Bridge', address: 'North of the Old Quarter', lat: 21.0430, lng: 105.8590, note: 'Historic 1902 bridge with sunset views.' }
     ]},

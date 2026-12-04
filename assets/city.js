@@ -7,7 +7,8 @@
     { file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', img: 'images/hoian.jpg', when: '23–26 Dec' },
     { file: 'BaNaHills.html', name: 'Ba Na Hills', img: 'images/bana_bridge.jpg', when: '26–27 Dec' },
     { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg', when: '27–30 Dec' },
-    { file: 'Phrasebook.html', name: 'Phrases & Money', img: 'images/hanoi_hat.jpg', when: 'Offline phrasebook & converter' }
+    { file: 'Phrasebook.html', name: 'Phrases', img: 'images/hanoi_hat.jpg', when: 'Show-and-tell cards in Vietnamese' },
+    { file: 'Tools.html', name: 'Tools', img: 'images/sg_benthanh.jpg', when: 'Converter, weather, cash & SIM' }
   ];
 
   // save the site for offline use (works on the published https site; ignored on local files)
@@ -26,7 +27,7 @@
       CITIES.map(c => '<a href="' + c.file + '"' + (c.file === current ? ' class="on"' : '') + '>' + c.name + '</a>').join('') + '</nav></div>';
     // phone menu: a ☰ button that opens a list of every page
     const here = CITIES.find(c => c.file === current);
-    const items = [{ file: 'Vietnam_Trip_Things_To_Do.html', name: 'Trip overview', img: 'images/bana_bridge.jpg', when: 'Plan, flights, hotels, cash & eSIM' }].concat(CITIES);
+    const items = [{ file: 'Vietnam_Trip_Things_To_Do.html', name: 'Trip overview', img: 'images/bana_bridge.jpg', when: 'Plan, flights & hotels' }].concat(CITIES);
     const isHome = !here;
     const btn = document.createElement('button');
     btn.className = 'menubtn'; btn.type = 'button';
@@ -114,7 +115,7 @@
 
     // section nav
     const secs = [['plan', 'Tour days']].concat(C.costs ? [['costs', 'Included / extra']] : [], [['mapsec', 'Map']]).concat(C.groups.filter(g => !g.hideSection).map(g => [g.key, g.title]), [['tips', 'Tips']]);
-    h += '<nav class="secnav"><div class="wrap">' + secs.map(s => '<a href="#' + s[0] + '">' + esc(s[1]) + '</a>').join('') + '</div></nav>';
+    h += '<nav class="secnav" aria-label="On this page"><button class="secbtn" type="button" aria-expanded="false" aria-controls="seclist"><span>On this page</span><b>' + esc(secs[0][1]) + '</b><i aria-hidden="true">▾</i></button><div class="wrap" id="seclist">' + secs.map(s => '<a href="#' + s[0] + '">' + esc(s[1]) + '</a>').join('') + '</div></nav>';
     h += '<main class="wrap">';
 
     // alerts
@@ -170,6 +171,24 @@
       '</div>';
     h += '<footer>Pins are approximate. Check opening hours and reviews on Google Maps before you go. Ratings are from public listings at research time (Nov 2026). Photos: Wikimedia Commons (CC licences). Maps: Esri, OpenStreetMap contributors.</footer></main>';
     root.innerHTML = h;
+
+    // phones: the section links fold into one slim bar that shows where you are
+    const sn = root.querySelector('.secnav'), sb = sn.querySelector('.secbtn');
+    const setOpen = o => { sn.classList.toggle('open', o); sb.setAttribute('aria-expanded', String(o)); };
+    sb.addEventListener('click', () => setOpen(!sn.classList.contains('open')));
+    document.addEventListener('click', e => { if (!sb.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    const links = [...sn.querySelectorAll('a')], targets = secs.map(s => document.getElementById(s[0]));
+    let queued = false;
+    const spy = () => {
+      queued = false;
+      let at = 0;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 140) at = i; });
+      sb.querySelector('b').textContent = secs[at][1];
+      links.forEach((a, i) => a.classList.toggle('on', i === at));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+    spy();
 
     // ---------- map ----------
     try {

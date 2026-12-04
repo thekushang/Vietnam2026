@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<style>
+  /* converter */
+  .conv2 { background: linear-gradient(120deg, #c8102e, #d99a1e); color: #fff; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .conv2 h4 { margin: 0 0 12px; font-size: 18px; }
+  .conv2 .row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+  .conv2 label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; opacity: .9; margin-bottom: 4px; }
+  .conv2 input { width: 100%; font: 700 24px var(--serif); padding: 10px 12px; border-radius: 10px; border: 0; color: #1d2329; background: #fff; }
+  .conv2 .swap { font: 700 20px var(--sans); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.25); color: #fff; cursor: pointer; }
+  .conv2 .swap:hover { background: rgba(255,255,255,.4); }
+  .conv2 .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .conv2 .quick button { font: 600 13px var(--sans); border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .conv2 small { display: block; margin-top: 12px; opacity: .9; }
+  @media (max-width: 520px) { .conv2 .row { grid-template-columns: 1fr; } .conv2 .swap { justify-self: center; transform: rotate(90deg); } }
+  .mtables { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-top: 12px; }
+  .mt { padding: 16px 18px; }
+  .mt.wide { grid-column: 1 / -1; }
+  .mt h4 { margin: 0 0 8px; }
+  .mt table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .mt th, .mt td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .mt th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .mt td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .offline { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 12px; background: color-mix(in srgb, var(--jade) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--jade) 35%, transparent); font-size: 14px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .toc a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  /* money */
+  .money { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .mcard { padding: 18px 20px; }
+  .mcard h4 { margin: 0 0 10px; font-size: 16px; }
+  .mcard ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 6px; }
+  /* climate */
+  .climate { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .clim { border-radius: 14px; padding: 14px; color: #fff; text-align: center; }
+  .clim b { display: block; font: 700 22px var(--serif); margin: 4px 0; }
+  .clim span { font-size: 12px; opacity: .9; }
+  @media (max-width: 820px) { .climate { grid-template-columns: repeat(3, 1fr); } }
+  .bag { margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="hero short">
+  <img class="bg" src="images/sg_benthanh.jpg" alt="">
+  <div class="wrap">
+    <div class="eyebrow">Works offline</div>
+    <h1>Tools</h1>
+    <p class="lead">Currency converter, weather and packing, cash, SIMs and apps, all in one place.</p>
+  </div>
+  <span class="credit">Photo: Wikimedia Commons</span>
+</div>
+
+<main class="wrap">
+  <section style="padding-top:24px">
+    <nav class="toc"><a href="#converter">💱 Converter</a><a href="#weather">🌤️ Weather &amp; packing</a><a href="#cash">💵 Cash &amp; tips</a><a href="#sim">📶 SIM &amp; apps</a><a href="Phrasebook.html">🗣️ Phrases</a></nav>
+  </section>
+
+  <section id="converter">
+    <div class="sec-head"><div><div class="kicker">Currency · works offline</div><h2>Dong <span class="em">⇄</span> Dollars</h2><p class="sec-sub">The converter runs on your phone with no internet calls. Change the rate in the box if it moves.</p></div></div>
+    <div class="conv2">
+      <h4>💱 Converter</h4>
+      <div class="row">
+        <div><label for="cA" id="lA">US dollars ($)</label><input id="cA" type="number" inputmode="decimal" value="20"></div>
+        <button class="swap" id="swap" type="button" aria-label="Swap direction">⇄</button>
+        <div><label for="cB" id="lB">Vietnamese dong (₫)</label><input id="cB" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="quick" id="quick"></div>
+      <small>Rate: 1 USD = <input id="rate" type="number" inputmode="numeric" style="width:110px;font:600 14px var(--sans);padding:3px 6px;border-radius:6px;border:0;display:inline-block"> ₫. Quick rule: drop three zeros, then divide by 26 (e.g. 260k ₫ ≈ $10).</small>
+    </div>
+<!--MONEY-TABLES-->
+<p class="sec-sub">Pre-calculated by <code>tools/money.py</code> at <b>1 USD = 26,000 ₫</b>. These tables need no internet at all.</p>
+<div class="mtables">
+  <div class="card mt"><h4>Dong → Dollars (banknotes)</h4><table><thead><tr><th>Note</th><th>Locals say</th><th>≈ USD</th></tr></thead><tbody><tr><td class="num">1,000 ₫</td><td>1k</td><td class="num">$0.04</td></tr><tr><td class="num">2,000 ₫</td><td>2k</td><td class="num">$0.08</td></tr><tr><td class="num">5,000 ₫</td><td>5k</td><td class="num">$0.19</td></tr><tr><td class="num">10,000 ₫</td><td>10k</td><td class="num">$0.38</td></tr><tr><td class="num">20,000 ₫</td><td>20k</td><td class="num">$0.77</td></tr><tr><td class="num">50,000 ₫</td><td>50k</td><td class="num">$1.92</td></tr><tr><td class="num">100,000 ₫</td><td>100k</td><td class="num">$3.85</td></tr><tr><td class="num">200,000 ₫</td><td>200k</td><td class="num">$7.69</td></tr><tr><td class="num">500,000 ₫</td><td>500k</td><td class="num">$19.2</td></tr></tbody></table></div>
+  <div class="card mt"><h4>Dollars → Dong</h4><table><thead><tr><th>USD</th><th>≈ VND</th><th>Locals say</th></tr></thead><tbody><tr><td class="num">$1</td><td class="num">26,000 ₫</td><td>26k</td></tr><tr><td class="num">$5</td><td class="num">130,000 ₫</td><td>130k</td></tr><tr><td class="num">$10</td><td class="num">260,000 ₫</td><td>260k</td></tr><tr><td class="num">$20</td><td class="num">520,000 ₫</td><td>520k</td></tr><tr><td class="num">$50</td><td class="num">1,300,000 ₫</td><td>1.3 triệu</td></tr><tr><td class="num">$100</td><td class="num">2,600,000 ₫</td><td>2.6 triệu</td></tr><tr><td class="num">$200</td><td class="num">5,200,000 ₫</td><td>5.2 triệu</td></tr><tr><td class="num">$500</td><td class="num">13,000,000 ₫</td><td>13 triệu</td></tr></tbody></table></div>
+  <div class="card mt wide"><h4>What things cost</h4><table><thead><tr><th>Item</th><th>VND</th><th>≈ USD</th></tr></thead><tbody><tr><td>Iced coffee at a local café</td><td class="num">25,000 ₫</td><td class="num">$0.96</td></tr><tr><td>Bowl of pho / bánh mì + drink</td><td class="num">50,000 ₫</td><td class="num">$1.92</td></tr><tr><td>Ba Na alpine coaster ride</td><td class="num">70,000 ₫</td><td class="num">$2.69</td></tr><tr><td>Glass-bridge zipline / swing</td><td class="num">150,000 ₫</td><td class="num">$5.77</td></tr><tr><td>1-hour foot massage</td><td class="num">250,000 ₫</td><td class="num">$9.62</td></tr><tr><td>Veg dinner at Uu Dam Chay (per person)</td><td class="num">400,000 ₫</td><td class="num">$15.4</td></tr><tr><td>Hon Thom cable car + Aquatopia (adult)</td><td class="num">850,000 ₫</td><td class="num">$32.7</td></tr><tr><td>One million dong</td><td class="num">1,000,000 ₫</td><td class="num">$38.5</td></tr></tbody></table></div>
+</div>
+<script>window.VND_RATE = 26000;</script>
+<!--/MONEY-TABLES-->
+  </section>
+
+  <section id="weather">
+    <div class="sec-head"><div><div class="kicker">Typical late-December weather</div><h2>Weather &amp; <span class="em">packing</span></h2><p class="sec-sub">Mountain winter in Sapa, beach summer in Phu Quoc. These are usual ranges, not a live forecast. Pack layers, plus swimwear.</p></div></div>
+    <div class="climate">
+      <div class="clim" style="background:#5b7083"><span>Hanoi</span><b>59–68°F</b><span>Cool, drizzle</span></div>
+      <div class="clim" style="background:#334155"><span>Sapa</span><b>32–59°F</b><span>Cold, fog 🧥</span></div>
+      <div class="clim" style="background:#0e7490"><span>Phu Quoc</span><b>75–88°F</b><span>Sunny 🩱</span></div>
+      <div class="clim" style="background:#0f766e"><span>Da Nang</span><b>66–77°F</b><span>Showers ☔</span></div>
+      <div class="clim" style="background:#64748b"><span>Ba Na Hills</span><b>54–68°F</b><span>Misty</span></div>
+      <div class="clim" style="background:#c2410c"><span>Saigon</span><b>73–90°F</b><span>Hot, dry ☀️</span></div>
+    </div>
+    <div class="alert bag"><span class="ic">🧳</span><div><b>Keep each checked bag to 20 kg (44 lb).</b> The three VietJet flights allow 20 kg per person, which is less than the 23 kg on the flights from LA. VietJet carry-on is usually 7 kg and they do weigh it.</div></div>
+  </section>
+
+  <section id="cash">
+    <div class="sec-head"><div><div class="kicker">Cash</div><h2>Cash, ATMs &amp; <span class="em">tipping</span></h2><p class="sec-sub">Rates and fees from Nov 2026 listings. Check again just before you fly.</p></div></div>
+    <div class="money">
+      <div class="card mcard reveal"><h4>🏧 ATMs</h4><ul>
+        <li><b>VPBank</b>: usually no local fee, 5–10M VND per withdrawal. Try it first.</li>
+        <li>Vietcombank / BIDV / Agribank: ~50k fee, 2–5M limit, found everywhere.</li>
+        <li>TPBank is no longer free (~3%). Check the fee screen.</li>
+        <li>Always choose <b>"charge in VND"</b> and decline the ATM’s conversion.</li>
+        <li>A Schwab, Fidelity or Wise card refunds or avoids home-bank fees.</li>
+        <li><b>Withdraw in Hanoi before Sapa</b>, where machines run dry.</li>
+      </ul></div>
+      <div class="card mcard reveal"><h4>💵 Where to exchange USD</h4><ul>
+        <li><b>Hanoi</b>: Ha Trung St gold shops, e.g. Quoc Trinh, 27 Ha Trung. Best rates in Vietnam.</li>
+        <li><b>Saigon</b>: Ha Tam Jewelry, 2 Nguyen An Ninh (opposite Ben Thanh).</li>
+        <li><b>Da Nang</b>: gold shops near Han Market (some paused in 2026), with banks as fallback.</li>
+        <li><b>Phu Quoc / Sapa</b>: poor rates, so arrive with VND.</li>
+        <li>Bring <b>crisp, unmarked post-2013 $100s</b>. Change only $50–100 per family at the airport.</li>
+      </ul></div>
+      <div class="card mcard reveal"><h4>🤝 Tipping (per traveller, approx.)</h4><ul>
+        <li>Guide: 150–250k VND per day</li><li>Driver: 70–100k VND per day</li>
+        <li>Spa therapist: 50–100k</li><li>Porter: 20–50k per bag run</li>
+        <li>Restaurants: round up or ~5% if there’s no service charge</li>
+        <li>Pool tips in one envelope per guide for the group of 13.</li>
+      </ul></div>
+      <div class="card mcard reveal"><h4>⚠️ Scams to dodge</h4><ul>
+        <li>10k vs 100k and 20k vs 500k notes look alike, so count slowly.</li>
+        <li>Use Grab, Xanh SM, Mai Linh or Vinasun, never unmetered taxis.</li>
+        <li>"Photo with the fruit basket" and shoe-shine charges in Hanoi.</li>
+        <li>Agree boat and jet-ski prices <b>before</b> you get on.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="sim">
+    <div class="sec-head"><div><div class="kicker">Internet</div><h2>SIM cards &amp; <span class="em">apps</span></h2></div></div>
+    <div class="money">
+      <div class="card mcard reveal"><h4>📶 eSIM (install before leaving the US)</h4><ul>
+        <li><b>Saily</b> or <b>Airalo</b>: ~$20–30 for 10–20 GB / 30 days. Pick Viettel or multi-network if offered.</li>
+        <li>Unlimited for 15 days: Holafly ~$50 · Airalo ~$48 · Saily ~$49.</li>
+        <li>Backup: one adult buys a <b>Viettel</b> SIM in the city to hotspot the kids' devices.</li>
+        <li>Airport SIMs need a passport and face photo (~10 min each, so a long queue for 13).</li>
+        <li>No signal on the outer Phu Quoc islands. Patchy in Sapa valleys.</li>
+      </ul></div>
+      <div class="card mcard reveal"><h4>📱 Apps to install</h4><ul>
+        <li><b>Grab</b> and <b>Xanh SM</b>: rides (book 7-seaters) and food</li>
+        <li><b>Zalo</b>: what guides, hotels and spas message on</li>
+        <li><b>Google Translate</b>: download the Vietnamese offline pack and use the camera mode</li>
+        <li><b>Google Maps</b>: download offline maps for each city</li>
+        <li><b>Klook</b>: discounted Sun World and Landmark 81 add-ons</li>
+        <li>A <b>WhatsApp group</b> for all 13</li>
+      </ul></div>
+    </div>
+    <div class="offline" style="margin-top:16px"><span style="font-size:22px">📶</span><div><b>Save this site for offline.</b> Open it once on Wi-Fi and your phone keeps a copy. The converter, phrases and plans then work with no data. Maps keep only the areas you've already viewed.</div></div>
+  </section>
+
+  <div class="pager">
+    <a href="Phrasebook.html"><img loading="lazy" src="images/hanoi_hat.jpg" alt=""><span><small>← Previous</small><b>Phrases</b></span></a>
+    <a class="next" href="Vietnam_Trip_Things_To_Do.html"><img loading="lazy" src="images/bana_bridge.jpg" alt=""><span><small>Back to →</small><b>Trip overview</b></span></a>
+  </div>
+  <footer>Emergency numbers in Vietnam: <b>113</b> police · <b>114</b> fire · <b>115</b> ambulance.</footer>
+</main>
+
+<script src="assets/city.js?v=5"></script>
+<script>
+renderTopbar('Tools.html');
+
+// converter: pure on-device math, no network
+(function () {
+  let rate = window.VND_RATE || 26000, usdFirst = true;
+  const a = document.getElementById('cA'), b = document.getElementById('cB'), r = document.getElementById('rate');
+  const lA = document.getElementById('lA'), lB = document.getElementById('lB'), quick = document.getElementById('quick');
+  r.value = rate;
+  const conv = () => {
+    const x = parseFloat(a.value) || 0;
+    b.value = usdFirst ? Math.round(x * rate) : (x / rate).toFixed(2);
+  };
+  const back = () => {
+    const y = parseFloat(b.value) || 0;
+    a.value = usdFirst ? (y / rate).toFixed(2) : Math.round(y * rate);
+  };
+  const setQuick = () => {
+    const vals = usdFirst ? [1, 5, 10, 20, 50, 100] : [10000, 20000, 50000, 100000, 200000, 500000];
+    quick.innerHTML = vals.map(v => '<button type="button" data-q="' + v + '">' + (usdFirst ? '$' + v : (v / 1000) + 'k ₫') + '</button>').join('');
+  };
+  quick.addEventListener('click', e => { const q = e.target.dataset.q; if (q) { a.value = q; conv(); } e.stopPropagation(); });
+  document.getElementById('swap').addEventListener('click', e => {
+    e.stopPropagation();
+    usdFirst = !usdFirst;
+    [lA.textContent, lB.textContent] = [lB.textContent, lA.textContent];
+    const old = b.value; a.value = old; conv(); setQuick();
+  });
+  a.addEventListener('input', conv); b.addEventListener('input', back);
+  r.addEventListener('input', () => { rate = parseFloat(r.value) || rate; conv(); });
+  setQuick(); conv();
+})();
+</script>
+</body>
+</html>

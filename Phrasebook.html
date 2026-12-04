@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phrases &amp; Money</title>
+<title>Phrases</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <style>
   .pb { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   .pb th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); background: var(--paper); padding: 10px 14px; border-bottom: 1px solid var(--line); }
@@ -31,26 +31,6 @@
   #zoom .z-vi { font: 700 clamp(34px, 9vw, 80px)/1.2 var(--sans); color: #b91c1c; }
   #zoom .z-en { margin-top: 18px; font-size: 18px; color: #555; }
   #zoom .z-x { margin-top: 30px; font: 600 15px var(--sans); border: 1px solid #ccc; background: #f5f5f5; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
-  /* converter */
-  .conv2 { background: linear-gradient(120deg, #c8102e, #d99a1e); color: #fff; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-  .conv2 h4 { margin: 0 0 12px; font-size: 18px; }
-  .conv2 .row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
-  .conv2 label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; opacity: .9; margin-bottom: 4px; }
-  .conv2 input { width: 100%; font: 700 24px var(--serif); padding: 10px 12px; border-radius: 10px; border: 0; color: #1d2329; background: #fff; }
-  .conv2 .swap { font: 700 20px var(--sans); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.25); color: #fff; cursor: pointer; }
-  .conv2 .swap:hover { background: rgba(255,255,255,.4); }
-  .conv2 .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .conv2 .quick button { font: 600 13px var(--sans); border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-  .conv2 small { display: block; margin-top: 12px; opacity: .9; }
-  @media (max-width: 520px) { .conv2 .row { grid-template-columns: 1fr; } .conv2 .swap { justify-self: center; transform: rotate(90deg); } }
-  .mtables { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-top: 12px; }
-  .mt { padding: 16px 18px; }
-  .mt.wide { grid-column: 1 / -1; }
-  .mt h4 { margin: 0 0 8px; }
-  .mt table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .mt th, .mt td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
-  .mt th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .mt td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
   .offline { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 12px; background: color-mix(in srgb, var(--jade) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--jade) 35%, transparent); font-size: 14px; }
   .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .toc a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
@@ -62,15 +42,15 @@
   <img class="bg" src="images/hanoi_hat.jpg" alt="">
   <div class="wrap">
     <div class="eyebrow">Pocket guide · works offline</div>
-    <h1>Phrases &amp; Money</h1>
-    <p class="lead">Tap any phrase to show it full-screen to a waiter, driver or shopkeeper. Convert dong ⇄ dollars without using data.</p>
+    <h1>Phrases</h1>
+    <p class="lead">Tap any phrase to show it full-screen to a waiter, driver or shopkeeper.</p>
   </div>
   <span class="credit">Photo: Wikimedia Commons</span>
 </div>
 
 <main class="wrap">
   <section style="padding-top:28px">
-    <div class="offline"><span style="font-size:22px">📶</span><div><b>Save it for offline.</b> Open this site once on Wi-Fi (at home or at the hotel). Your phone then keeps a copy, and the phrases, converter and money tables work with <b>no internet and no international data</b>. City maps also keep the areas you've already looked at.</div></div>
+    <div class="offline"><span style="font-size:22px">📶</span><div><b>Save it for offline.</b> Open this site once on Wi-Fi (at home or at the hotel). Your phone then keeps a copy, and the phrases and the <a href="Tools.html">currency converter</a> work with <b>no internet and no international data</b>. City maps also keep the areas you've already looked at.</div></div>
     <nav class="toc" id="toc"></nav>
   </section>
 
@@ -105,29 +85,6 @@
     <div class="cats" id="cats"></div>
   </section>
 
-  <section id="money">
-    <div class="sec-head"><div><div class="kicker">Money · offline</div><h2>Dong <span class="em">⇄</span> Dollars</h2><p class="sec-sub">The converter runs on your phone with no internet calls. Change the rate in the box if it moves.</p></div></div>
-    <div class="conv2">
-      <h4>💱 Converter</h4>
-      <div class="row">
-        <div><label for="cA" id="lA">US dollars ($)</label><input id="cA" type="number" inputmode="decimal" value="20"></div>
-        <button class="swap" id="swap" type="button" aria-label="Swap direction">⇄</button>
-        <div><label for="cB" id="lB">Vietnamese dong (₫)</label><input id="cB" type="number" inputmode="numeric"></div>
-      </div>
-      <div class="quick" id="quick"></div>
-      <small>Rate: 1 USD = <input id="rate" type="number" inputmode="numeric" style="width:110px;font:600 14px var(--sans);padding:3px 6px;border-radius:6px;border:0;display:inline-block"> ₫. Quick rule: drop three zeros, then divide by 26 (e.g. 260k ₫ ≈ $10).</small>
-    </div>
-<!--MONEY-TABLES-->
-<p class="sec-sub">Pre-calculated by <code>tools/money.py</code> at <b>1 USD = 26,000 ₫</b>. These tables need no internet at all.</p>
-<div class="mtables">
-  <div class="card mt"><h4>Dong → Dollars (banknotes)</h4><table><thead><tr><th>Note</th><th>Locals say</th><th>≈ USD</th></tr></thead><tbody><tr><td class="num">1,000 ₫</td><td>1k</td><td class="num">$0.04</td></tr><tr><td class="num">2,000 ₫</td><td>2k</td><td class="num">$0.08</td></tr><tr><td class="num">5,000 ₫</td><td>5k</td><td class="num">$0.19</td></tr><tr><td class="num">10,000 ₫</td><td>10k</td><td class="num">$0.38</td></tr><tr><td class="num">20,000 ₫</td><td>20k</td><td class="num">$0.77</td></tr><tr><td class="num">50,000 ₫</td><td>50k</td><td class="num">$1.92</td></tr><tr><td class="num">100,000 ₫</td><td>100k</td><td class="num">$3.85</td></tr><tr><td class="num">200,000 ₫</td><td>200k</td><td class="num">$7.69</td></tr><tr><td class="num">500,000 ₫</td><td>500k</td><td class="num">$19.2</td></tr></tbody></table></div>
-  <div class="card mt"><h4>Dollars → Dong</h4><table><thead><tr><th>USD</th><th>≈ VND</th><th>Locals say</th></tr></thead><tbody><tr><td class="num">$1</td><td class="num">26,000 ₫</td><td>26k</td></tr><tr><td class="num">$5</td><td class="num">130,000 ₫</td><td>130k</td></tr><tr><td class="num">$10</td><td class="num">260,000 ₫</td><td>260k</td></tr><tr><td class="num">$20</td><td class="num">520,000 ₫</td><td>520k</td></tr><tr><td class="num">$50</td><td class="num">1,300,000 ₫</td><td>1.3 triệu</td></tr><tr><td class="num">$100</td><td class="num">2,600,000 ₫</td><td>2.6 triệu</td></tr><tr><td class="num">$200</td><td class="num">5,200,000 ₫</td><td>5.2 triệu</td></tr><tr><td class="num">$500</td><td class="num">13,000,000 ₫</td><td>13 triệu</td></tr></tbody></table></div>
-  <div class="card mt wide"><h4>What things cost</h4><table><thead><tr><th>Item</th><th>VND</th><th>≈ USD</th></tr></thead><tbody><tr><td>Iced coffee at a local café</td><td class="num">25,000 ₫</td><td class="num">$0.96</td></tr><tr><td>Bowl of pho / bánh mì + drink</td><td class="num">50,000 ₫</td><td class="num">$1.92</td></tr><tr><td>Ba Na alpine coaster ride</td><td class="num">70,000 ₫</td><td class="num">$2.69</td></tr><tr><td>Glass-bridge zipline / swing</td><td class="num">150,000 ₫</td><td class="num">$5.77</td></tr><tr><td>1-hour foot massage</td><td class="num">250,000 ₫</td><td class="num">$9.62</td></tr><tr><td>Veg dinner at Uu Dam Chay (per person)</td><td class="num">400,000 ₫</td><td class="num">$15.4</td></tr><tr><td>Hon Thom cable car + Aquatopia (adult)</td><td class="num">850,000 ₫</td><td class="num">$32.7</td></tr><tr><td>One million dong</td><td class="num">1,000,000 ₫</td><td class="num">$38.5</td></tr></tbody></table></div>
-</div>
-<script>window.VND_RATE = 26000;</script>
-<!--/MONEY-TABLES-->
-  </section>
-
   <section id="numbers">
     <div class="sec-head"><div><div class="kicker">Numbers</div><h2>Counting &amp; prices</h2><p class="sec-sub">Prices are often said or written with "k" for thousand: <b>50k</b> = 50,000 ₫ = <i>năm mươi nghìn</i>.</p></div></div>
     <div id="nums"></div>
@@ -135,7 +92,7 @@
 
   <div class="pager" style="grid-template-columns:1fr 1fr">
     <a href="Saigon.html"><img loading="lazy" src="images/sg_skyline.jpg" alt=""><span><small>← Previous</small><b>Saigon</b></span></a>
-    <a class="next" href="Vietnam_Trip_Things_To_Do.html"><img loading="lazy" src="images/bana_bridge.jpg" alt=""><span><small>Back to →</small><b>Trip overview</b></span></a>
+    <a class="next" href="Tools.html"><img loading="lazy" src="images/sg_benthanh.jpg" alt=""><span><small>Next →</small><b>Tools</b></span></a>
   </div>
   <footer>Emergency numbers in Vietnam: <b>113</b> police · <b>114</b> fire · <b>115</b> ambulance. Phrases checked for common usage. Locals will appreciate the effort even if the tones are off!</footer>
 </main>
@@ -146,7 +103,7 @@
   <button class="z-x" id="zX" type="button">Close</button>
 </div>
 
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 renderTopbar('Phrasebook.html');
 
@@ -315,7 +272,7 @@ const P = {
 
 const cats = document.getElementById('cats');
 const toc = document.getElementById('toc');
-toc.innerHTML = '<a href="#veg">🥗 Veg cards</a>' + Object.keys(P).map((c, i) => '<a href="#cat' + i + '">' + c.split(' (')[0] + '</a>').join('') + '<a href="#money">💱 Money</a><a href="#numbers">🔢 Numbers</a>';
+toc.innerHTML = '<a href="#veg">🥗 Veg cards</a>' + Object.keys(P).map((c, i) => '<a href="#cat' + i + '">' + c.split(' (')[0] + '</a>').join('') + '<a href="Tools.html">💱 Converter &amp; tools</a><a href="#numbers">🔢 Numbers</a>';
 cats.innerHTML = Object.entries(P).map(([cat, rows], i) =>
   '<div class="cat" id="cat' + i + '"><h3>' + cat + '</h3><div style="overflow-x:auto"><table class="pb"><thead><tr><th>English</th><th>Tiếng Việt · say it like</th></tr></thead><tbody>' +
   rows.map(r => '<tr data-vi="' + r[1].replace(/"/g, '&quot;') + '" data-en="' + r[0].replace(/"/g, '&quot;') + '"><td class="en">' + r[0] + (r[3] ? '<span class="tip">💡 ' + r[3] + '</span>' : '') + '</td><td><span class="vi">' + r[1] + '</span><span class="say">🔊 ' + r[2] + '</span></td></tr>').join('') +
@@ -338,35 +295,6 @@ document.addEventListener('click', e => {
 zoom.addEventListener('click', () => { zoom.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') zoom.hidden = true; });
 
-// converter: pure on-device math, no network
-(function () {
-  let rate = window.VND_RATE || 26000, usdFirst = true;
-  const a = document.getElementById('cA'), b = document.getElementById('cB'), r = document.getElementById('rate');
-  const lA = document.getElementById('lA'), lB = document.getElementById('lB'), quick = document.getElementById('quick');
-  r.value = rate;
-  const conv = () => {
-    const x = parseFloat(a.value) || 0;
-    b.value = usdFirst ? Math.round(x * rate) : (x / rate).toFixed(2);
-  };
-  const back = () => {
-    const y = parseFloat(b.value) || 0;
-    a.value = usdFirst ? (y / rate).toFixed(2) : Math.round(y * rate);
-  };
-  const setQuick = () => {
-    const vals = usdFirst ? [1, 5, 10, 20, 50, 100] : [10000, 20000, 50000, 100000, 200000, 500000];
-    quick.innerHTML = vals.map(v => '<button type="button" data-q="' + v + '">' + (usdFirst ? '$' + v : (v / 1000) + 'k ₫') + '</button>').join('');
-  };
-  quick.addEventListener('click', e => { const q = e.target.dataset.q; if (q) { a.value = q; conv(); } e.stopPropagation(); });
-  document.getElementById('swap').addEventListener('click', e => {
-    e.stopPropagation();
-    usdFirst = !usdFirst;
-    [lA.textContent, lB.textContent] = [lB.textContent, lA.textContent];
-    const old = b.value; a.value = old; conv(); setQuick();
-  });
-  a.addEventListener('input', conv); b.addEventListener('input', back);
-  r.addEventListener('input', () => { rate = parseFloat(r.value) || rate; conv(); });
-  setQuick(); conv();
-})();
 </script>
 </body>
 </html>

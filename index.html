@@ -6,8 +6,8 @@
 <title>Vietnam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/leaflet.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <style>
   .hero { min-height: clamp(520px, 88vh, 860px); }
   .hero h1 { font-size: clamp(52px, 11vw, 128px); }
@@ -91,6 +91,10 @@
   .qnav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .qnav a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
   .qnav a:hover { border-color: var(--ink); }
+  .fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .fams .card { padding: 12px 16px; }
+  .fams b { display: block; }
+  .fams span { font-size: 13px; color: var(--muted); }
   /* family timing table */
   .famwrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--card); }
   .fam { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
@@ -103,15 +107,6 @@
   .fam .all { background: color-mix(in srgb, var(--jade) 7%, transparent); }
   .fam .tbd { color: #9a3412; font-weight: 600; }
   .fam tr:last-child td { border-bottom: 0; }
-  /* money */
-  .money { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
-  .mcard { padding: 18px 20px; }
-  .mcard h4 { margin: 0 0 10px; font-size: 16px; }
-  .mcard ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 6px; }
-  .conv { background: linear-gradient(120deg, #c8102e, #d99a1e); color: #fff; border: 0; }
-  .conv label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; opacity: .9; margin-top: 8px; }
-  .conv input { width: 100%; font: 700 26px var(--serif); padding: 8px 12px; border-radius: 10px; border: 0; margin-top: 4px; color: #1d2329; background: #fff; }
-  .conv small { display: block; margin-top: 10px; opacity: .9; }
   /* adventures */
   .adv { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
   .advc { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
@@ -119,12 +114,6 @@
   .advc b { font-size: 15px; }
   .advc .inc { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
   .advc p { margin: 0; font-size: 13px; color: var(--muted); }
-  /* climate */
-  .climate { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .clim { border-radius: 14px; padding: 14px; color: #fff; text-align: center; }
-  .clim b { display: block; font: 700 22px var(--serif); margin: 4px 0; }
-  .clim span { font-size: 12px; opacity: .9; }
-  @media (max-width: 820px) { .climate { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -149,40 +138,46 @@
     <div class="stat"><b>7.9 km</b><span>sea cable car</span></div>
   </div>
   <nav class="qnav">
-    <a href="#heads-up">⚠️ To sort out</a><a href="#families">👨‍👩‍👧 Who’s where when</a><a href="#route">🗺️ Route</a><a href="#destinations">📍 City guides</a><a href="#days">📅 16-day plan</a><a href="#flights">✈️ Flights</a><a href="#money">💵 Cash & eSIM</a><a href="Phrasebook.html">🗣️ Phrases & converter</a><a href="#adventures">🎢 Adventures</a><a href="#stays">🏨 Hotels</a><a href="#pack">🧳 Packing</a>
+    <a href="#heads-up">⚠️ To sort out</a><a href="#families">👨‍👩‍👧 Who’s where when</a><a href="#route">🗺️ Route</a><a href="#destinations">📍 City guides</a><a href="#days">📅 16-day plan</a><a href="#flights">✈️ Flights</a><a href="#adventures">🎢 Adventures</a><a href="#stays">🏨 Hotels</a><a href="Tools.html">🧰 Tools: converter, weather, SIM</a><a href="Phrasebook.html">🗣️ Phrases</a>
   </nav>
 
   <section id="heads-up">
     <div class="sec-head"><div><div class="kicker">Before we go</div><h2>Things to <span class="em">sort out now</span></h2><p class="sec-sub">Found while cross-checking the tour package, flights and dates.</p></div></div>
     <div class="alerts" style="margin-top:0">
-      <div class="alert red"><span class="ic">✈️</span><div><b>Domestic flights aren’t in the package.</b> The "not included" list says <i>international and domestic flights</i>. We still need Hanoi → Phu Quoc (20 Dec), Phu Quoc → Da Nang (23 Dec) and Da Nang → Saigon (27 Dec) for all 13. Ask Travel Waves for suggested flight times that fit their transfers.</div></div>
-      <div class="alert red"><span class="ic">🎆</span><div><b>Kiss of the Sea show is booked for Tue 22 Dec</b>, and several sources say it <b>doesn’t run on Tuesdays</b>. Get written confirmation or move it to 21 or 23 Dec.</div></div>
+      <div class="alert red"><span class="ic">🎫</span><div><b>Singh Family: 3 internal tickets to confirm.</b> The VietJet tickets we have cover 10 of the 13 of us. Only one Singh Family member is on them, so check that the other 3 are booked on VJ441, VJ716 and VJ641.</div></div>
+      <div class="alert red"><span class="ic">🚡</span><div><b>27 Dec is tight.</b> Our Da Nang → Saigon flight leaves at <b>2:10 PM</b>, so we need to be on the cable car down from Ba Na by about <b>10:00 AM</b>. Tell Travel Waves so the guide and bus are waiting at the bottom by 10:30 AM.</div></div>
+      <div class="alert"><span class="ic">🧳</span><div><b>20 kg bag limit inside Vietnam.</b> VietJet allows 20 kg (44 lb) checked per person, against 23 kg on the flights from LA. Pack to 20 kg from the start.</div></div>
+      <div class="alert red"><span class="ic">🎆</span><div><b>Kiss of the Sea show is booked for Tue 22 Dec</b>, and several sources say it <b>doesn’t run on Tuesdays</b>. Get written confirmation, or move it to <b>Mon 21 Dec</b>. The 23rd doesn’t work because we fly out that morning.</div></div>
       <div class="alert red"><span class="ic">🛏️</span><div><b>One Saigon studio is booked only 27–29 Dec</b>, but we fly out on the 30th. Extend it by one night.</div></div>
       <div class="alert"><span class="ic">🌙</span><div><b>Late arrival and dawn departures.</b> We land in Hanoi at 9:45 PM and 10:25 PM on 15 Dec, and leave Saigon at 7:30 AM and 9:55 AM on 30 Dec. Transfers between 10:00 PM and 7:00 AM cost extra (USD 25 guide + USD 20 vehicle, per way), so confirm how many transfers are needed.</div></div>
-      <div class="alert red"><span class="ic">⏱️</span><div><b>22 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back). The package says guides work a maximum of 8 hours a day, with overtime charged, so confirm the price now.</div></div>
-      <div class="alert"><span class="ic">🛫</span><div><b>Phu Quoc → Da Nang direct flights are thin</b> (VietJet ~3 a week). Check 23 Dec has one, or route via Saigon. Saigon’s new <b>Long Thanh</b> airport opens 24 Dec, so make sure the Da Nang → Saigon ticket lands at <b>Tan Son Nhat (SGN)</b>.</div></div>
+      <div class="alert red"><span class="ic">⏱️</span><div><b>22 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back). The package says guides work a maximum of 8 hours a day, with overtime charged, so confirm the price now. It’s also an early start the next day: we leave the hotel at 7:30 AM on the 23rd.</div></div>
       <div class="alert"><span class="ic">🎄</span><div><b>"Compulsory Christmas dinner" clause:</b> Melia’s gala is 24 Dec (you’ve left by then). Wyndham Da Nang shows only an optional buffet. Ask Travel Waves which hotel the clause applies to.</div></div>
       <div class="alert"><span class="ic">🚆</span><div><b>Hanoi Train Street</b> access was restricted in 2025–26. Ask the guide what’s allowed on 16 Dec.</div></div>
     </div>
   </section>
 
   <section id="families">
-    <div class="sec-head"><div><div class="kicker">Three families, one trip</div><h2>Who’s <span class="em">where, when</span></h2><p class="sec-sub">Two flight groups: Kushang’s family flies Korean Air / ANA, and the Jass and Patel families fly Asiana / Philippine Airlines together. Green rows are when all 13 of us move together. Domestic flights are still to book, so the times shown are suggested windows that fit the tour.</p></div></div>
+    <div class="sec-head"><div><div class="kicker">Three families, one trip</div><h2>Who’s <span class="em">where, when</span></h2><p class="sec-sub">To and from LA we’re on two sets of flights. Ansh flies both ways with the Singh Family, then joins the Desai Family for the internal flights and hotels. Green rows are when all 13 of us move together.</p></div></div>
+    <div class="fams">
+      <div class="card"><b>Desai Family</b><span>4, plus Ansh while in Vietnam</span></div>
+      <div class="card"><b>Singh Family</b><span>4, plus Ansh on the LA flights</span></div>
+      <div class="card"><b>Patel Family</b><span>4</span></div>
+    </div>
     <div class="famwrap"><table class="fam">
-      <thead><tr><th>Date</th><th><span class="dot" style="background:#1d4ed8"></span>Kushang family (4)</th><th><span class="dot" style="background:#0f766e"></span>Jass family + Patel family + Ansh (9)</th></tr></thead>
+      <thead><tr><th>Date</th><th><span class="dot" style="background:#1d4ed8"></span>Desai Family (4)</th><th><span class="dot" style="background:#0f766e"></span>Singh Family + Patel Family + Ansh (9)</th></tr></thead>
       <tbody>
         <tr><td class="date">Mon 14 Dec<small>Leave LA</small></td><td>Korean Air <b>KE18</b> · LAX T-B <span class="t">11:00 AM</span><br>Be at LAX by <span class="t">8:00 AM</span></td><td>Asiana <b>OZ201</b> · LAX T-B <span class="t">9:00 AM</span><br>Be at LAX by <span class="t">6:00 AM</span></td></tr>
         <tr><td class="date">Tue 15 Dec<small>Seoul → Hanoi</small></td><td>ICN layover <b>1h10m</b> (tight)<br><b>KE447</b> lands HAN T2 <span class="t">9:45 PM</span></td><td>ICN layover 3h55m<br><b>OZ733</b> lands HAN T2 <span class="t">10:25 PM</span></td></tr>
-        <tr class="all"><td class="date">Tue 15 Dec<small>Night</small></td><td colspan="2">Meet in T2 arrivals · coach leaves ~<span class="t">11:10 PM</span> · Somerset Grand check-in ~<span class="t">12:00 AM</span> · late-night transfer surcharge applies</td></tr>
+        <tr class="all"><td class="date">Tue 15 Dec<small>Night</small></td><td colspan="2">Meet in T2 arrivals · coach leaves ~<span class="t">11:10 PM</span> · Somerset Grand check-in ~<span class="t">midnight</span> · late-night transfer surcharge applies</td></tr>
         <tr class="all"><td class="date">Wed 16 Dec</td><td colspan="2">Breakfast <span class="t">8:00 AM</span> · tour starts ~<span class="t">9:30 AM</span> (ask the guide for a gentle start)</td></tr>
         <tr class="all"><td class="date">Thu 17 Dec</td><td colspan="2">Check out <span class="t">7:00 AM</span> · bus to Sapa <span class="t">7:30 AM</span> (6–7 hrs)</td></tr>
         <tr class="all"><td class="date">Sat 19 Dec</td><td colspan="2">Leave Sapa ~<span class="t">10:30 AM</span> → Hanoi ~<span class="t">5:00 PM</span> → night market <span class="t">7:00 PM</span></td></tr>
-        <tr class="all"><td class="date">Sun 20 Dec<small>HAN → PQC</small></td><td colspan="2">Leave hotel <span class="t">8:30 AM</span> · <b>book a flight departing 10:30 AM–12:30 PM</b> (~2h10) · villas by mid-afternoon</td></tr>
+        <tr class="all"><td class="date">Sun 20 Dec<small>HAN → PQC</small></td><td colspan="2">Leave hotel <span class="t">9:15 AM</span> · VietJet <b>VJ441</b> HAN T1 <span class="t">12:25 PM</span> → PQC <span class="t">2:30 PM</span> · villas ~<span class="t">4:00 PM</span></td></tr>
         <tr class="all"><td class="date">Tue 22 Dec</td><td colspan="2">Pick-up <span class="t">7:30 AM</span> → islands → cable car → Sunset Town → show <span class="t">9:00 PM</span> → back ~<span class="t">10:45 PM</span></td></tr>
-        <tr class="all"><td class="date">Wed 23 Dec<small>PQC → DAD</small></td><td colspan="2"><b>Book a flight departing 11:00 AM–2:00 PM</b> (~1h45; check a direct flight runs that day)</td></tr>
+        <tr class="all"><td class="date">Wed 23 Dec<small>PQC → DAD</small></td><td colspan="2">Leave hotel <span class="t">7:30 AM</span> · VietJet <b>VJ716</b> PQC <span class="t">10:20 AM</span> → DAD <span class="t">12:05 PM</span> · lunch in Da Nang</td></tr>
         <tr class="all"><td class="date">Fri 25 Dec</td><td colspan="2">Tour <span class="t">1:30 PM</span> → Hoi An → lantern boat <span class="t">7:00 PM</span> → Dragon Bridge fire <span class="t">9:00 PM</span></td></tr>
         <tr class="all"><td class="date">Sat 26 Dec</td><td colspan="2">Check out <span class="t">7:30 AM</span> → Ba Na cable car ~<span class="t">9:15 AM</span> · small overnight bag only</td></tr>
-        <tr class="all"><td class="date">Sun 27 Dec<small>DAD → SGN</small></td><td colspan="2">Mercure check-out <span class="t">10:30 AM</span> → cable car down → <b>book a flight departing 3:00 PM–5:00 PM</b> (~1h20)</td></tr>
+        <tr class="all"><td class="date">Sun 27 Dec<small>DAD → SGN</small></td><td colspan="2">Check out <span class="t">9:45 AM</span> → cable car down <span class="t">10:00 AM</span> → VietJet <b>VJ641</b> DAD T1 <span class="t">2:10 PM</span> → SGN T1 <span class="t">3:35 PM</span></td></tr>
         <tr class="all"><td class="date">Mon 28 Dec</td><td colspan="2">Pick-up <span class="t">8:45 AM</span> → café → Starry Sky → Landmark 81 <span class="t">2:00 PM</span></td></tr>
         <tr><td class="date">Wed 30 Dec<small>Fly home</small></td><td>Wake <span class="t">3:30 AM</span> · leave hotel <span class="t">4:15 AM</span><br>ANA <b>NH834</b> SGN <span class="t">7:30 AM</span> → NRT · <b>NH6</b> → LAX <span class="t">9:50 AM</span></td><td>Wake <span class="t">5:45 AM</span> · leave hotel <span class="t">6:30 AM</span><br>PAL <b>PR592</b> SGN <span class="t">9:55 AM</span> → MNL · <b>PR122</b> → LAX <span class="t">12:10 PM</span></td></tr>
       </tbody>
@@ -208,71 +203,8 @@
   </section>
 
   <section id="flights">
-    <div class="sec-head"><div><div class="kicker">International flights</div><h2>Getting there & home</h2><p class="sec-sub">From the Expedia bookings. Confirmation and ticket numbers are in the original PDFs.</p></div></div>
+    <div class="sec-head"><div><div class="kicker">Flights</div><h2>All our <span class="em">flights</span></h2><p class="sec-sub">In date order, local times. Confirmation and ticket numbers are in the original PDFs.</p></div></div>
     <div class="passes" id="passes"></div>
-  </section>
-
-  <section id="money">
-    <div class="sec-head"><div><div class="kicker">Cash & internet</div><h2>Money, SIMs & <span class="em">apps</span></h2><p class="sec-sub">Rates and fees from Nov 2026 listings. Check again a week before you fly.</p></div></div>
-    <div class="money">
-      <div class="card mcard conv reveal">
-        <h4>💱 Quick converter</h4>
-        <label for="usd">US dollars</label><input id="usd" type="number" inputmode="decimal" value="20">
-        <label for="vnd">Vietnamese dong</label><input id="vnd" type="number" inputmode="numeric">
-        <small>Works offline. For two-way conversion, note tables and 150+ Vietnamese phrases, open <a href="Phrasebook.html" style="color:#fff;font-weight:700">Phrases &amp; Money →</a><br>Using ~26,000 VND per USD (street rate for crisp $100s). Quick rule: <b>1,000,000 VND ≈ $38</b>, and drop three zeros and divide by 26.</small>
-      </div>
-      <div class="card mcard reveal"><h4>🏧 ATMs</h4><ul>
-        <li><b>VPBank</b>: usually no local fee, 5–10M VND per withdrawal. Try it first.</li>
-        <li>Vietcombank / BIDV / Agribank: ~50k fee, 2–5M limit, found everywhere.</li>
-        <li>TPBank is no longer free (~3%). Check the fee screen.</li>
-        <li>Always choose <b>"charge in VND"</b> and decline the ATM’s conversion.</li>
-        <li>A Schwab, Fidelity or Wise card refunds or avoids home-bank fees.</li>
-        <li><b>Withdraw in Hanoi before Sapa</b>, where machines run dry.</li>
-      </ul></div>
-      <div class="card mcard reveal"><h4>💵 Where to exchange USD</h4><ul>
-        <li><b>Hanoi</b>: Ha Trung St gold shops, e.g. Quoc Trinh, 27 Ha Trung. Best rates in Vietnam.</li>
-        <li><b>Saigon</b>: Ha Tam Jewelry, 2 Nguyen An Ninh (opposite Ben Thanh).</li>
-        <li><b>Da Nang</b>: gold shops near Han Market (some paused in 2026), with banks as fallback.</li>
-        <li><b>Phu Quoc / Sapa</b>: poor rates, so arrive with VND.</li>
-        <li>Bring <b>crisp, unmarked post-2013 $100s</b>. Change only $50–100 per family at the airport.</li>
-      </ul></div>
-      <div class="card mcard reveal"><h4>🤝 Tipping (per traveller, approx.)</h4><ul>
-        <li>Guide: 150–250k VND per day</li><li>Driver: 70–100k VND per day</li>
-        <li>Spa therapist: 50–100k</li><li>Porter: 20–50k per bag run</li>
-        <li>Restaurants: round up or ~5% if there’s no service charge</li>
-        <li>Pool tips in one envelope per guide for the group of 13.</li>
-      </ul></div>
-      <div class="card mcard reveal"><h4>📶 eSIM (install before leaving the US)</h4><ul>
-        <li><b>Saily</b> or <b>Airalo</b>: ~$20–30 for 10–20 GB / 30 days. Pick Viettel or multi-network if offered.</li>
-        <li>Unlimited for 15 days: Holafly ~$50 · Airalo ~$48 · Saily ~$49.</li>
-        <li>Backup: one adult buys a <b>Viettel</b> SIM in the city to hotspot the kids' devices.</li>
-        <li>Airport SIMs need a passport and face photo (~10 min each, so a long queue for 13).</li>
-        <li>No signal on the outer Phu Quoc islands. Patchy in Sapa valleys.</li>
-      </ul></div>
-      <div class="card mcard reveal"><h4>📱 Apps to install</h4><ul>
-        <li><b>Grab</b> and <b>Xanh SM</b>: rides (book 7-seaters) and food</li>
-        <li><b>Zalo</b>: what guides, hotels and spas message on</li>
-        <li><b>Google Translate</b>: download the Vietnamese offline pack and use the camera mode</li>
-        <li><b>Google Maps</b>: download offline maps for each city</li>
-        <li><b>Klook</b>: discounted Sun World and Landmark 81 add-ons</li>
-        <li>A <b>WhatsApp group</b> for all 13</li>
-      </ul></div>
-      <div class="card mcard reveal"><h4>⚠️ Scams to dodge</h4><ul>
-        <li>10k vs 100k and 20k vs 500k notes look alike, so count slowly.</li>
-        <li>Use Grab, Xanh SM, Mai Linh or Vinasun, never unmetered taxis.</li>
-        <li>"Photo with the fruit basket" and shoe-shine charges in Hanoi.</li>
-        <li>Agree boat and jet-ski prices <b>before</b> you get on.</li>
-      </ul></div>
-    </div>
-  </section>
-
-  <section id="phrases-cta" style="padding-top:28px">
-    <a href="Phrasebook.html" class="card reveal" style="display:grid;grid-template-columns:minmax(0,1fr) 220px;text-decoration:none;color:inherit;overflow:hidden">
-      <div style="padding:22px 24px"><div class="kicker">New · works offline</div><h2 style="margin:4px 0 8px">Phrases <span class="em">&amp;</span> Money</h2>
-      <p style="margin:0;color:var(--muted)">English ⇄ Vietnamese phrasebook with tap-to-show cards ("I am vegetarian, no meat, no fish"), bargaining, taxis, massage and emergencies, plus a two-way dong ⇄ dollar converter that needs no data.</p>
-      <p style="margin:12px 0 0;font-weight:700;color:var(--red)">Open the phrasebook →</p></div>
-      <img src="images/hanoi_hat.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
-    </a>
   </section>
 
   <section id="adventures">
@@ -281,30 +213,18 @@
   </section>
 
   <section id="stays">
-    <div class="sec-head"><div><div class="kicker">Where we sleep</div><h2>Hotels</h2></div></div>
+    <div class="sec-head"><div><div class="kicker">Where we sleep</div><h2>Hotels</h2><p class="sec-sub">Ansh stays with the Desai Family throughout.</p></div></div>
     <table class="stays">
       <thead><tr><th>Nights</th><th>Hotel</th><th class="hide-sm">Rooms</th></tr></thead>
       <tbody id="stayrows"></tbody>
     </table>
   </section>
 
-  <section id="pack">
-    <div class="sec-head"><div><div class="kicker">What to pack</div><h2>Four seasons in two weeks</h2><p class="sec-sub">Mountain winter in Sapa, beach summer in Phu Quoc. Pack layers, plus swimwear.</p></div></div>
-    <div class="climate">
-      <div class="clim" style="background:#5b7083"><span>Hanoi</span><b>59–68°F</b><span>Cool, drizzle</span></div>
-      <div class="clim" style="background:#334155"><span>Sapa</span><b>32–59°F</b><span>Cold, fog 🧥</span></div>
-      <div class="clim" style="background:#0e7490"><span>Phu Quoc</span><b>75–88°F</b><span>Sunny 🩱</span></div>
-      <div class="clim" style="background:#0f766e"><span>Da Nang</span><b>66–77°F</b><span>Showers ☔</span></div>
-      <div class="clim" style="background:#64748b"><span>Ba Na Hills</span><b>54–68°F</b><span>Misty</span></div>
-      <div class="clim" style="background:#c2410c"><span>Saigon</span><b>73–90°F</b><span>Hot, dry ☀️</span></div>
-    </div>
-  </section>
-
-  <footer>Built from the Travel Waves package (tour code 23-151226-TVW-GD) and our Expedia bookings. Research as of Nov 2026: check hours and reviews on Google Maps before going. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
+  <footer>Built from the Travel Waves package (tour code 23-151226-TVW-GD) and our flight bookings. Research as of Nov 2026: check hours and reviews on Google Maps before going. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 renderTopbar('');
 
@@ -345,14 +265,14 @@ const DAYS = [
   ['Thu 17', 'Sapa', 'Drive to Sapa · Cat Cat · Rainbow Slide · Coaster', 'Private bus, 6–7 hours.', 'images/sapa_catcat.jpg'],
   ['Fri 18', 'Sapa', 'Muong Hoa train · Fansipan · glass bridge', 'Coldest day: wear everything.', 'images/sapa_cable.jpg'],
   ['Sat 19', 'Hanoi', 'Back to Hanoi · weekend night market', 'Limousine bus, then the walking street.', 'images/hanoi_old.jpg', '🌙'],
-  ['Sun 20', 'Phu Quoc', 'Fly to Phu Quoc · pool villas', 'Grand World in the evening.', 'images/pq_grandworld.jpg', '✈️'],
+  ['Sun 20', 'Phu Quoc', 'Fly to Phu Quoc · pool villas', 'VJ441 12:25 PM → 2:30 PM. Grand World in the evening.', 'images/pq_grandworld.jpg', '✈️'],
   ['Mon 21', 'Phu Quoc', 'Leisure · mud bath, sauna & massage', 'Safari or VinWonders in the morning.', 'images/pq_beach.jpg', '🌴'],
   ['Tue 22', 'Phu Quoc', 'Islands by speedboat · cable car · Sunset Town', '⚠️ Check the Kiss of the Sea show date.', 'images/pq_island.jpg'],
-  ['Wed 23', 'Da Nang & Hoi An', 'Fly to Da Nang · Lady Buddha', 'Son Tra night market.', 'images/danang_dragon.jpg', '✈️'],
+  ['Wed 23', 'Da Nang & Hoi An', 'Fly to Da Nang · Lady Buddha', 'VJ716 10:20 AM → 12:05 PM. Son Tra night market.', 'images/danang_dragon.jpg', '✈️'],
   ['Thu 24', 'Da Nang & Hoi An', 'Free day · Christmas Eve', 'Marble Mountains, spa and the Pink Cathedral.', 'images/dn_marble.jpg', '🎄'],
   ['Fri 25', 'Da Nang & Hoi An', 'Basket boats · Hoi An · lantern boat', 'Christmas Day. Dragon Bridge fire at 9 PM.', 'images/danang_basket.jpg'],
   ['Sat 26', 'Ba Na Hills', 'Cable car · Golden Bridge · French Village', 'Overnight at the Mercure on the summit.', 'images/bana_bridge.jpg'],
-  ['Sun 27', 'Saigon', 'Golden Bridge at sunrise · fly to Saigon', 'Check out 10:30 AM.', 'images/bana_cable.jpg', '✈️'],
+  ['Sun 27', 'Saigon', 'Early Golden Bridge · fly to Saigon', 'Cable car down by 10:00 AM. VJ641 2:10 PM → 3:35 PM.', 'images/bana_cable.jpg', '✈️'],
   ['Mon 28', 'Saigon', 'Café · Starry Sky Art · Landmark 81', 'SkyTouch terrace at 383 m.', 'images/sg_l81.jpg'],
   ['Tue 29', 'Saigon', 'Free · shopping route S1 → S5', 'Russian Market, Ben Thanh, Takashimaya…', 'images/sg_benthanh.jpg', '🛍️'],
   ['Wed 30', 'Saigon', 'Fly home 7:30 AM / 9:55 AM', 'Dawn transfers and breakfast boxes.', 'images/sg_postoffice.jpg', '✈️']
@@ -375,20 +295,19 @@ document.getElementById('tl').innerHTML = DAYS.map((d, i) => {
 
 // flights
 const PASSES = [
-  { title: 'Outbound · Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', who: 'Desai family (4)', segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
-  { title: 'Outbound · Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', who: 'Jass family + Patel family + Ansh (9)', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
-  { title: 'Home · Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', who: 'Desai family (4) · seats 27G–K', segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
-  { title: 'Home · Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', who: 'Jass family + Patel family + Ansh (9) · 7 kg carry-on', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
+  { title: 'Outbound · Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', who: 'Desai Family (4)', segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
+  { title: 'Outbound · Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', who: 'Singh Family + Patel Family + Ansh (9)', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
+  { title: 'Internal · Sun 20 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['HAN', '12:25 PM · T1', 'PQC', '2:30 PM · Phu Quoc', 'VJ441 · 2h05']] },
+  { title: 'Internal · Wed 23 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['PQC', '10:20 AM', 'DAD', '12:05 PM · Da Nang', 'VJ716 · 1h45']] },
+  { title: 'Internal · Sun 27 Dec', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['DAD', '2:10 PM · T1', 'SGN', '3:35 PM · Saigon T1', 'VJ641 · 1h25']] },
+  { title: 'Home · Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', who: 'Desai Family (4) · seats 27G–K', segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
+  { title: 'Home · Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', who: 'Singh Family + Patel Family + Ansh (9) · 7 kg carry-on', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
 ];
 document.getElementById('passes').innerHTML = PASSES.map(p =>
   '<div class="pass reveal"><div class="ph" style="background:' + p.color + '"><span>' + p.airline + '</span><small>' + p.title + '</small></div>' +
   p.segs.map((s, i) => (i === 1 ? '<div class="lay">⏱ ' + p.lay + '</div>' : '') +
     '<div class="seg"><div class="ap"><b>' + s[0] + '</b><span>' + s[1] + '</span></div><div class="mid"><div class="pl">✈</div>' + s[4] + '</div><div class="ap r"><b>' + s[2] + '</b><span>' + s[3] + '</span></div></div>').join('') +
-  '<div class="who">👥 ' + p.who + '</div></div>').join('') +
-  '<div class="pass reveal"><div class="ph" style="background:#78350f"><span>Domestic flights</span><small>⚠️ not yet booked?</small></div>' +
-  [['HAN', 'Sun 20 Dec', 'PQC', 'Phu Quoc'], ['PQC', 'Wed 23 Dec', 'DAD', 'Da Nang'], ['DAD', 'Sun 27 Dec', 'SGN', 'Saigon']].map(s =>
-    '<div class="seg"><div class="ap"><b>' + s[0] + '</b><span>' + s[1] + '</span></div><div class="mid"><div class="pl">✈</div>TBA</div><div class="ap r"><b>' + s[2] + '</b><span>' + s[3] + '</span></div></div>').join('') +
-  '<div class="who">👥 All 13: not included in the tour package</div></div>';
+  '<div class="who">👥 ' + p.who + '</div></div>').join('');
 
 // stays
 const STAYS = [
@@ -408,10 +327,10 @@ document.getElementById('stayrows').innerHTML = STAYS.map(s => {
 const LEGS = [
   ['✈️', 'LA → Hanoi', 'Mon 14 – Tue 15 Dec via Seoul'],
   ['🚌', 'Hanoi ⇄ Sapa', '17 & 19 Dec · 6–7 hours by road'],
-  ['✈️', 'Hanoi → Phu Quoc', 'Sun 20 Dec'],
-  ['✈️', 'Phu Quoc → Da Nang', 'Wed 23 Dec'],
+  ['✈️', 'Hanoi → Phu Quoc', 'Sun 20 Dec · VJ441, 12:25 PM'],
+  ['✈️', 'Phu Quoc → Da Nang', 'Wed 23 Dec · VJ716, 10:20 AM'],
   ['🚡', 'Da Nang ⇄ Ba Na Hills', '26–27 Dec · cable car'],
-  ['✈️', 'Da Nang → Saigon', 'Sun 27 Dec'],
+  ['✈️', 'Da Nang → Saigon', 'Sun 27 Dec · VJ641, 2:10 PM'],
   ['✈️', 'Saigon → LA', 'Wed 30 Dec via Tokyo / Manila']
 ];
 document.getElementById('legs').innerHTML = LEGS.map(l => '<div class="leg"><span class="ic">' + l[0] + '</span><div><b>' + l[1] + '</b><span>' + l[2] + '</span></div></div>').join('');
@@ -440,14 +359,6 @@ try {
   fit(); window.addEventListener('load', () => { map.invalidateSize(); fit(); });
   map.on('click', () => map.scrollWheelZoom.enable());
 } catch (e) { document.getElementById('routemap').textContent = 'Map could not load.'; }
-
-// converter
-(function () {
-  const R = 26000, u = document.getElementById('usd'), v = document.getElementById('vnd');
-  const fromU = () => { v.value = Math.round((+u.value || 0) * R); };
-  const fromV = () => { u.value = ((+v.value || 0) / R).toFixed(2); };
-  u.addEventListener('input', fromU); v.addEventListener('input', fromV); fromU();
-})();
 
 // adventures
 const ADV = [

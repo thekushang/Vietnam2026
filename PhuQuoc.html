@@ -6,31 +6,30 @@
 <title>Phu Quoc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/leaflet.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 window.CITY = {
   file: 'PhuQuoc.html', name: 'Phu Quoc', mapsSuffix: 'Phu Quoc',
   days: 'Days 6–9', dates: '20–23 Dec 2026',
   tagline: 'Island time: private pool villas, turquoise islets, the world\'s longest sea cable car and fireworks at Sunset Town.',
   hero: 'images/pq_cable.jpg', temp: '75–88°F',
-  chips: ['3 nights · pool villas', '🩱 Pack swimwear & reef-safe sunscreen'],
+  chips: ['✈️ Land 2:30 PM on 20 Dec', '✈️ Leave 10:20 AM on 23 Dec', '3 nights · pool villas', '🩱 Pack swimwear & reef-safe sunscreen'],
   hotel: { name: 'Melia Vinpearl Phu Quoc', address: 'Bai Dai, Ganh Dau, north-west Phu Quoc', lat: 10.3549, lng: 103.8471, note: '2 four-bedroom garden-view villas with private pools. Grand World is about 3 km away.' },
   alerts: [
-    { level: 'red', html: '<b>Kiss of the Sea may not run on 22 Dec.</b> 22 Dec 2026 is a <b>Tuesday</b>, and several sources list the show as "daily except Tuesday" (the Kiss Bridge show may also be off). Ask Travel Waves to <b>confirm in writing</b> or move the show to Mon 21 or Wed 23 Dec.' },
+    { level: 'red', html: '<b>Kiss of the Sea may not run on 22 Dec.</b> 22 Dec 2026 is a <b>Tuesday</b>, and several sources list the show as "daily except Tuesday" (the Kiss Bridge show may also be off). Ask Travel Waves to <b>confirm in writing</b> or move the show to <b>Mon 21 Dec</b>. Wed 23 doesn’t work because we fly out that morning.' },
     { level: 'amber', html: '<b>Mud bath venue not named.</b> Galina is the island\'s original mud bath, but tours now often use Versailles or Soc Nau instead, so ask the operator which one. The south of the island (An Thoi, Sunset Town) is about <b>1h15 from the hotel</b>, so leave early on 22 Dec.' }
   ],
   plan: [
     { schedule: [
-        ['10:30 AM–12:30 PM', 'Suggested flight window from Hanoi (~2h10, still to book)', 'fly'],
-        ['~1:00 PM–2:45 PM', 'Land at PQC. The guide meets you'],
-        ['+40 min', 'Check in at the Melia pool villas'],
-        ['4:00 PM', 'Pool time'],
+        ['12:25 PM', 'VietJet <b>VJ441</b> from Hanoi T1. Eat before boarding', 'fly'],
+        ['2:30 PM', 'Land at Phu Quoc. The guide meets you'],
+        ['~4:00 PM', 'Check in at the Melia pool villas, then pool time'],
         ['5:30 PM', 'Optional: Ganh Dau Cape sunset (10 min)'],
         ['7:00 PM', 'Grand World: canals and shows. Dinner at Maharaja Lounge (I1, pure veg) or Grand World food streets (L1)', 'eat']
       ],
@@ -60,11 +59,13 @@ window.CITY = {
       ],
       when: 'Day 8 · Tue 22 Dec', img: 'images/pq_island.jpg', title: 'Speedboat islands · Hon Thom cable car · Sunset Town', text: 'A private speedboat from An Thoi to Mong Tay, Gam Ghi (snorkelling) and May Rut. Then the 7.9 km cable car to Aquatopia Water Park, and Sunset Town and Kiss Bridge for sunset at about 5:30 PM. <b>Check the 9:00 PM show date (see the warning above).</b>' },
     { schedule: [
-        ['7:30 AM', 'Breakfast and check out', 'eat'],
-        ['11:00 AM–2:00 PM', 'Suggested flight to Da Nang. Direct flights are thin (VietJet ~3/week), so <b>check 23 Dec exists</b>. Fallback is via Saigon', 'fly'],
-        ['+1h45', 'Land at DAD. The guide meets you']
+        ['6:30 AM', 'Early breakfast and check out. Pack the night before', 'eat'],
+        ['7:30 AM', 'Leave for the airport (30–40 min)', 'key'],
+        ['8:20 AM', 'Check in. 20 kg bag limit'],
+        ['10:20 AM', 'VietJet <b>VJ716</b> → Da Nang', 'fly'],
+        ['12:05 PM', 'Land at Da Nang. The guide meets you']
       ],
-      when: 'Day 9 · Wed 23 Dec', img: 'images/pq_sunset.jpg', title: 'Fly to Da Nang', text: 'Breakfast, check out, and the guide takes you to the airport.' }
+      when: 'Day 9 · Wed 23 Dec', img: 'images/pq_sunset.jpg', title: 'Fly to Da Nang', text: 'An early start after a late night. Breakfast, check out, and the guide takes you to the airport for VJ716 at 10:20 AM.' }
   ],
   views: [
     { label: 'North · hotel & Grand World', center: [10.340, 103.862], zoom: 13 },
@@ -74,7 +75,7 @@ window.CITY = {
   ],
 costs: {
     included: ['90-minute mud bath: mud 40′, sauna 20′, 30′ neck and shoulder massage, one local dish and fruit, with transfer', 'Private speedboat to 3 islands', 'Hon Thom cable car, Aquatopia Water Park and Exotica Village', 'Sunset Town visit and Kiss of the Sea show (9:00 PM)', 'Airport transfers, guide and daily breakfast'],
-    extra: ['Lunches and dinners. The island lunch may be included by the boat operator: ask for veg and chicken instead of seafood', 'Grand World shows, VinWonders and Vinpearl Safari tickets', 'Mango buffet on Hon Thom (~1.15M with cable car combo)', 'Parasailing and jet ski', 'Tips for the boat crew', '<b>Overtime</b> if 22 Dec runs past the guide’s 8-hour day', '<b>Hanoi → Phu Quoc → Da Nang flights</b>', 'Melia’s compulsory Christmas Eve gala (~USD 96/adult) applies only to stays on 24 Dec, so not you']
+    extra: ['Lunches and dinners. The island lunch may be included by the boat operator: ask for veg and chicken instead of seafood', 'Grand World shows, VinWonders and Vinpearl Safari tickets', 'Mango buffet on Hon Thom (~1.15M with cable car combo)', 'Parasailing and jet ski', 'Tips for the boat crew', '<b>Overtime</b> if 22 Dec runs past the guide’s 8-hour day', 'Melia’s compulsory Christmas Eve gala (~USD 96/adult) applies only to stays on 24 Dec, so not you']
   },
   groups: [
 { type: 'adventure', sub: 'December is dry season with calm water on the south and west coasts. Agree prices in writing before any boat or jet-ski ride.', items: [

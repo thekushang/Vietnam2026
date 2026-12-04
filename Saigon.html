@@ -6,13 +6,13 @@
 <title>Saigon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/leaflet.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=4"></script>
+<script src="assets/city.js?v=5"></script>
 <script>
 const ROUTE = 'https://www.google.com/maps/dir/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Russian+Market,+328+Vo+Van+Kiet,+Ho+Chi+Minh+City/Ben+Thanh+Market,+Ho+Chi+Minh+City/Saigon+Square,+77+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Takashimaya,+65+Le+Loi,+Ho+Chi+Minh+City/42+Ton+That+Thiep,+Ho+Chi+Minh+City/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City';
 window.CITY = {
@@ -20,19 +20,20 @@ window.CITY = {
   days: 'Days 13–16', dates: '27–30 Dec 2026',
   tagline: 'The grand finale: skyline views from Landmark 81, markets to empty your wallet, and one last bowl of everything.',
   hero: 'images/sg_skyline.jpg', temp: '73–90°F',
-  chips: ['3 nights', '🛍️ Shopping day: Tue 29 Dec', '✈️ Depart 7:30 AM / 9:55 AM on 30 Dec'],
+  chips: ['✈️ Land 3:35 PM on 27 Dec', '3 nights', '🛍️ Shopping day: Tue 29 Dec', '✈️ Depart 7:30 AM / 9:55 AM on 30 Dec'],
   hotel: { name: 'Sherwood Suites', address: '192 Nam Ky Khoi Nghia, District 3', lat: 10.7836, lng: 106.6929, note: 'Tel +84 28 3823 2288. 1 studio (until 29 Dec), 1 studio and 2 grand suites.' },
   alerts: [
     { level: 'red', html: '<b>One studio is booked only until 29 Dec</b>, but everyone flies out on 30 Dec. Ask Travel Waves to extend it by a night (29→30 Dec), or plan who moves into the suites.' },
-    { level: 'red', html: '<b>Very early departures on Wed 30 Dec.</b> ANA <b>NH834 leaves at 7:30 AM</b> (via Tokyo Narita): leave the hotel by about <b>4:15 AM</b>. Philippine Airlines <b>PR592 leaves at 9:55 AM</b> (via Manila): leave by about <b>6:45 AM</b>. These are two separate transfers before 7:00 AM, so confirm the <b>early-morning surcharge</b> (USD 25 guide + USD 20 vehicle, per way) and order <b>breakfast boxes</b> the night before.' }
+    { level: 'red', html: '<b>Very early departures on Wed 30 Dec.</b> ANA <b>NH834 leaves at 7:30 AM</b> (via Tokyo Narita): leave the hotel by about <b>4:15 AM</b>. Philippine Airlines <b>PR592 leaves at 9:55 AM</b> (via Manila): leave by about <b>6:30 AM</b>. These are two separate transfers before 7:00 AM, so confirm the <b>early-morning surcharge</b> (USD 25 guide + USD 20 vehicle, per way) and order <b>breakfast boxes</b> the night before.' }
   ],
   plan: [
     { schedule: [
-        ['~5:00 PM–7:00 PM', 'Land from Da Nang. The guide meets you (SGN to hotel ~25 min)', 'fly'],
-        ['8:00 PM', "Dinner near the hotel: Hum Vegetarian (L4), 5 min away, or Natraj (I4)", 'eat'],
-        ['9:00 PM', 'Optional: Nguyen Hue walking street Christmas lights']
+        ['3:35 PM', 'Land at Tan Son Nhat T1 on VietJet <b>VJ641</b>. The guide meets you', 'fly'],
+        ['~5:00 PM', 'Check in at Sherwood Suites'],
+        ['7:00 PM', "Dinner near the hotel: Hum Vegetarian (L4), 5 min away, or Natraj (I4)", 'eat'],
+        ['8:30 PM', 'Optional: Nguyen Hue walking street Christmas lights']
       ],
-      when: 'Day 13 · Sun 27 Dec · evening', img: 'images/sg_nguyenhue.jpg', title: 'Fly in from Da Nang · Nguyen Hue lights', text: 'The guide meets you and takes you to Sherwood Suites. If you have energy, Nguyen Hue walking street is still in its Christmas lights.' },
+      when: 'Day 13 · Sun 27 Dec', img: 'images/sg_nguyenhue.jpg', title: 'Fly in from Da Nang · Nguyen Hue lights', text: 'The guide meets you and takes you to Sherwood Suites. If you have energy, Nguyen Hue walking street is still in its Christmas lights.' },
     { schedule: [
         ['7:30 AM', 'Breakfast', 'eat'],
         ['8:45 AM', 'Pick-up and District 1 café (drinks on your own)'],
@@ -57,11 +58,11 @@ window.CITY = {
       ],
       when: 'Day 15 · Tue 29 Dec', free: true, img: 'images/sg_benthanh.jpg', title: 'The big shopping day (S1 → S5)', text: 'Take a Grab to the Russian Market first, since it\'s the furthest. Then walk Ben Thanh → Saigon Square → Takashimaya → 42 Ton That Thiep, all within about 500 m. Massage in the afternoon, Indian dinner, then <b>pack tonight</b>. <a target="_blank" href="' + ROUTE + '">Open the full route in Google Maps ↗</a>' },
     { schedule: [
-        ['3:30 AM', '<b>Kushang family:</b> wake up', 'fam'],
-        ['4:15 AM', '<b>Kushang family:</b> leave the hotel (~20 min at dawn) → SGN T2', 'fam'],
-        ['4:35 AM', 'Kushang family at check-in, 3 hrs before departure (counters close ~60 min before)', 'fam'],
-        ['5:45 AM', '<b>Jass + Patel families + Ansh:</b> wake up and grab breakfast boxes', 'fam'],
-        ['6:30 AM', '<b>Jass + Patel families + Ansh:</b> leave before the 6:30 AM rush (25–40 min after)', 'fam'],
+        ['3:30 AM', '<b>Desai Family:</b> wake up', 'fam'],
+        ['4:15 AM', '<b>Desai Family:</b> leave the hotel (~20 min at dawn) → SGN T2', 'fam'],
+        ['4:35 AM', 'Desai Family at check-in, 3 hrs before departure (counters close ~60 min before)', 'fam'],
+        ['5:45 AM', '<b>Singh Family + Patel Family + Ansh:</b> wake up and grab breakfast boxes', 'fam'],
+        ['6:30 AM', '<b>Singh Family + Patel Family + Ansh:</b> leave the hotel (25–40 min in morning traffic) → SGN T2', 'fam'],
         ['7:30 AM', 'NH834 → Tokyo NRT 3:10 PM · NH6 5:00 PM → LAX 9:50 AM (same day)', 'fly fam'],
         ['9:55 AM', 'PR592 → Manila 1:45 PM · PR122 3:15 PM → LAX 12:10 PM (same day)', 'fly fam'],
         ['12:00 PM', 'Hotel check-out for anyone still there']
@@ -70,7 +71,7 @@ window.CITY = {
   ],
 costs: {
     included: ['District 1 café visit (you order and pay for your own drinks)', 'Flyover Starry Sky Art Museum', 'Landmark 81 SkyView (floors 79–81)', 'Airport transfers, guide on 28 Dec and daily breakfast'],
-    extra: ['Drinks at the café and at the Landmark 81 coffee lounge (79F)', '"Top of Vietnam" VR parachute jump (often in reseller bundles, ~USD 16–19)', 'All lunches and dinners, plus spa and shopping', '<b>Dawn airport transfers on 30 Dec</b>: two transfers before 7:00 AM, USD 25 + USD 20 each way', '<b>Second studio night (29→30 Dec)</b>, not in the booking', '<b>Da Nang → Saigon flight</b>']
+    extra: ['Drinks at the café and at the Landmark 81 coffee lounge (79F)', '"Top of Vietnam" VR parachute jump (often in reseller bundles, ~USD 16–19)', 'All lunches and dinners, plus spa and shopping', '<b>Dawn airport transfers on 30 Dec</b>: two transfers before 7:00 AM, USD 25 + USD 20 each way', '<b>Second studio night (29→30 Dec)</b>, not in the booking']
   },
   groups: [
 { type: 'adventure', items: [
