@@ -28,6 +28,13 @@
   .pass .lay { font-size: 12px; text-align: center; color: var(--muted); padding: 4px; background: var(--paper); }
   .pass .who { padding: 10px 16px; font-size: 13px; background: var(--paper); border-top: 1px solid var(--line); }
 
+  .pass .bags { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px; }
+  .pass .bags > b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  .pass .bags ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+  .pass .bags li { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-weight: 700; }
+  .pass .bags li span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .pass .bags li small { font-weight: 500; color: var(--muted); }
+  .pass .bags p { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
   .pass .do { padding: 11px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--line); }
 </style>
 </head>
@@ -37,7 +44,7 @@
   <p class="sec-sub">All times are local. Ansh flies to and from LA with the Singh Family, and is with the Desai Family inside Vietnam.</p>
 
   <section><h2>LA to Hanoi</h2><p class="sec-sub">Everyone meets in Terminal 2 arrivals. The coach leaves about 11:10 PM and we check in around midnight.</p><div class="passes" id="p0"></div></section>
-  <section><h2>Inside Vietnam</h2><p class="sec-sub">All 13 of us together on VietJet. Checked bags are limited to 20 kg (44 lb) each, less than on the LA flights.</p><div class="passes" id="p1"></div></section>
+  <section><h2>Inside Vietnam</h2><p class="sec-sub">All 13 of us together on VietJet. Checked bags are 20 kg (44 lb) each, less than the 23 kg on the LA flights, so pack to 20 kg from the start.</p><div class="passes" id="p1"></div></section>
   <section><h2>Saigon to LA</h2><p class="sec-sub">Two separate airport transfers. Both flights leave from Tan Son Nhat Terminal 2.</p><div class="passes" id="p2"></div></section>
 
   <div class="pager">
@@ -50,17 +57,18 @@
 <script>
 renderTopbar('Flights.html');
 const PASSES = [
-  { title: 'Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', note: 'Be at LAX Terminal B by 8:00 AM', who: 'Desai Family (4)', segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
-  { title: 'Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', note: 'Be at LAX Terminal B by 6:00 AM', who: 'Singh Family + Patel Family + Ansh (9)', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
-  { title: 'Sun 20 Dec', note: 'Leave the hotel 9:15 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['HAN', '12:25 PM · T1', 'PQC', '2:30 PM · Phu Quoc', 'VJ441 · 2h05']] },
-  { title: 'Wed 23 Dec', note: 'Leave the hotel 7:30 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['PQC', '10:20 AM', 'DAD', '12:05 PM · Da Nang', 'VJ716 · 1h45']] },
-  { title: 'Sun 27 Dec', note: 'Cable car down from Ba Na by 10:00 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh · 20 kg bag each', segs: [['DAD', '2:10 PM · T1', 'SGN', '3:35 PM · Saigon T1', 'VJ641 · 1h25']] },
-  { title: 'Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', note: 'Wake 3:30 AM, leave the hotel 4:15 AM', who: 'Desai Family (4) · seats 27G–K', segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
-  { title: 'Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', note: 'Wake 5:45 AM, leave the hotel 6:30 AM', who: 'Singh Family + Patel Family + Ansh (9) · 7 kg carry-on', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
+  { title: 'Mon 14 Dec', color: '#1d4ed8', airline: 'Korean Air', note: 'Be at LAX Terminal B by 8:00 AM', who: 'Desai Family (4)', bags: [['Carry-on', '10 kg'], ['1st checked', '23 kg'], ['2nd checked', '$200 extra']], segs: [['LAX', '11:00 AM Mon 14', 'ICN', '5:35 PM Tue 15', 'KE18 · 13h35'], ['ICN', '6:45 PM', 'HAN', '9:45 PM', 'KE447 · 5h']], lay: 'Seoul layover 1h10m (tight!)' },
+  { title: 'Mon 14 Dec', color: '#0f766e', airline: 'Asiana Airlines', note: 'Be at LAX Terminal B by 6:00 AM', who: 'Singh Family + Patel Family + Ansh (9)', bags: [['Carry-on', '10 kg'], ['1st checked', '23 kg'], ['2nd checked', '23 kg']], bagnote: 'From the Singh Family and Ansh’s ticket. Patel Family: check your own booking.', segs: [['LAX', '9:00 AM Mon 14', 'ICN', '3:35 PM Tue 15', 'OZ201 · 13h35'], ['ICN', '7:30 PM', 'HAN', '10:25 PM', 'OZ733 · 4h55']], lay: 'Seoul layover 3h55m' },
+  { title: 'Sun 20 Dec', note: 'Leave the hotel 9:15 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh', bags: [['Carry-on', '7 kg'], ['Checked', '20 kg']], bagnote: 'The 20 kg checked allowance is on every ticket. 7 kg carry-on is VietJet’s usual limit and isn’t printed on the ticket.', segs: [['HAN', '12:25 PM · T1', 'PQC', '2:30 PM · Phu Quoc', 'VJ441 · 2h05']] },
+  { title: 'Wed 23 Dec', note: 'Leave the hotel 7:30 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh', bags: [['Carry-on', '7 kg'], ['Checked', '20 kg']], bagnote: 'The 20 kg checked allowance is on every ticket. 7 kg carry-on is VietJet’s usual limit and isn’t printed on the ticket.', segs: [['PQC', '10:20 AM', 'DAD', '12:05 PM · Da Nang', 'VJ716 · 1h45']] },
+  { title: 'Sun 27 Dec', note: 'Cable car down from Ba Na by 10:00 AM', color: '#b45309', airline: 'VietJet Air', who: 'All three families + Ansh', bags: [['Carry-on', '7 kg'], ['Checked', '20 kg']], bagnote: 'The 20 kg checked allowance is on every ticket. 7 kg carry-on is VietJet’s usual limit and isn’t printed on the ticket.', segs: [['DAD', '2:10 PM · T1', 'SGN', '3:35 PM · Saigon T1', 'VJ641 · 1h25']] },
+  { title: 'Wed 30 Dec', color: '#1e3a8a', airline: 'ANA', note: 'Wake 3:30 AM, leave the hotel 4:15 AM', who: 'Desai Family (4) · seats 27G–K', bags: [['Carry-on', '10 kg'], ['1st checked', '23 kg'], ['2nd checked', '23 kg']], segs: [['SGN', '7:30 AM', 'NRT', '3:10 PM', 'NH834 · 5h40'], ['NRT', '5:00 PM', 'LAX', '9:50 AM same day', 'NH6 · 9h50']], lay: 'Tokyo layover 1h50m' },
+  { title: 'Wed 30 Dec', color: '#b91c1c', airline: 'Philippine Airlines', note: 'Wake 5:45 AM, leave the hotel 6:30 AM', who: 'Singh Family + Patel Family + Ansh (9)', bags: [['Carry-on', '7 kg'], ['1st checked', '23 kg'], ['2nd checked', '23 kg']], bagnote: 'From the Singh Family and Ansh’s ticket. Patel Family: check your own booking.', segs: [['SGN', '9:55 AM', 'MNL', '1:45 PM', 'PR592 · 2h50'], ['MNL', '3:15 PM', 'LAX', '12:10 PM same day', 'PR122 · 12h55']], lay: 'Manila layover 1h30m' }
 ];
 const card = p => '<div class="pass"><div class="ph" style="background:' + p.color + '"><span>' + p.title + '</span><small>' + p.airline + '</small></div><div class="do">' + p.note + '</div>' +
   p.segs.map((s, i) => (i === 1 ? '<div class="lay">' + p.lay + '</div>' : '') +
     '<div class="seg"><div class="ap"><b>' + s[0] + '</b><span>' + s[1] + '</span></div><div class="mid"><div class="pl">✈</div>' + s[4] + '</div><div class="ap r"><b>' + s[2] + '</b><span>' + s[3] + '</span></div></div>').join('') +
+  '<div class="bags"><b>Bags per person</b><ul>' + p.bags.map(b => '<li><span>' + b[0] + '</span>' + b[1] + (/kg/.test(b[1]) ? ' <small>(' + Math.round(parseInt(b[1]) * 2.2046) + ' lb)</small>' : '') + '</li>').join('') + '</ul>' + (p.bagnote ? '<p>' + p.bagnote + '</p>' : '') + '</div>' +
   '<div class="who">' + p.who + '</div></div>';
 [[0, 2], [2, 5], [5, 7]].forEach((r, i) => { document.getElementById('p' + i).innerHTML = PASSES.slice(...r).map(card).join(''); });
 </script>
