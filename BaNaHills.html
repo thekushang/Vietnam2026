@@ -6,13 +6,13 @@
 <title>Ba Na Hills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=6">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/leaflet.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=6"></script>
+<script src="assets/city.js?v=7"></script>
 <script>
 window.CITY = {
   file: 'BaNaHills.html', name: 'Ba Na Hills', mapsSuffix: 'Ba Na Hills, Da Nang',
@@ -20,9 +20,10 @@ window.CITY = {
   tagline: 'A French village in the clouds, giant stone hands holding a golden bridge, and a night on the mountain after the crowds leave.',
   hero: 'images/bana_bridge.jpg', temp: '54–68°F',
   chips: ['1 night on the summit', '✈️ Fly 2:10 PM on 27 Dec', '🌫️ Often foggy'],
-  hotel: { name: 'Mercure Danang French Village Bana Hills', address: 'French Village, Ba Na summit', lat: 15.9974, lng: 107.9882, note: '5 family superior rooms. Check-in 2:00 PM, check-out 10:30 AM.' },
+  hotel: { name: 'Mercure Danang French Village Bana Hills', address: 'French Village, Ba Na summit', lat: 15.9974, lng: 107.9882, note: 'Booked by us directly, not part of the tour. Check-in 2:00 PM, check-out 10:30 AM.' },
   alerts: [
-    { level: 'red', html: '<b>Be on the cable car down by 10:00 AM on 27 Dec.</b> Our flight to Saigon leaves Da Nang at <b>2:10 PM</b>. Don\'t wait for the hotel\'s 10:30 AM check-out time, and ask Travel Waves to have the guide and bus at the bottom by 10:30 AM.' },
+    { level: 'new', html: '<span class="new">NEW</span> <b>Final programme (6 Dec):</b> the <b>Alpine Coaster is now included</b>, 1 ride each. The Mercure is booked by us, not by the tour.' },
+    { level: 'red', html: '<b>Be on the cable car down by 10:00 AM on 27 Dec.</b> Our flight to Saigon leaves Da Nang at <b>2:10 PM</b>. Don\'t wait for the hotel\'s 10:30 AM check-out time, and ask the tour operator to have the guide and bus at the bottom by 10:30 AM.' },
     { level: 'amber', html: '<b>Fog hides the Golden Bridge in December,</b> but it can clear within minutes, so don\'t give up. Staying overnight means you can try again <b>early on 27 Dec</b>, before day-trippers arrive at about 9:30 AM.' },
     { level: 'amber', html: '<b>Lunch on 26 Dec:</b> Bharata, the only Indian restaurant on the hill (a halal buffet), closes at about <b>3:00 PM</b>. Dinner options on top are limited, and Ngoc Chi is the pure-veg fallback.' }
   ],
@@ -34,11 +35,11 @@ window.CITY = {
         ['12:00 PM', 'Lunch: Bharata Indian buffet (F1, closes ~3:00 PM) or Ngoc Chi veg (F2)', 'eat'],
         ['1:30 PM', 'Nui Chua peak and Linh Chua Linh Tu temple'],
         ['2:00 PM', 'Check in at Mercure and drop the overnight bags'],
-        ['3:00 PM', 'Fantasy Park (indoor) and Alpine Coaster (E1, own cost)', 'key'],
+        ['3:00 PM', 'Fantasy Park (indoor) and <span class="new">NEW</span> Alpine Coaster, 1 ride each included (G9)', 'key'],
         ['5:00 PM', 'Day-trippers leave, so the French Village is yours'],
         ['6:30 PM', 'Dinner: Beer Plaza buffet (~450k) or the Mercure restaurant', 'eat']
       ],
-      when: 'Day 12 · Sat 26 Dec', img: 'images/bana_cable.jpg', title: 'Record-breaking cable car · Golden Bridge · French Village', text: 'Ride the 20-minute cable car up from Suoi Mo. Walk the Golden Bridge, then Le Jardin d\'Amour gardens, Linh Ung Pagoda with its 27 m Buddha, and Nui Chua peak. Fantasy Park makes a warm indoor stop. In the evening, the French Village square is yours once the day crowds leave.' },
+      when: 'Day 12 · Sat 26 Dec', isNew: true, img: 'images/bana_cable.jpg', title: 'Record-breaking cable car · Golden Bridge · French Village', text: 'Ride the 20-minute cable car up from Suoi Mo. Walk the Golden Bridge, then Le Jardin d\'Amour gardens, Linh Ung Pagoda with its 27 m Buddha, and Nui Chua peak. Fantasy Park makes a warm indoor stop. In the evening, the French Village square is yours once the day crowds leave.' },
     { schedule: [
         ['7:00 AM', 'Breakfast at Mercure. Bags packed already', 'eat'],
         ['~7:45 AM', 'Golden Bridge again as soon as the lifts run, before the crowds', 'key'],
@@ -56,8 +57,8 @@ window.CITY = {
     { label: 'Incl. cable car base', all: true }
   ],
 costs: {
-    included: ['Ba Na cable car up and down', 'Golden Bridge, gardens, Linh Ung Pagoda, French Village and Fantasy Park', 'Linh Chua Linh Tu temple and Nui Chua peak', 'Night at the Mercure with breakfast', 'Guide on 26 Dec. On 27 Dec you ride down on your own and the guide meets you at the base'],
-    extra: ['Alpine Coaster (~USD 3 / 70k VND per ride)', 'Wax Museum (~USD 5)', 'Debay Wine Cellar (~USD 5, including one drink or juice)', 'Coin games in Fantasy Park', 'All lunches and dinners on the hill (buffets ~380–450k VND per adult)']
+    included: ['Ba Na cable car up and down', 'Golden Bridge, gardens, Linh Ung Pagoda, French Village and Fantasy Park', '<span class="new">NEW</span> Alpine Coaster, 1 ride per person', 'Linh Chua Linh Tu temple and Nui Chua peak', 'Guide on 26 Dec. On 27 Dec you ride down on your own and the guide meets you at the base'],
+    extra: ['Extra Alpine Coaster rides (~USD 3 / 70k VND each)', 'Wax Museum (~USD 5)', 'Debay Wine Cellar (~USD 5, including one drink or juice)', 'Coin games in Fantasy Park', 'All lunches and dinners on the hill (buffets ~380–450k VND per adult)', '<span class="new">NEW</span> <b>Hotel:</b> the Mercure is booked by us, not by the tour, so breakfast depends on our booking']
   },
   groups: [
 { type: 'lunch', heading: 'Quick lunch before the flight', sub: 'With a 2:10 PM flight there\'s no time for a relaxed sit-down meal on 27 Dec. Order ahead for pick-up, or eat at the airport.', items: [
@@ -72,10 +73,10 @@ costs: {
       { name: 'French Village square', short: 'French Village', address: 'Summit', lat: 15.9978, lng: 107.9874, note: 'Church square around the Mercure, magical in the evening.' },
       { name: 'Fantasy Park', address: 'French Village', lat: 15.9966, lng: 107.9889, note: 'Indoor games park, mostly included. Rainy-day hero.' },
       { name: 'Linh Chua Linh Tu Temple', short: 'Linh Chua Linh Tu', address: 'Nui Chua summit', lat: 15.9979, lng: 107.9857, note: '9-storey pagoda and teahouse at 1,487 m.' },
-      { name: 'Nui Chua peak', address: 'Ba Na top', lat: 15.9985, lng: 107.9850, note: 'Highest, coldest point. Jacket on.' }
+      { name: 'Nui Chua peak', address: 'Ba Na top', lat: 15.9985, lng: 107.9850, note: 'Highest, coldest point. Jacket on.' },
+      { name: 'Alpine Coaster', address: 'Next to Fantasy Park', lat: 15.9970, lng: 107.9894, rating: '1 ride included', note: 'Now in the tour, 1 ride each. Extra rides ~70k VND. Kids 1.2–1.4 m ride with an adult. Closes in rain.' }
     ]},
     { type: 'extra', items: [
-      { name: 'Alpine Coaster', address: 'Next to Fantasy Park', lat: 15.9970, lng: 107.9894, rating: '~70k VND / USD 3', note: 'Kids 1.2–1.4 m ride free with an adult. Closes in rain.' },
       { name: 'Wax Museum', address: 'French Village area', lat: 15.9960, lng: 107.9896, rating: '~USD 5', note: 'Celebrity wax figures. Pin approximate.' },
       { name: 'Debay Wine Cellar', address: 'Near Debay station', lat: 15.9988, lng: 107.9948, rating: '~USD 5 incl. a drink', note: 'French-era cellar from 1923. Juice for kids.' },
       { name: 'Tru Vu Tea Corner', address: 'Near Linh Chua Linh Tu', lat: 15.9981, lng: 107.9863, note: 'A warm tea stop on a cold, foggy day.' }

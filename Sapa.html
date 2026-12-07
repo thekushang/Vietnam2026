@@ -6,13 +6,13 @@
 <title>Sapa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=6">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/leaflet.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=6"></script>
+<script src="assets/city.js?v=7"></script>
 <script>
 window.CITY = {
   file: 'Sapa.html', name: 'Sapa', mapsSuffix: 'Sa Pa, Lao Cai',
@@ -20,8 +20,9 @@ window.CITY = {
   tagline: 'Up into the clouds: rice-terrace valleys, Hmong villages and the 3,143 m "Roof of Indochina".',
   hero: 'images/sapa_fansipan.jpg', temp: '32–59°F',
   chips: ['2 nights', '🧥 Pack winter jackets'],
-  hotel: { name: "Pao’s Leisure Hotel Sapa", address: 'Muong Hoa St, Sa Pa', lat: 22.3270, lng: 103.8466, note: '6 deluxe valley-view rooms. 15 minutes\' walk (uphill back) to the Stone Church.' },
+  hotel: { name: "Pao’s Leisure Hotel Sapa", address: 'Muong Hoa St, Sa Pa', lat: 22.3270, lng: 103.8466, note: 'Booked by us directly, not part of the tour. 15 minutes\' walk (uphill back) to the Stone Church.' },
   alerts: [
+    { level: 'new', html: '<span class="new">NEW</span> <b>Final programme (6 Dec):</b> the Sapa tour days are unchanged. Pao’s Leisure is booked by us directly, not by the tour, and the ride back to Hanoi on 19 Dec is a private bus.' },
     { level: 'red', html: '<b>It\'s properly cold.</b> Fansipan summit is often <b>below 32°F</b> in December, with frost or snow possible. Everyone, kids too, needs a down jacket, thermals, a beanie, gloves and grippy waterproof shoes.' },
     { level: 'amber', html: '<b>Weather decides everything on 18 Dec.</b> Check the Fansipan forecast on the evening of the 17th. If it\'s clear, ask the guide for the first cable car (about 8:00 AM). The summit funicular is <b>not included</b> (pay on the spot) but it saves about 600 steps for seniors.' },
     { level: 'amber', html: '<b>Rainbow Slide:</b> we couldn\'t find an exact address, so its pin is a best guess near the Ban Mong coaster. The guide will know.' }
@@ -55,9 +56,9 @@ window.CITY = {
         ['7:00 AM', 'Breakfast', 'eat'],
         ['7:45 AM', 'Ham Rong Mountain or Sapa Market (last-minute brocade)'],
         ['9:30 AM', 'Check out'],
-        ['~10:30 AM', 'Limousine bus back to Hanoi (6–7 hrs), arriving ~5:00 PM for the night market', 'key']
+        ['~10:30 AM', 'Private bus back to Hanoi (6–7 hrs), arriving ~5:00 PM for the night market', 'key']
       ],
-      when: 'Day 5 · Sat 19 Dec · morning', free: true, img: 'images/sapa_rice.jpg', title: 'Slow morning, then back to Hanoi', text: 'Before check-out, walk Ham Rong Mountain or the lake, or shop at Sapa Market. Then a 6–7 hour limousine bus back to Hanoi, in time for the weekend night market.' }
+      when: 'Day 5 · Sat 19 Dec · morning', free: true, img: 'images/sapa_rice.jpg', title: 'Slow morning, then back to Hanoi', text: 'Before check-out, walk Ham Rong Mountain or the lake, or shop at Sapa Market. Then a 6–7 hour private bus back to Hanoi, in time for the weekend night market.' }
   ],
   views: [
     { label: 'Sapa town', center: [22.3345, 103.8430], zoom: 15 },
@@ -65,8 +66,8 @@ window.CITY = {
     { label: 'Show all', all: true }
   ],
 costs: {
-    included: ['Private bus Hanoi → Sapa (17 Dec) and limousine bus back (19 Dec)', 'Cat Cat Village, Rainbow Slide and Mong Village Alpine Coaster', 'Muong Hoa mountain train and Fansipan cable car', 'Cloud Dragon Glass Bridge entry', 'English-speaking guide and daily breakfast'],
-    extra: ['<b>Fansipan summit funicular</b> ("train to the summit"): ~170k VND up / 150k down per person, pay on the spot', 'Glass bridge add-ons: zipline, "death" swing, sky bike (~150k VND each, cash)', 'Bungee jumping and paragliding (listed in the package, but no 2026 operator found, so ask the guide)', 'Motorbike taxi back up from Cat Cat (~30–50k)', 'All lunches and dinners, including the Van Sam buffet', 'Herbal baths and massage', 'Optional: <b>Fuso Limousine 19-seater upgrade</b> for 17–19 Dec, USD 26/adult']
+    included: ['Private bus Hanoi → Sapa (17 Dec) and back (19 Dec)', 'Cat Cat Village, Rainbow Slide and Mong Village Alpine Coaster', 'Muong Hoa mountain train and Fansipan cable car', 'Cloud Dragon Glass Bridge entry', 'English-speaking guide'],
+    extra: ['<b>Fansipan summit funicular</b> ("train to the summit"): ~170k VND up / 150k down per person, pay on the spot', 'Glass bridge add-ons: zipline, "death" swing, sky bike (~150k VND each, cash)', 'Bungee jumping and paragliding (listed in the package, but no 2026 operator found, so ask the guide)', 'Motorbike taxi back up from Cat Cat (~30–50k)', 'All lunches and dinners, including the Van Sam buffet', 'Herbal baths and massage', '<span class="new">NEW</span> <b>Hotel:</b> Pao’s is booked by us, not by the tour, so breakfast depends on our booking']
   },
   groups: [
 { type: 'adventure', sub: 'The package lists these "at your own cost". Prices are from 2025–26 listings, so check on the day. Everything closes in high wind or fog.', items: [

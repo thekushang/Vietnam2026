@@ -6,44 +6,36 @@
 <title>Phu Quoc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=6">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/leaflet.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=6"></script>
+<script src="assets/city.js?v=7"></script>
 <script>
 window.CITY = {
   file: 'PhuQuoc.html', name: 'Phu Quoc', mapsSuffix: 'Phu Quoc',
   days: 'Days 6–9', dates: '20–23 Dec 2026',
-  tagline: 'Island time: private pool villas, turquoise islets, the world\'s longest sea cable car and fireworks at Sunset Town.',
+  tagline: 'Island time: a starfish beach, turquoise islets, the world\'s longest sea cable car and fireworks at Sunset Town.',
   hero: 'images/pq_cable.jpg', temp: '75–88°F',
-  chips: ['✈️ Land 2:30 PM on 20 Dec', '✈️ Leave 10:20 AM on 23 Dec', '3 nights · pool villas', '🩱 Pack swimwear & reef-safe sunscreen'],
-  hotel: { name: 'Melia Vinpearl Phu Quoc', address: 'Bai Dai, Ganh Dau, north-west Phu Quoc', lat: 10.3549, lng: 103.8471, note: '2 four-bedroom garden-view villas with private pools. Grand World is about 3 km away.' },
+  chips: ['✈️ Land 2:30 PM on 20 Dec', '✈️ Leave 10:20 AM on 23 Dec', '3 nights', '🩱 Pack swimwear & reef-safe sunscreen'],
+  hotel: { name: 'Melia Vinpearl Phu Quoc', address: 'Bai Dai, Ganh Dau, north-west Phu Quoc', lat: 10.3549, lng: 103.8471, note: 'Booked by us directly, not part of the tour. Grand World is about 3 km away.' },
   alerts: [
-    { level: 'red', html: '<b>Kiss of the Sea may not run on 22 Dec.</b> 22 Dec 2026 is a <b>Tuesday</b>, and several sources list the show as "daily except Tuesday" (the Kiss Bridge show may also be off). Ask Travel Waves to <b>confirm in writing</b> or move the show to <b>Mon 21 Dec</b>. Wed 23 doesn’t work because we fly out that morning.' },
-    { level: 'amber', html: '<b>Mud bath venue not named.</b> Galina is the island\'s original mud bath, but tours now often use Versailles or Soc Nau instead, so ask the operator which one. The south of the island (An Thoi, Sunset Town) is about <b>1h15 from the hotel</b>, so leave early on 22 Dec.' }
+    { level: 'new', html: '<span class="new">NEW</span> <b>The final programme (6 Dec) changes these days.</b> <b>Sun 20 Dec:</b> Starfish Beach by canoe is added after you land. <b>Mon 21 Dec:</b> the speedboat islands, Hon Thom cable car, Sunset Town and Kiss of the Sea move here from the 22nd. The show runs on Mondays, so the Tuesday problem is gone. <b>Tue 22 Dec:</b> a free day, with the mud bath from 6:00 to 8:00 PM.' },
+    { level: 'amber', html: '<b>21 Dec is a ~15-hour day</b> (7:30 AM pick-up to about 10:45 PM back). The programme says guides work up to 8 hours a day and longer days cost overtime, so confirm with the tour operator that this day is covered.' },
+    { level: 'amber', html: '<b>Mud bath venue not named.</b> Pick-up is 6:00 PM and drop-off 8:00 PM. Ask the guide which spa it is and how far it is from the hotel.' }
   ],
   plan: [
     { schedule: [
         ['12:25 PM', 'VietJet <b>VJ441</b> from Hanoi T1. Eat before boarding', 'fly'],
         ['2:30 PM', 'Land at Phu Quoc. The guide meets you'],
-        ['~4:00 PM', 'Check in at the Melia pool villas, then pool time'],
-        ['5:30 PM', 'Optional: Ganh Dau Cape sunset (10 min)'],
-        ['7:00 PM', 'Grand World: canals and shows. Dinner at Maharaja Lounge (I1, pure veg) or Grand World food streets (L1)', 'eat']
+        ['~3:30 PM', 'Check in at the Melia and change into beach clothes'],
+        ['~4:00 PM', '<span class="new">NEW</span> Drive to Rach Vem fishing village (~40 min), then a canoe to Starfish Beach at Ham Rong Cape', 'key'],
+        ['~6:30 PM', 'Back at the hotel'],
+        ['7:30 PM', 'Grand World: canals and shows. Dinner at Maharaja Lounge (I1, pure veg) or Grand World food streets (L1)', 'eat']
       ],
-      when: 'Day 6 · Sun 20 Dec', free: true, img: 'images/pq_grandworld.jpg', title: 'Fly in from Hanoi · villa time · Grand World', text: 'The guide meets you at the airport and takes you to your pool villas. In the evening, try Grand World nearby: Venice-style canals, gondolas, shows and a big night market (with pure-veg Maharaja Lounge for dinner).' },
-    { schedule: [
-        ['7:30 AM', 'Breakfast at the villa', 'eat'],
-        ['8:30 AM', 'Vinpearl Safari (go early, animals are active) or VinWonders: own cost'],
-        ['12:30 PM', 'Lunch at Deep Sea (VinWonders) or back at the resort', 'eat'],
-        ['~2:00 PM', 'Pick-up for the mud bath. <b>Ask the operator for the exact time and venue</b>'],
-        ['+90 min', 'Mud bath 40′ · sauna 20′ · massage 30′ · local dish and fruit', 'key'],
-        ['5:30 PM', 'Sunset at Sunset Sanato (C2) or Chuon Chuon Sky Bar (C1)'],
-        ['7:00 PM', 'Dinner in Duong Dong: Ganesh (I3) or Khanh Ly Vegetarian (L3). Night market', 'eat']
-      ],
-      when: 'Day 7 · Mon 21 Dec', img: 'images/pq_beach.jpg', title: 'Leisure + 90-minute mud bath', text: 'A 40-minute mud bath, 20-minute sauna and 30-minute neck and shoulder massage, then a local dish and fruit. Use the free morning for Vinpearl Safari (go early) or VinWonders, both next to the hotel.' },
+      when: 'Day 6 · Sun 20 Dec', isNew: true, img: 'images/pq_grandworld.jpg', title: 'Fly in from Hanoi · Starfish Beach · Grand World', text: 'The guide meets you at the airport and takes you to the hotel. Then a short drive to Rach Vem fishing village and a canoe ride to Starfish Beach, known for red starfish in clear, shallow water (weather and sea permitting). In the evening, Grand World is nearby: Venice-style canals, shows and a big night market, with pure-veg Maharaja Lounge for dinner.' },
     { schedule: [
         ['6:45 AM', 'Early breakfast', 'eat'],
         ['7:30 AM', 'Pick-up and drive south to An Thoi (~1h15)'],
@@ -54,10 +46,19 @@ window.CITY = {
         ['4:45 PM', 'Cable car back to Sunset Town'],
         ['5:30 PM', 'Kiss Bridge sunset photos', 'key'],
         ['6:30 PM', 'Dinner: Maa Indian (L5) or Lagoon Italiano (L6)', 'eat'],
-        ['9:00 PM', 'Kiss of the Sea, <b>if it runs on a Tuesday</b>'],
-        ['~10:45 PM', 'Back at the villas. That’s a ~15-hour day against the guide’s 8-hour standard, so <b>confirm there’s no overtime charge</b>']
+        ['9:00 PM', '<span class="new">NEW</span> Kiss of the Sea show (9:00–9:30 PM). It runs on Mondays', 'key'],
+        ['~10:45 PM', 'Back at the hotel. A ~15-hour day, so check overtime (see above)']
       ],
-      when: 'Day 8 · Tue 22 Dec', img: 'images/pq_island.jpg', title: 'Speedboat islands · Hon Thom cable car · Sunset Town', text: 'A private speedboat from An Thoi to Mong Tay, Gam Ghi (snorkelling) and May Rut. Then the 7.9 km cable car to Aquatopia Water Park, and Sunset Town and Kiss Bridge for sunset at about 5:30 PM. <b>Check the 9:00 PM show date (see the warning above).</b>' },
+      when: 'Day 7 · Mon 21 Dec', isNew: true, img: 'images/pq_island.jpg', title: 'Speedboat islands · Hon Thom cable car · Kiss of the Sea', text: 'Moved from the 22nd in the final programme. A private speedboat from An Thoi to Mong Tay, Gam Ghi (snorkelling) and May Rut. Then the 7.9 km cable car to Aquatopia Water Park, Sunset Town and Kiss Bridge for sunset at about 5:30 PM, and the Kiss of the Sea show at 9:00 PM.' },
+    { schedule: [
+        ['8:00 AM', 'Slow breakfast after the long day', 'eat'],
+        ['9:00 AM', 'Vinpearl Safari (go early, animals are active) or VinWonders: own cost. Or just the pool'],
+        ['12:30 PM', 'Lunch at Deep Sea (VinWonders) or back at the resort', 'eat'],
+        ['2:00 PM', 'Rest, pool or Grand World shopping'],
+        ['6:00 PM', '<span class="new">NEW</span> Pick-up for the mud bath: mud 40′ · sauna 20′ · massage 30′, then a local dish and fresh fruit', 'key'],
+        ['8:00 PM', 'Back at the hotel. Light dinner at Grand World or Maharaja Lounge (I1) if anyone is still hungry', 'eat']
+      ],
+      when: 'Day 8 · Tue 22 Dec', free: true, isNew: true, img: 'images/pq_beach.jpg', title: 'Free day · mud bath 6:00–8:00 PM', text: 'A free day to recover after the islands. Vinpearl Safari and VinWonders are next to the hotel (own cost). At 6:00 PM the guide picks you up for a 40-minute mud bath, 20-minute sauna and 30-minute neck and shoulder massage, then a local dish and fresh fruit. Back by 8:00 PM.' },
     { schedule: [
         ['6:30 AM', 'Early breakfast and check out. Pack the night before', 'eat'],
         ['7:30 AM', 'Leave for the airport (30–40 min)', 'key'],
@@ -65,7 +66,7 @@ window.CITY = {
         ['10:20 AM', 'VietJet <b>VJ716</b> → Da Nang', 'fly'],
         ['12:05 PM', 'Land at Da Nang. The guide meets you']
       ],
-      when: 'Day 9 · Wed 23 Dec', img: 'images/pq_sunset.jpg', title: 'Fly to Da Nang', text: 'An early start after a late night. Breakfast, check out, and the guide takes you to the airport for VJ716 at 10:20 AM.' }
+      when: 'Day 9 · Wed 23 Dec', img: 'images/pq_sunset.jpg', title: 'Fly to Da Nang', text: 'Breakfast, check out, and the guide takes you to the airport for VJ716 at 10:20 AM. Pack the night before.' }
   ],
   views: [
     { label: 'North · hotel & Grand World', center: [10.340, 103.862], zoom: 13 },
@@ -74,28 +75,28 @@ window.CITY = {
     { label: 'Whole island', all: true }
   ],
 costs: {
-    included: ['90-minute mud bath: mud 40′, sauna 20′, 30′ neck and shoulder massage, one local dish and fruit, with transfer', 'Private speedboat to 3 islands', 'Hon Thom cable car, Aquatopia Water Park and Exotica Village', 'Sunset Town visit and Kiss of the Sea show (9:00 PM)', 'Airport transfers, guide and daily breakfast'],
-    extra: ['Lunches and dinners. The island lunch may be included by the boat operator: ask for veg and chicken instead of seafood', 'Grand World shows, VinWonders and Vinpearl Safari tickets', 'Mango buffet on Hon Thom (~1.15M with cable car combo)', 'Parasailing and jet ski', 'Tips for the boat crew', '<b>Overtime</b> if 22 Dec runs past the guide’s 8-hour day', 'Melia’s compulsory Christmas Eve gala (~USD 96/adult) applies only to stays on 24 Dec, so not you']
+    included: ['<span class="new">NEW</span> Starfish Beach on 20 Dec: drive to Rach Vem fishing village and canoe to Ham Rong Cape', 'Private speedboat to 3 islands (21 Dec)', 'Hon Thom cable car, Aquatopia Water Park and Exotica Village', '<span class="new">NEW</span> Sunset Town and Kiss of the Sea show, now 9:00 PM on Mon 21 Dec', '<span class="new">NEW</span> 90-minute mud bath on Tue 22 Dec, 6:00–8:00 PM: mud 40′, sauna 20′, 30′ neck and shoulder massage, one local dish and fruit, with transfer', 'Airport transfers and guide'],
+    extra: ['Lunches and dinners. The island lunch may be included by the boat operator: ask for veg and chicken instead of seafood', 'Grand World shows, VinWonders and Vinpearl Safari tickets', 'Mango buffet on Hon Thom (~1.15M with cable car combo)', 'Parasailing and jet ski', 'Tips for the boat crew', '<b>Overtime</b> if 21 Dec runs past the guide’s 8-hour day', '<span class="new">NEW</span> <b>Hotel:</b> the Melia is booked by us, not by the tour, so breakfast depends on our booking', 'Melia’s compulsory Christmas Eve gala (~USD 96/adult) applies only to stays on 24 Dec, so not you']
   },
   groups: [
 { type: 'adventure', sub: 'December is dry season with calm water on the south and west coasts. Agree prices in writing before any boat or jet-ski ride.', items: [
-      { name: 'Snorkelling at Gam Ghi', short: 'Snorkelling (G4)', when: '22 Dec · included', note: 'Coral reef stop on the speedboat tour. Kids in life jackets.' },
-      { name: 'Aquatopia water slides', short: 'Aquatopia slides (G7)', when: '22 Dec · included', price: 'Entry 850k / 700k child if bought separately', note: 'Slides have their own height rules (~1.2–1.4 m).' },
-      { name: 'Hon Thom cable car', short: 'Sea cable car (G6)', when: '22 Dec · included', note: 'About 7.9 km over the sea, one of the longest in the world.' },
+      { name: 'Snorkelling at Gam Ghi', short: 'Snorkelling (G4)', when: '21 Dec · included', note: 'Coral reef stop on the speedboat tour. Kids in life jackets.' },
+      { name: 'Aquatopia water slides', short: 'Aquatopia slides (G7)', when: '21 Dec · included', price: 'Entry 850k / 700k child if bought separately', note: 'Slides have their own height rules (~1.2–1.4 m).' },
+      { name: 'Hon Thom cable car', short: 'Sea cable car (G6)', when: '21 Dec · included', note: 'About 7.9 km over the sea, one of the longest in the world.' },
       { name: 'Parasailing / jet ski', short: 'Parasailing / jet ski', when: 'Free time · own cost', price: 'Parasail ~600–800k · jet ski ~500k–1M', note: 'Ask at Sao Beach or Sunset Town. Agree the price first.' },
-      { name: 'VinWonders rides & water park', short: 'VinWonders rides (T2)', when: '21 Dec · own cost', note: 'Roller coasters and a big water park next to the hotel.' },
-      { name: 'Vinpearl Safari', short: 'Safari (T3)', when: '21 Dec · own cost', note: 'Open-air safari bus. Best in the morning.' }
+      { name: 'VinWonders rides & water park', short: 'VinWonders rides (T2)', when: '22 Dec · own cost', note: 'Roller coasters and a big water park next to the hotel.' },
+      { name: 'Vinpearl Safari', short: 'Safari (T3)', when: '22 Dec · own cost', note: 'Open-air safari bus. Best in the morning.' }
     ]},
     { type: 'lunch', sub: 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
       { name: 'Pho Tam & Grand World food streets', short: 'Pho Tam / Grand World food', address: 'Grand World, Bai Dai', lat: 10.3335, lng: 103.8575, when: '20 Dec dinner', veg: 'limited', note: 'Chicken pho (phở gà) plus many stalls. Vegetarians are better off at Maharaja Lounge (I1) next door.' },
-      { name: 'Deep Sea restaurant (VinWonders)', short: 'Deep Sea (VinWonders)', address: 'VinWonders, Bai Dai', lat: 10.3385, lng: 103.8580, when: '21 Dec lunch', veg: 'limited', note: 'Aquarium-view dining, sold with ticket + lunch combos.' },
-      { name: 'Khanh Ly Vegetarian', address: 'By Duong Dong night market', lat: 10.2172, lng: 103.9603, when: '21 Dec lunch or dinner', veg: 'yes', note: 'All-veg Vietnamese with a long menu. Open 7:00 AM–11:30 PM.' },
-      { name: "Winston’s Burgers & Beer", short: "Winston’s Burgers", address: 'Tran Hung Dao, Duong To (Long Beach)', lat: 10.1980, lng: 103.9660, when: '21 Dec lunch near the mud bath', veg: 'limited', note: 'Chicken and veggie burgers and fries. Kids happy. Small venue, so call ahead for 13.' },
-      { name: 'Maa Indian / Swad Kitchen 2 (Sunset Town)', short: 'Maa Indian (Sunset Town)', address: 'Sunset Town, An Thoi', lat: 10.0306, lng: 104.0098, when: '22 Dec dinner before the show', veg: 'yes', note: 'Indian, right where you need dinner on show night. Address unverified, so check Google Maps.' },
-      { name: 'Lagoon Sunset Italiano', short: 'Lagoon Italiano', address: 'Sunset Town', lat: 10.0296, lng: 104.0080, when: '22 Dec dinner', veg: 'yes', note: 'Pasta and wood-fired pizza. Good for kids and vegetarians.' }
+      { name: 'Deep Sea restaurant (VinWonders)', short: 'Deep Sea (VinWonders)', address: 'VinWonders, Bai Dai', lat: 10.3385, lng: 103.8580, when: '22 Dec lunch', veg: 'limited', note: 'Aquarium-view dining, sold with ticket + lunch combos.' },
+      { name: 'Khanh Ly Vegetarian', address: 'By Duong Dong night market', lat: 10.2172, lng: 103.9603, when: '22 Dec lunch or dinner', veg: 'yes', note: 'All-veg Vietnamese with a long menu. Open 7:00 AM–11:30 PM.' },
+      { name: "Winston’s Burgers & Beer", short: "Winston’s Burgers", address: 'Tran Hung Dao, Duong To (Long Beach)', lat: 10.1980, lng: 103.9660, when: 'Free-time lunch (Long Beach)', veg: 'limited', note: 'Chicken and veggie burgers and fries. Kids happy. Small venue, so call ahead for 13.' },
+      { name: 'Maa Indian / Swad Kitchen 2 (Sunset Town)', short: 'Maa Indian (Sunset Town)', address: 'Sunset Town, An Thoi', lat: 10.0306, lng: 104.0098, when: '21 Dec dinner before the show', veg: 'yes', note: 'Indian, right where you need dinner on show night. Address unverified, so check Google Maps.' },
+      { name: 'Lagoon Sunset Italiano', short: 'Lagoon Italiano', address: 'Sunset Town', lat: 10.0296, lng: 104.0080, when: '21 Dec dinner', veg: 'yes', note: 'Pasta and wood-fired pizza. Good for kids and vegetarians.' }
     ]},
     { type: 'tour', items: [
-      { name: 'Mud bath (venue TBC – Galina pin)', short: 'Mud bath (venue TBC)', address: 'Cua Lap, Duong To', lat: 10.1680, lng: 103.9690, note: '21 Dec, about 45 minutes from the hotel. Confirm the venue.' },
+      { name: 'Starfish Beach (Rach Vem, by canoe)', short: 'Starfish Beach', address: 'Rach Vem, Ganh Dau, north coast', lat: 10.3720, lng: 104.0030, note: 'New on 20 Dec. Canoe from the fishing village to Ham Rong Cape. Pin approximate.' },
       { name: 'An Thoi harbour (speedboat)', short: 'An Thoi harbour', address: 'Southern tip', lat: 10.0180, lng: 104.0110, note: 'About 1h15 from the hotel. Bring cash and dry bags.' },
       { name: 'Hon Mong Tay island', short: 'Mong Tay island', address: 'An Thoi archipelago', lat: 9.9850, lng: 104.0130, note: 'The "mini Maldives": clear water and white sand.' },
       { name: 'Hon Gam Ghi island', short: 'Gam Ghi island', address: 'An Thoi archipelago', lat: 9.9630, lng: 104.0000, note: 'Coral snorkelling. Kids wear life jackets.' },
@@ -103,7 +104,8 @@ costs: {
       { name: 'Hon Thom cable car (An Thoi station)', short: 'Hon Thom cable car', address: 'Sunset Town area', lat: 10.0270, lng: 104.0130, note: 'About 7.9 km over the sea. Queues at midday.' },
       { name: 'Aquatopia Water Park', address: 'Hon Thom island', lat: 9.9600, lng: 104.0170, note: 'Kids will love it. Bring towels and sunscreen.' },
       { name: 'Sunset Town & Kiss Bridge', short: 'Sunset Town', address: 'Mui Dua, An Thoi', lat: 10.0300, lng: 104.0090, note: 'Arrive by 5:30 PM for sunset photos.' },
-      { name: 'Kiss of the Sea show (9:00 PM)', short: 'Kiss of the Sea', address: 'Sunset Town', lat: 10.0290, lng: 104.0102, note: 'Reportedly no show on Tuesdays. Confirm the date.' }
+      { name: 'Kiss of the Sea show (9:00 PM)', short: 'Kiss of the Sea', address: 'Sunset Town', lat: 10.0290, lng: 104.0102, note: 'Mon 21 Dec, 9:00–9:30 PM.' },
+      { name: 'Mud bath (venue TBC – Galina pin)', short: 'Mud bath (venue TBC)', address: 'Cua Lap, Duong To', lat: 10.1680, lng: 103.9690, note: 'Tue 22 Dec, 6:00–8:00 PM with transfer. The pin is a guess, so ask the guide for the venue.' }
     ]},
     { type: 'todo', items: [
       { name: 'Grand World Phu Quoc', short: 'Grand World', address: 'Bai Dai', lat: 10.3330, lng: 103.8560, note: 'Near the hotel. Canals, gondolas and evening shows.' },
@@ -142,9 +144,10 @@ costs: {
   weather: 'Dry season: sunny and warm, sunset about 5:30 PM–5:45 PM. The sea is calm on the south side.',
   tips: [
 '💵 <b>Cash:</b> resort and airport exchange is ~$15–20 worse per $500. Use bank ATMs in Duong Dong (Vietcombank, BIDV ~50k fee) or bring VND from Hanoi. Cards work at Grand World, VinWonders and Sun World',
-    '📶 Signal is weak or absent on the outer islands and boats. Download offline maps before 22 Dec',
+    '📶 Signal is weak or absent on the outer islands and boats. Download offline maps before 21 Dec',
     '🚐 The hotel (north) to An Thoi (south) is about 1h15. For free-time trips, book a 16-seater van, since Grab cars are too small for 13.',
     '🌊 Bring seasickness tablets for the speedboat, reef-safe sunscreen and hats. Kids wear life jackets.',
+    '⭐ At Starfish Beach, look but don’t lift: starfish die when taken out of the water. Water shoes help on the rocks.',
     '🥗 Maharaja Lounge at Grand World is the closest reliable veg and Jain option.',
     '💵 Carry small VND notes for markets and tips. Phu Quoc is now listed under "An Giang" on some maps.'
   ]

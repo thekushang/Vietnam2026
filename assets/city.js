@@ -121,13 +121,13 @@
 
     // alerts
     if (C.alerts && C.alerts.length) {
-      h += '<div class="alerts">' + C.alerts.map(a => '<div class="alert' + (a.level === 'red' ? ' red' : '') + '"><span class="ic">' + (a.level === 'red' ? '⚠️' : '💡') + '</span><div>' + a.html + '</div></div>').join('') + '</div>';
+      h += '<div class="alerts">' + C.alerts.map(a => '<div class="alert' + (a.level === 'red' ? ' red' : a.level === 'new' ? ' upd' : '') + '"><span class="ic">' + (a.level === 'red' ? '⚠️' : a.level === 'new' ? '✨' : '💡') + '</span><div>' + a.html + '</div></div>').join('') + '</div>';
     }
 
     // plan
     h += '<section id="plan"><div class="sec-head"><div><div class="kicker">Itinerary</div><h2>Your days in <span class="em">' + esc(C.name) + '</span></h2></div></div><div class="days">';
     C.plan.forEach(d => {
-      h += '<article class="day reveal"><div class="pic"><img loading="lazy" src="' + d.img + '" alt=""></div><div class="body"><div class="when">' + esc(d.when) + (d.free ? '<span class="free">FREE TIME</span>' : '') + '</div><h3>' + esc(d.title) + '</h3><p>' + d.text + '</p>' +
+      h += '<article class="day reveal"><div class="pic"><img loading="lazy" src="' + d.img + '" alt=""></div><div class="body"><div class="when">' + esc(d.when) + (d.free ? '<span class="free">FREE TIME</span>' : '') + (d.isNew ? '<span class="new">NEW</span>' : '') + '</div><h3>' + esc(d.title) + '</h3><p>' + d.text + '</p>' +
         (d.schedule ? '<ol class="sched">' + d.schedule.map(r => '<li' + (r[2] ? ' class="' + r[2] + '"' : '') + '><time>' + r[0] + '</time><span>' + r[1] + '</span></li>').join('') + '</ol>' : '') +
         '</div></article>';
     });
@@ -135,7 +135,7 @@
 
     // included vs extra
     if (C.costs) {
-      h += '<section id="costs"><div class="sec-head"><div><div class="kicker">From the Travel Waves package</div><h2>Included vs <span class="em">pay extra</span></h2><p class="sec-sub">So nobody is surprised at the ticket counter.</p></div></div><div class="costs">' +
+      h += '<section id="costs"><div class="sec-head"><div><div class="kicker">From the final tour programme · 6 Dec</div><h2>Included vs <span class="em">pay extra</span></h2><p class="sec-sub">So nobody is surprised at the ticket counter.</p></div></div><div class="costs">' +
         '<div class="card costcol inc reveal"><h4>✅ Included in the tour</h4><ul>' + C.costs.included.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
         '<div class="card costcol ext reveal"><h4>💳 Not included · pay on the spot</h4><ul>' + C.costs.extra.map(x => '<li>' + x + '</li>').join('') + '</ul></div></div></section>';
     }

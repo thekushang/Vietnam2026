@@ -6,8 +6,8 @@
 <title>Vietnam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=6">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/leaflet.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <style>
   .hero { min-height: clamp(400px, 62vh, 620px); }
   .hero h1 { font-size: clamp(48px, 10vw, 104px); }
@@ -23,7 +23,7 @@
   @media (min-width: 960px) {
     .ov { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto auto 1fr; column-gap: 40px; padding-top: 36px; }
     .trip { grid-column: 1; grid-row: 1 / -1; }
-    .today, .quick, .confirm, .mapd { grid-column: 2; }
+    .today, .quick, .whatsnew, .confirm, .mapd { grid-column: 2; }
   }
   .today { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 16px 18px; text-decoration: none; display: block; }
   .today[hidden] { display: none; }
@@ -49,6 +49,13 @@
   .confirm .in details[open] summary::after { content: "–"; }
   .confirm .in p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
   .confirm .in p b { color: var(--ink); }
+  .whatsnew { border-color: #a9d6ce; }
+  .whatsnew .in { padding: 0 16px 10px; }
+  .whatsnew ul { margin: 0; padding: 0; list-style: none; }
+  .whatsnew li { border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; color: var(--muted); }
+  .whatsnew li b { color: var(--ink); }
+  .whatsnew li a { color: var(--jade); font-weight: 600; }
+  .whatsnew .n.ok { background: var(--jade); }
   summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
   #routemap { height: 420px; border-radius: 0 0 13px 13px; z-index: 0; }
 
@@ -99,16 +106,30 @@
       <a href="Phrasebook.html"><i>🗣️</i>Phrases</a>
     </nav>
 
+    <details class="fold whatsnew" open>
+      <summary><span class="n ok">NEW</span>Final tour programme · 6 Dec</summary>
+      <div class="in"><ul>
+        <li><b>Visa is no longer included.</b> Everyone needs a Vietnam e-visa. See “Still to confirm” below.</li>
+        <li><b>Hanoi, 15–16 Dec:</b> one coach for both arrival flights, late-night transfer included. One Vietnamese coffee or local drink each on Train Street is now included. <a href="Hanoi.html">Hanoi →</a></li>
+        <li><b>Phu Quoc, 20–22 Dec:</b> Starfish Beach by canoe added on the 20th. Islands, cable car and Kiss of the Sea move to <b>Mon 21</b>. Mud bath on <b>Tue 22, 6:00–8:00 PM</b>. <a href="PhuQuoc.html">Phu Quoc →</a></li>
+        <li><b>Da Nang, 23–25 Dec:</b> Marble Mountains and the Lady Buddha are now a guided tour on the 23rd, so Christmas Eve is free. Fresh coconut and a pure-veg bánh mì included on Christmas Day. <a href="DaNang_HoiAn.html">Da Nang →</a></li>
+        <li><b>Ba Na Hills, 26 Dec:</b> Alpine Coaster included, 1 ride each. <a href="BaNaHills.html">Ba Na →</a></li>
+        <li><b>Saigon, 28–30 Dec:</b> mango smoothie at the café included. A private minivan takes each group to the airport on the 30th, no surcharge. <a href="Saigon.html">Saigon →</a></li>
+        <li><b>Hotels:</b> the tour books Hanoi (Somerset Grand) and Da Nang (Wyndham). Sapa, Phu Quoc, Ba Na and Saigon are booked by us directly.</li>
+        <li><b>Also:</b> guide and driver tips are included. The tour has the group down as “pure veg”.</li>
+      </ul></div>
+    </details>
+
     <details class="fold confirm">
       <summary><span class="n">8</span>Still to confirm</summary>
       <div class="in">
+        <details><summary><span class="new">NEW</span> Vietnam e-visa for everyone</summary><p><b>The visa is no longer included.</b> The final programme lists it under “not included”. US passport holders need an e-visa from the official site, <b>evisa.gov.vn</b> (about USD 25, allow at least 3 working days). We land on 15 Dec, so apply now if anyone hasn’t.</p></details>
         <details><summary>Singh Family: 3 internal flight tickets</summary><p><b>Singh Family: 3 internal tickets to confirm.</b> The VietJet tickets we have cover 10 of the 13 of us. Only one Singh Family member is on them, so check that the other 3 are booked on VJ441, VJ716 and VJ641.</p></details>
-        <details><summary>Guide at Ba Na base by 10:30 AM on 27 Dec</summary><p><b>27 Dec is tight.</b> Our Da Nang → Saigon flight leaves at <b>2:10 PM</b>, so we need to be on the cable car down from Ba Na by about <b>10:00 AM</b>. Tell Travel Waves so the guide and bus are waiting at the bottom by 10:30 AM.</p></details>
-        <details><summary>Kiss of the Sea: does it run on Tue 22 Dec?</summary><p><b>Kiss of the Sea show is booked for Tue 22 Dec</b>, and several sources say it <b>doesn’t run on Tuesdays</b>. Get written confirmation, or move it to <b>Mon 21 Dec</b>. The 23rd doesn’t work because we fly out that morning.</p></details>
-        <details><summary>Saigon studio: add the night of 29 Dec</summary><p><b>One Saigon studio is booked only 27–29 Dec</b>, but we fly out on the 30th. Extend it by one night.</p></details>
-        <details><summary>Cost of late-night and dawn transfers</summary><p><b>Late arrival and dawn departures.</b> We land in Hanoi at 9:45 PM and 10:25 PM on 15 Dec, and leave Saigon at 7:30 AM and 9:55 AM on 30 Dec. Transfers between 10:00 PM and 7:00 AM cost extra (USD 25 guide + USD 20 vehicle, per way), so confirm how many transfers are needed.</p></details>
-        <details><summary>Guide overtime on 22 Dec</summary><p><b>22 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back). The package says guides work a maximum of 8 hours a day, with overtime charged, so confirm the price now. It’s also an early start the next day: we leave the hotel at 7:30 AM on the 23rd.</p></details>
-        <details><summary>Which hotel charges for a Christmas dinner?</summary><p><b>"Compulsory Christmas dinner" clause:</b> Melia’s gala is 24 Dec (you’ve left by then). Wyndham Da Nang shows only an optional buffet. Ask Travel Waves which hotel the clause applies to.</p></details>
+        <details><summary>Guide at Ba Na base by 10:30 AM on 27 Dec</summary><p><b>27 Dec is tight.</b> Our Da Nang → Saigon flight leaves at <b>2:10 PM</b>, so we need to be on the cable car down from Ba Na by about <b>10:00 AM</b>. Tell the tour operator so the guide and bus are waiting at the bottom by 10:30 AM.</p></details>
+        <details><summary><span class="new">NEW</span> Day 13 note is cut off</summary><p><b>The 27 Dec section ends mid-sentence:</b> “Note: Due to flight time you should…”. Ask the planner what it was meant to say. It’s probably about leaving Ba Na early.</p></details>
+        <details><summary>Guide overtime on 21 Dec</summary><p><b>21 Dec in Phu Quoc is a ~15-hour day</b> (7:30 AM pick-up to ~10:45 PM back, after the Kiss of the Sea show). The programme says guides work a maximum of 8 hours a day, with overtime charged, so confirm it’s covered.</p></details>
+        <details><summary><span class="new">NEW</span> Ba Na Alpine Coaster: included or USD 3?</summary><p><b>The programme says both.</b> Day 12 lists the Alpine Coaster as included (1 ride each), but the note below it still lists it at USD 3 a person. Ask which is right.</p></details>
+        <details><summary><span class="new">NEW</span> Halong Bay cruise in the inclusions?</summary><p><b>“Overnight cruise in Halong Bay” is listed as included,</b> but there’s no Halong day in the programme. It looks like a copy-paste leftover, so ask the planner to remove it and confirm it isn’t in the price.</p></details>
         <details><summary>Train Street: what is allowed on 16 Dec?</summary><p><b>Hanoi Train Street</b> access was restricted in 2025–26. Ask the guide what’s allowed on 16 Dec.</p></details>
       </div>
     </details>
@@ -124,11 +145,11 @@
     </details>
   </div>
 
-  <footer>Based on the Travel Waves package and our flight tickets. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
+  <footer>Based on the final tour programme (6 Dec 2026) and our flight tickets. Photos: Wikimedia Commons contributors (CC licences). Maps © Esri, OpenStreetMap contributors.</footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=6"></script>
+<script src="assets/city.js?v=7"></script>
 <script>
 renderTopbar('');
 
@@ -142,17 +163,17 @@ const wd = d => WD[(d + 1) % 7]; // 20 Dec 2026 is a Sunday
 // ---------- the trip, in order ----------
 const TRIP = [
   { go: '✈️', t: '<b>Fly from LA</b> Mon 14 Dec, via Seoul', href: 'Flights.html' },
-  { name: 'Hanoi', file: 'Hanoi.html', img: 'images/hanoi_incense.jpg', when: '15–17 Dec', hotel: 'Somerset Grand', days: [[15, 'Land 9:45 PM and 10:25 PM'], [16, 'Incense village, hat making, Train Street']] },
+  { name: 'Hanoi', file: 'Hanoi.html', img: 'images/hanoi_incense.jpg', when: '15–17 Dec', hotel: 'Somerset Grand', days: [[15, 'Land 9:45 PM and 10:25 PM'], [16, 'Incense village, hat making, <span class="new">NEW</span> coffee on Train Street']] },
   { go: '🚌', t: '<b>Bus to Sapa</b> Thu 17, 7:30 AM, 6–7 hours' },
   { name: 'Sapa', file: 'Sapa.html', img: 'images/sapa_fansipan.jpg', when: '17–19 Dec', hotel: 'Pao’s Leisure', days: [[17, 'Cat Cat village, Rainbow Slide, alpine coaster'], [18, 'Fansipan summit and the glass bridge']] },
   { go: '🚌', t: '<b>Bus to Hanoi</b> Sat 19, 10:30 AM, 6–7 hours' },
   { name: 'Hanoi again', file: 'Hanoi.html', img: 'images/hanoi_old.jpg', when: '19–20 Dec', hotel: 'Somerset Grand', days: [[19, 'Weekend night market']] },
   { go: '✈️', t: '<b>VJ441</b> Sun 20, 12:25 PM → 2:30 PM', href: 'Flights.html' },
-  { name: 'Phu Quoc', file: 'PhuQuoc.html', img: 'images/pq_cable.jpg', when: '20–23 Dec', hotel: 'Melia Vinpearl villas', days: [[20, 'Pool villas, Grand World at night'], [21, 'Free morning, then mud bath and massage'], [22, 'Island speedboat, sea cable car, Sunset Town']] },
+  { name: 'Phu Quoc', file: 'PhuQuoc.html', img: 'images/pq_cable.jpg', when: '20–23 Dec', hotel: 'Melia Vinpearl', days: [[20, '<span class="new">NEW</span> Starfish Beach by canoe, Grand World at night'], [21, '<span class="new">NEW</span> Island speedboat, sea cable car, Kiss of the Sea'], [22, '<span class="new">NEW</span> Free day, mud bath 6–8 PM']] },
   { go: '✈️', t: '<b>VJ716</b> Wed 23, 10:20 AM → 12:05 PM', href: 'Flights.html' },
-  { name: 'Da Nang & Hoi An', file: 'DaNang_HoiAn.html', img: 'images/hoian.jpg', when: '23–26 Dec', hotel: 'Wyndham Golden Bay', days: [[23, 'Lady Buddha, Son Tra night market'], [24, 'Free day: Marble Mountains, Christmas Eve'], [25, 'Basket boats, Hoi An lanterns, Dragon Bridge fire']] },
+  { name: 'Da Nang & Hoi An', file: 'DaNang_HoiAn.html', img: 'images/hoian.jpg', when: '23–26 Dec', hotel: 'Wyndham Golden Bay', days: [[23, '<span class="new">NEW</span> Marble Mountains and Lady Buddha with the guide'], [24, '<span class="new">NEW</span> Free day, Christmas Eve at the Pink Cathedral'], [25, 'Basket boats, Hoi An lanterns, Dragon Bridge fire']] },
   { go: '🚡', t: '<b>Up to Ba Na</b> Sat 26, 8:30 AM by road, then cable car' },
-  { name: 'Ba Na Hills', file: 'BaNaHills.html', img: 'images/bana_french.jpg', when: '26–27 Dec', hotel: 'Mercure French Village', days: [[26, 'Golden Bridge, French Village, Fantasy Park'], [27, 'Early Golden Bridge, cable car down by 10:00 AM']] },
+  { name: 'Ba Na Hills', file: 'BaNaHills.html', img: 'images/bana_french.jpg', when: '26–27 Dec', hotel: 'Mercure French Village', days: [[26, 'Golden Bridge, French Village, <span class="new">NEW</span> Alpine Coaster'], [27, 'Early Golden Bridge, cable car down by 10:00 AM']] },
   { go: '✈️', t: '<b>VJ641</b> Sun 27, 2:10 PM → 3:35 PM', href: 'Flights.html' },
   { name: 'Saigon', file: 'Saigon.html', img: 'images/sg_skyline.jpg', when: '27–30 Dec', hotel: 'Sherwood Suites', days: [[27, 'Evening free, Nguyen Hue lights'], [28, 'Café, Starry Sky Art, Landmark 81'], [29, 'Free day: shopping, massage, farewell dinner']] },
   { go: '✈️', t: '<b>Fly home</b> Wed 30 Dec, 7:30 AM and 9:55 AM', href: 'Flights.html' }
@@ -173,7 +194,7 @@ if (todayDec >= 15 && todayDec <= 30) {
   t.hidden = false;
   t.href = current ? current.file : 'Flights.html';
   t.innerHTML = '<small>Today, ' + wd(todayDec) + ' ' + todayDec + ' Dec · Day ' + (todayDec - 14) + '</small><b>' +
-    (current ? current.days.find(d => d[0] === todayDec)[1] : 'Fly home') + '</b><span>' + (current ? 'See today’s timings' : 'See flight timings') + ' →</span>';
+    (current ? current.days.find(d => d[0] === todayDec)[1].replace(/<span class="new">NEW<\/span> ?/, '') : 'Fly home') + '</b><span>' + (current ? 'See today’s timings' : 'See flight timings') + ' →</span>';
 }
 
 // ---------- countdown ----------

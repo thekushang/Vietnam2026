@@ -1,10 +1,10 @@
 // Offline support: after one visit on Wi-Fi, every page, photo and script is
 // served from the phone's cache. Map tiles and fonts are cached as you view them.
-const VERSION = 'vn2026-v6';
+const VERSION = 'vn2026-v7';
 const CORE = [
   './', 'index.html', 'Vietnam_Trip_Things_To_Do.html', 'Hanoi.html', 'Sapa.html', 'PhuQuoc.html',
   'DaNang_HoiAn.html', 'BaNaHills.html', 'Saigon.html', 'Phrasebook.html', 'Tools.html', 'Flights.html',
-  'assets/style.css?v=6', 'assets/city.js?v=6', 'assets/leaflet.css?v=6',
+  'assets/style.css?v=7', 'assets/city.js?v=7', 'assets/leaflet.css?v=7',
   'images/bana_bridge.jpg', 'images/bana_cable.jpg', 'images/bana_french.jpg', 'images/bana_pagoda.jpg',
   'images/danang_basket.jpg', 'images/danang_dragon.jpg', 'images/dn_beach.jpg', 'images/dn_marble.jpg',
   'images/hanoi_hat.jpg', 'images/hanoi_incense.jpg', 'images/hanoi_lake.jpg', 'images/hanoi_old.jpg',

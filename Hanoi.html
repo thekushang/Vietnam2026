@@ -6,13 +6,13 @@
 <title>Hanoi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=6">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/leaflet.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=6"></script>
+<script src="assets/city.js?v=7"></script>
 <script>
 window.CITY = {
   file: 'Hanoi.html', name: 'Hanoi', mapsSuffix: 'Hanoi',
@@ -22,7 +22,7 @@ window.CITY = {
   chips: ['✈️ Land 9:45 PM / 10:25 PM on 15 Dec', 'Weekend night market on Sat 19 Dec', '✈️ Leave 12:25 PM on 20 Dec'],
   hotel: { name: 'Somerset Grand Hanoi', address: '49 Hai Ba Trung, Hoan Kiem', lat: 21.0256, lng: 105.8466, note: '3 two-bedroom deluxe apartments.' },
   alerts: [
-    { level: 'red', html: '<b>Late arrival on 15 Dec.</b> Both flights land after 9:30 PM and the second group lands 40 minutes after the first. Ask Travel Waves whether one transfer will wait for both groups, and confirm the <b>late-night transfer surcharge</b> (10:00 PM–7:00 AM: USD 25 guide + USD 20 vehicle, per way). The Korean Air connection in Seoul is only 1h10m. If it\'s missed, call the guide.' },
+    { level: 'new', html: '<span class="new">NEW</span> <b>Arrival on 15 Dec is sorted.</b> The final programme confirms <b>one coach for everyone</b>: the Desai Family (KE447, lands 9:45 PM) waits at the airport for the Singh Family, Patel Family and Ansh (OZ733, lands 10:25 PM). The late-night transfer is now <b>included</b>, with no surcharge. The Korean Air connection in Seoul is only 1h10m. If it’s missed, call the guide.' },
     { level: 'red', html: '<b>Train Street access has changed.</b> Tours were banned in March 2025 and fewer trains are planned from 2026. Ask the guide on 16 Dec what is currently allowed, and ask a café for train times.' },
     { level: 'amber', html: '<b>Saturday 19 Dec is a lucky night.</b> You\'re back from Sapa on a weekend, so the lake\'s walking street and the Old Quarter night market are both on (Fri–Sun evenings).' }
   ],
@@ -41,15 +41,15 @@ window.CITY = {
         ['10:30 AM', 'Incense village: photos among the red bundles', 'key'],
         ['11:45 AM', 'Chuong hat village (~20 min): paint your nón lá'],
         ['1:00 PM', 'Lunch in Ha Dong on the way back (L1/L2)', 'eat'],
-        ['3:00 PM', 'Train Street: coffee and the train (own cost)', 'key'],
+        ['3:00 PM', '<span class="new">NEW</span> Train Street: 1 Vietnamese coffee or local drink each is now included. Watch the train pass (if one is due)', 'key'],
         ['4:30 PM', 'Back at the hotel to rest (tour ~7 hrs, within the guide’s 8)'],
         ['5:30 PM', 'Walk around Hoan Kiem Lake and Ngoc Son Temple'],
         ['6:30 PM', 'Water-puppet show (book ahead)'],
         ['7:45 PM', 'Dinner: Namaste Hanoi (I1) or Uu Dam Chay (L6)', 'eat']
       ],
-      when: 'Day 2 · Wed 16 Dec', img: 'images/hanoi_incense.jpg', title: 'Incense village · Conical hats · Train Street', text: 'Ask the guide for a gentle <b>9:30 AM–10 AM start</b> after the long flight. Quang Phu Cau\'s courtyards of red incense, then Chuong village, where you paint your own <i>nón lá</i> to take home. Finish with coffee on Train Street. Squeeze in Hoan Kiem Lake and a water-puppet show in the evening.' },
+      when: 'Day 2 · Wed 16 Dec', isNew: true, img: 'images/hanoi_incense.jpg', title: 'Incense village · Conical hats · Train Street', text: 'Ask the guide for a gentle <b>9:30 AM–10 AM start</b> after the long flight. Quang Phu Cau\'s courtyards of red incense, then Chuong village, where you paint your own <i>nón lá</i> to take home. Finish on Train Street with a Vietnamese coffee or local drink, now included. Squeeze in Hoan Kiem Lake and a water-puppet show in the evening.' },
     { schedule: [
-        ['~10:30 AM', 'Leave Sapa by limousine bus (6–7 hrs)'],
+        ['~10:30 AM', 'Leave Sapa by private bus (6–7 hrs)'],
         ['~5:00 PM', 'Check in again at Somerset Grand'],
         ['7:00 PM', 'Walk to the car-free Walking Street (T2)', 'key'],
         ['7:30 PM', 'Night market: Hang Dao → Dong Xuan (S1)'],
@@ -71,8 +71,8 @@ window.CITY = {
     { label: 'Show all', all: true }
   ],
 costs: {
-    included: ['English-speaking guide and AC coach for all touring and airport transfers', 'Quang Phu Cau incense village and Chuong hat village, including painting a hat you keep', 'Train Street visit', 'Daily breakfast at Somerset Grand', '2 bottles of water per person per day on the coach', 'Guide and driver gratuities for the scheduled tour'],
-    extra: ['Coffee or tea on Train Street', 'All lunches and dinners', 'Water-puppet tickets and any evening outings', '<b>Late-night airport transfer surcharge</b> on 15 Dec (after 10:00 PM): USD 25 guide + USD 20 vehicle, per way', 'Early check-in', 'Tips for hotel staff']
+    included: ['English-speaking guide and AC coach for all touring and airport transfers', '<span class="new">NEW</span> Late-night airport pick-up on 15 Dec: one coach for both flights, no surcharge', 'Quang Phu Cau incense village and Chuong hat village, including painting a hat you keep', '<span class="new">NEW</span> Train Street visit with 1 Vietnamese coffee or local drink per person', 'Daily breakfast at Somerset Grand', '2 bottles of water per person per day on the coach', 'Guide and driver tips (compulsory, already in the price)'],
+    extra: ['<span class="new">NEW</span> <b>Vietnam visa</b> and stamp fee: no longer included, so apply yourselves (see the overview)', 'All lunches and dinners', 'Water-puppet tickets and any evening outings', 'Early check-in', 'Tips for hotel staff']
   },
   groups: [
 { type: 'lunch', sub: 'The villages are rural with no proper restaurants, so the best lunch on 16 Dec is in Ha Dong on the drive back. ' + 'Most of us are vegetarian and a few eat chicken, so every pick below has proper veg dishes, and seafood-only places are left out. When booking, say "13 people, mostly vegetarian" and ask for a veg set menu.', items: [
