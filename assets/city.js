@@ -9,7 +9,8 @@
     { file: 'Saigon.html', name: 'Saigon', img: 'images/sg_skyline.jpg', when: '27–30 Dec' },
     { file: 'Flights.html', name: 'Flights', img: 'images/pq_beach.jpg', when: 'All flights, by date and family' },
     { file: 'Phrasebook.html', name: 'Phrases', img: 'images/hanoi_hat.jpg', when: 'Show-and-tell cards in Vietnamese' },
-    { file: 'Tools.html', name: 'Tools', img: 'images/sg_benthanh.jpg', when: 'Converter, weather, cash & SIM' }
+    { file: 'Tools.html', name: 'Tools', img: 'images/sg_benthanh.jpg', when: 'Converter, weather, cash & SIM' },
+    { file: 'Docs.html', name: 'Important docs', img: 'images/pq_island.jpg', when: 'Hotel vouchers & e-visas (password)' }
   ];
 
   // save the site for offline use (works on the published https site; ignored on local files)
