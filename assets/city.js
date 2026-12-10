@@ -19,6 +19,7 @@
   }
   window.VN_CITIES = CITIES;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const recBadge = it => it.rec ? '<span class="recbadge">⭐ Recommended by ' + esc(it.rec) + '</span>' : '';
   const gmaps = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
   // ---------- shared top bar ----------
@@ -150,7 +151,7 @@
     C.groups.filter(g => !g.hideSection).forEach(g => {
       h += '<section id="' + g.key + '"><div class="sec-head"><div><div class="kicker" style="color:' + g.color + '">' + esc(g.kicker || g.title) + '</div><h2>' + esc(g.heading || g.title) + '</h2>' + (g.sub ? '<p class="sec-sub">' + g.sub + '</p>' : '') + '</div></div><div class="grid">';
       g.items.forEach(it => {
-        h += '<div class="card place reveal"><div class="top"><span class="code" style="background:' + g.color + '">' + it.code + '</span><h4>' + esc(it.name) + '</h4></div>' +
+        h += '<div class="card place reveal' + (it.rec ? ' rec' : '') + '">' + recBadge(it) + '<div class="top"><span class="code" style="background:' + g.color + '">' + it.code + '</span><h4>' + esc(it.name) + '</h4></div>' +
           (it.address ? '<div class="addr">' + esc(it.address) + '</div>' : '') +
           ((it.when || it.veg || it.price) ? '<div class="tags">' + (it.when ? '<span class="tg when">🕒 ' + esc(it.when) + '</span>' : '') + (it.price ? '<span class="tg">💵 ' + esc(it.price) + '</span>' : '') + (it.veg ? '<span class="tg veg-' + esc(it.veg) + '">🥗 veg: ' + esc(it.veg) + '</span>' : '') + '</div>' : '') +
           '<p class="note">' + esc(it.note || '') + '</p>' +
@@ -199,18 +200,18 @@
       const legend = document.getElementById('legend');
       const all = [];
       const addPin = (it, color, code, big) => {
-        const s = big ? 34 : 28;
+        const s = big || it.rec ? 34 : 28;
         const m = L.marker([it.lat, it.lng], {
-          icon: L.divIcon({ className: '', iconSize: [s, s], html: '<div class="pin" style="width:' + s + 'px;height:' + s + 'px;background:' + color + '">' + code + '</div>' }),
-          zIndexOffset: big ? 1000 : 0
-        }).addTo(map).bindPopup('<b>' + code + ' · ' + esc(it.name) + '</b><br>' + esc(it.note || '') + '<br><a target="_blank" href="' + gmaps(q(it)) + '">Google Maps ↗</a>');
+          icon: L.divIcon({ className: '', iconSize: [s, s], html: '<div class="pin' + (it.rec ? ' recpin' : '') + '" style="width:' + s + 'px;height:' + s + 'px;background:' + color + '">' + code + (it.rec ? '<i>⭐</i>' : '') + '</div>' }),
+          zIndexOffset: it.rec ? 2000 : big ? 1000 : 0
+        }).addTo(map).bindPopup((it.rec ? recBadge(it) + '<br>' : '') + '<b>' + code + ' · ' + esc(it.name) + '</b><br>' + esc(it.note || '') + '<br><a target="_blank" href="' + gmaps(q(it)) + '">Google Maps ↗</a>');
         all.push([it.lat, it.lng]);
         return m;
       };
       const row = (it, color, code, m) => {
         const r = document.createElement('div');
         r.className = 'row';
-        r.innerHTML = '<span class="code" style="background:' + color + '">' + code + '</span><span class="nm">' + esc(it.short || it.name) + '</span><a target="_blank" href="' + gmaps(q(it)) + '" title="Google Maps">↗</a>';
+        r.innerHTML = '<span class="code" style="background:' + color + '">' + code + '</span><span class="nm">' + esc(it.short || it.name) + (it.rec ? ' <span title="Recommended by ' + esc(it.rec) + '">⭐</span>' : '') + '</span><a target="_blank" href="' + gmaps(q(it)) + '" title="Google Maps">↗</a>';
         r.addEventListener('click', e => {
           if (e.target.closest('a')) return;
           if (!m) return;

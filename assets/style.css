@@ -266,3 +266,12 @@ footer details summary { cursor: pointer; }
 .person b { display: block; font-size: 17px; margin-bottom: 10px; }
 .lockout { margin: 26px 0 0; font: 600 14px var(--sans); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
 .note { color: var(--muted); font-size: 14px; }
+
+/* ---------- "Recommended by" highlight ---------- */
+.card.place.rec { border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(217,154,30,.18), var(--shadow); }
+.recbadge { display: inline-block; font: 700 12px/1 var(--sans); color: #5c3d00; background: linear-gradient(90deg, #ffd978, #f4b73a); padding: 6px 10px; border-radius: 999px; letter-spacing: .02em; }
+.card.place.rec > .recbadge { margin: 14px 16px 0; }
+.pin.recpin { position: relative; border: 3px solid #f4b73a; box-shadow: 0 0 0 4px rgba(244,183,58,.45), 0 2px 8px rgba(0,0,0,.4); animation: recpulse 2.4s ease-in-out infinite; }
+.pin.recpin i { position: absolute; top: -12px; right: -12px; font-style: normal; font-size: 15px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+@keyframes recpulse { 50% { box-shadow: 0 0 0 9px rgba(244,183,58,.12), 0 2px 8px rgba(0,0,0,.4); } }
+@media (prefers-reduced-motion: reduce) { .pin.recpin { animation: none; } }
