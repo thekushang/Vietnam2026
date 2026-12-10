@@ -6,13 +6,13 @@
 <title>Saigon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=12">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/leaflet.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=12"></script>
+<script src="assets/city.js?v=13"></script>
 <script>
 const ROUTE = 'https://www.google.com/maps/dir/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Russian+Market,+328+Vo+Van+Kiet,+Ho+Chi+Minh+City/Ben+Thanh+Market,+Ho+Chi+Minh+City/Saigon+Square,+77+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Takashimaya,+65+Le+Loi,+Ho+Chi+Minh+City/42+Ton+That+Thiep,+Ho+Chi+Minh+City/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City';
 window.CITY = {
@@ -121,7 +121,8 @@ costs: {
       { name: 'Benaras Indian Bistro', short: 'Benaras', address: '21B Ton Duc Thang', lat: 10.7770, lng: 106.7065, rating: 'Top-ranked on Tripadvisor', note: 'Recent 2026 reviews. Several branches.' },
       { name: 'Ganesh Indian Restaurant', short: 'Ganesh', address: '38 Hai Ba Trung', lat: 10.7785, lng: 106.7045, note: 'Thalis and veg. One listing says closed, so call first.' },
       { name: 'Natraj', address: 'Bui Thi Xuan', lat: 10.7720, lng: 106.6900, note: 'Central and affordable. Closest to the hotel.' },
-      { name: 'Namaste India', address: 'Bui Vien area', q: 'Namaste India Restaurant Ho Chi Minh City', note: 'North and South Indian dishes.' }
+      { name: 'Namaste India', address: 'Bui Vien area', q: 'Namaste India Restaurant Ho Chi Minh City', note: 'North and South Indian dishes.' },
+      { rec: 'Videhi', name: 'Makhan Bhog (pure veg)', short: 'Makhan Bhog (pure veg)', address: '23 Ton Duc Thang, District 1', q: 'Makhan Bhog Indian Vegetarian Restaurant, 23 Ton Duc Thang, District 1, Ho Chi Minh City', lat: 10.7772, lng: 106.7063, veg: 'yes', note: 'Pure vegetarian and vegan Indian, next to Benaras by the river. One listing says it opens Wed–Sat only, 11:00 AM–10:00 PM, which would miss our 27–29 Dec nights, so call or message before going.' }
     ]},
     { type: 'cafe', items: [
       { rec: 'Videhi', name: 'Oasis Cafe', short: 'Oasis Cafe (garden & koi)', address: '176/1B Le Van Sy, Phu Nhuan', q: 'Oasis Cafe, 176/1B Le Van Sy, Phu Nhuan, Ho Chi Minh City', lat: 10.7920, lng: 106.6775, note: 'Garden café with a koi pond, about 10 minutes by Grab from the hotel. Oasis has other branches, so use this address.' },
