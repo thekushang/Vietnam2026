@@ -6,13 +6,13 @@
 <title>Saigon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=9">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/leaflet.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=9"></script>
+<script src="assets/city.js?v=10"></script>
 <script>
 const ROUTE = 'https://www.google.com/maps/dir/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Russian+Market,+328+Vo+Van+Kiet,+Ho+Chi+Minh+City/Ben+Thanh+Market,+Ho+Chi+Minh+City/Saigon+Square,+77+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City/Takashimaya,+65+Le+Loi,+Ho+Chi+Minh+City/42+Ton+That+Thiep,+Ho+Chi+Minh+City/Sherwood+Suites,+192+Nam+Ky+Khoi+Nghia,+Ho+Chi+Minh+City';
 window.CITY = {
@@ -124,6 +124,7 @@ costs: {
       { name: 'Namaste India', address: 'Bui Vien area', q: 'Namaste India Restaurant Ho Chi Minh City', note: 'North and South Indian dishes.' }
     ]},
     { type: 'cafe', items: [
+      { rec: 'Videhi', name: 'Oasis Cafe', short: 'Oasis Cafe (garden & koi)', address: '176/1B Le Van Sy, Phu Nhuan', q: 'Oasis Cafe, 176/1B Le Van Sy, Phu Nhuan, Ho Chi Minh City', lat: 10.7920, lng: 106.6775, note: 'Garden café with a koi pond, about 10 minutes by Grab from the hotel. Oasis has other branches, so use this address.' },
       { name: 'The Café Apartments', address: '42 Nguyen Hue', lat: 10.7740, lng: 106.7040, note: 'A block of cafés stacked over the walking street.' },
       { name: 'Cộng Cà Phê', address: 'Ly Tu Trong', lat: 10.7760, lng: 106.7005, note: 'Retro décor and coconut coffee.' },
       { name: 'The Hummingbird Café', address: 'Vo Thi Sau, D3', lat: 10.7865, lng: 106.6935, note: 'Roastery near the hotel.' },
