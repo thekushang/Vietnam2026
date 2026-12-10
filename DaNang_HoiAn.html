@@ -6,13 +6,13 @@
 <title>Da Nang &amp; Hoi An</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/leaflet.css?v=11">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/leaflet.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
 <div id="app"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/city.js?v=11"></script>
+<script src="assets/city.js?v=12"></script>
 <script>
 window.CITY = {
   file: 'DaNang_HoiAn.html', name: 'Da Nang & Hoi An', mapsSuffix: 'Vietnam',
@@ -102,7 +102,7 @@ costs: {
       { name: 'Hoai River lantern boat', short: 'Lantern boat', address: 'Near An Hoi Bridge', lat: 15.8764, lng: 108.3264, note: 'Very busy at Christmas, so hold kids\' hands.' }
     ]},
     { type: 'todo', items: [
-      { name: 'Dragon Bridge fire & water show', short: 'Dragon Bridge (Fri 9 PM)', address: 'Han River', lat: 16.0612, lng: 108.2279, note: 'Fri, Sat and Sun at 9 PM, about 15 minutes. Fri 25 Dec works.' },
+      { rec: 'Videhi', name: 'Dragon Bridge fire & water show', short: 'Dragon Bridge (Fri 25 Dec)', address: 'Han River', lat: 16.0612, lng: 108.2279, when: 'Fri 25 Dec · free', note: 'Weekend nights only (Fri–Sun), so Fri 25 Dec is our night. Videhi says 8 PM and most schedules say 9 PM, so be on the river bank by 8:00 PM. Lasts about 15 minutes. Indian Masala (riverside) is right next to the bridge for dinner.' },
       { name: 'Pink Cathedral (Con Ga Church)', short: 'Pink Cathedral', address: '156 Tran Phu', lat: 16.0667, lng: 108.2231, note: 'Lit up on Christmas Eve. Go early in the evening.' },
       { name: 'Lady Buddha / Linh Ung Pagoda', short: 'Lady Buddha (Son Tra)', address: 'Son Tra Peninsula', lat: 16.1002, lng: 108.2784, note: 'Tour stop on 23 Dec. Cover shoulders and knees.' },
       { name: 'Marble Mountains', address: 'Ngu Hanh Son', lat: 16.0040, lng: 108.2628, note: 'Tour stop on 23 Dec. Caves and pagodas. Lift USD 1, many steps.' },
@@ -130,7 +130,8 @@ costs: {
       { name: 'Family Indian Restaurant', short: 'Family Indian', address: '231 Ho Nghinh, Son Tra', lat: 16.0669, lng: 108.2434, note: 'Long-running and halal. Two AC floors. Closest to the hotel.' },
       { name: 'Gujarat Indian Restaurant (pure veg)', short: 'Gujarat (pure veg)', address: '39-41 Do Ba', lat: 16.0500, lng: 108.2440, note: 'Gujarati and Punjabi thalis. Jain options mentioned. Mixed reviews.' },
       { name: 'Ganesh Indian Restaurant', short: 'Ganesh Da Nang', address: '187 Le Quang Dao', lat: 16.0475, lng: 108.2462, note: 'Many veg options.' },
-      { name: "Baba’s Kitchen (Hoi An)", short: "Baba’s Kitchen (Hoi An)", address: 'Phan Chu Trinh, Hoi An', lat: 15.8784, lng: 108.3259, note: 'Dinner after the lantern boat. Check the address.' }
+      { name: "Baba’s Kitchen (Hoi An)", short: "Baba’s Kitchen (Hoi An)", address: 'Phan Chu Trinh, Hoi An', lat: 15.8784, lng: 108.3259, note: 'Dinner after the lantern boat. Check the address.' },
+      { rec: 'Videhi', name: 'Indian Masala Riverside', short: 'Indian Masala (riverside)', address: '365–367 Tran Hung Dao, by the Dragon Bridge', q: 'Indian Masala Riverside Restaurant, 365 Tran Hung Dao, Da Nang', lat: 16.0600, lng: 108.2293, note: 'On the river by the Dragon Bridge, a short walk from the Son Tra night market. Plenty of veg dishes. Ask for less spice for the kids.' }
     ]},
     { type: 'cafe', items: [
       { rec: 'Videhi', name: 'Son Tra Marina', short: 'Son Tra Marina (sea-view café)', address: 'Hoang Sa St, Tho Quang, Son Tra', q: 'Son Tra Marina, Hoang Sa, Tho Quang, Son Tra, Da Nang', lat: 16.1010, lng: 108.2600, note: 'Blue-and-white café right on the water at the start of the Son Tra peninsula, about 15 minutes from the hotel. On the way to the Lady Buddha on 23 Dec, or go for sunset another evening.' },
